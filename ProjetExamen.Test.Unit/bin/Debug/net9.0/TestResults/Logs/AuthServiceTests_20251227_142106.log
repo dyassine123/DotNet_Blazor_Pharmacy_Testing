@@ -1,0 +1,12 @@
+[14:21:06.676] [INFO] 🚀 Début du test: AuthServiceTests
+[14:21:06.676] [INFO] 📅 Heure de début: 2025-12-27 14:21:06.676
+[14:21:06.677] [INFO] ✅ AuthServiceTests initialisé avec succès
+[14:21:06.683] [REQUIREMENT] 📋 Exigence RM-AUTH-04: Pharmacien ≠ Administrateur (droits distincts)
+[14:21:06.684] [INFO] 📊 LoginDTO (admin): {
+  "Email": "admin@test.com",
+  "Password": "AdminPassword123!"
+}
+[14:21:06.684] [INFO] ▶ Login avec rôle ADMIN...
+[14:21:07.113] [SUCCESS] ✅ SUCCÈS: Login admin réussi avec rôles multiples
+[14:21:07.125] [INFO] 🏁 Fin du test à: 2025-12-27 14:21:07.125
+[14:21:07.125] [INFO] ⏱️  Durée totale: 00:00:00.449

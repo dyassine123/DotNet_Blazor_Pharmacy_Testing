@@ -1,0 +1,35 @@
+{
+  "GeneratedAt": "2025-12-16T23:22:34.0374105+01:00",
+  "TotalTests": 1,
+  "Tests": [
+    {
+      "TestId": "TC-AUTH-004",
+      "TestName": "Register avec mot de passe faible",
+      "RequirementIds": [
+        "RM-AUTH-02"
+      ],
+      "TestType": "Unit",
+      "Priority": "Medium",
+      "TestData": {
+        "Description": "Test d'inscription avec mot de passe faible",
+        "Expected": "Lève InvalidOperationException"
+      },
+      "StartTime": "2025-12-16T23:22:34.0303359+01:00",
+      "EndTime": "2025-12-16T23:22:34.0371997+01:00",
+      "Duration": "00:00:00.0068638",
+      "Status": "SUCCESS",
+      "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Register avec mot de passe faible_20251216_232234_031_SUCCESS.png",
+      "Result": "Impossible de créer l'utilisateur: Password must be at least 8 characters.; Password requires a non-alphanumeric character.",
+      "Exception": null,
+      "StackTrace": null
+    }
+  ],
+  "Requirements": [
+    {
+      "RequirementId": "RM-AUTH-02",
+      "TestIds": [
+        "TC-AUTH-004"
+      ]
+    }
+  ]
+}

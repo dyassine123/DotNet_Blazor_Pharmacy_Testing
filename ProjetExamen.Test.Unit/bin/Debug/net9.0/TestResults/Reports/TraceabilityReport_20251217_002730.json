@@ -1,0 +1,54 @@
+{
+  "GeneratedAt": "2025-12-17T00:27:30.9990754+01:00",
+  "TotalTests": 1,
+  "Tests": [
+    {
+      "TestId": "TC-PRES-002",
+      "TestName": "Création prescription valide avec audit",
+      "RequirementIds": [
+        "RM-PRES-01",
+        "RM-STOCK-03",
+        "RM-AUD-01"
+      ],
+      "TestType": "Unit",
+      "Priority": "High",
+      "TestData": {
+        "Description": "Création d'une prescription valide avec vérification des transactions stock et audit",
+        "BusinessRules": [
+          "RM-PRES-01: Au moins un médicament",
+          "RM-STOCK-03: Transaction stock obligatoire",
+          "RM-AUD-01: Audit des actions critiques"
+        ],
+        "Expected": "Prescription créée avec transactions stock et audit"
+      },
+      "StartTime": "2025-12-17T00:27:30.9976518+01:00",
+      "EndTime": null,
+      "Duration": null,
+      "Status": "Running",
+      "ScreenshotPath": null,
+      "Result": null,
+      "Exception": null,
+      "StackTrace": null
+    }
+  ],
+  "Requirements": [
+    {
+      "RequirementId": "RM-PRES-01",
+      "TestIds": [
+        "TC-PRES-002"
+      ]
+    },
+    {
+      "RequirementId": "RM-STOCK-03",
+      "TestIds": [
+        "TC-PRES-002"
+      ]
+    },
+    {
+      "RequirementId": "RM-AUD-01",
+      "TestIds": [
+        "TC-PRES-002"
+      ]
+    }
+  ]
+}

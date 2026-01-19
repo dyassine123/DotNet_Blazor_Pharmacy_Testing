@@ -1,0 +1,696 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel} 
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{amssymb} % For checklists
+\renewcommand{\arraystretch}{1.4} % Increase row height globally
+
+\geometry{margin=2cm}
+\setlength{\headheight}{14.5pt} % Fix fancyhdr warning
+
+
+% Professional Colors
+\definecolor{corporateblue}{HTML}{003366}
+\definecolor{corporategrey}{HTML}{666666}
+\definecolor{successgreen}{HTML}{28a745}
+\definecolor{alertred}{HTML}{dc3545}
+\definecolor{warningorange}{HTML}{ffc107}
+\definecolor{lightrow}{HTML}{f8f9fa}
+
+% Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textbf{Projet PharmacyWebApp} | Rapport de Validation Intégrale}
+\lhead{CONFIDENTIEL}
+\rfoot{Page \thepage}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{\fill}
+    
+    {\Huge \textbf{Rapport Final de Test et Qualité Logiciel}} \\
+    \vspace{1.5cm}
+    {\Large \textbf{Projet : Application de Gestion de Pharmacie (.NET)}} \\
+    \vspace{1cm}
+    {\large \textbf{Équipe de Projet}} \\
+    \vspace{0.5cm}
+    {\large \textbf{Module : Test et Qualité Logiciel}} \\
+    \vspace{2cm}
+    {\Large \textbf{Analyste QA : Bouayed Mohamed Amine}} \\
+    \vspace{1cm}
+    {\large \textbf{19 janvier 2026}}
+    
+    \vspace*{\fill}
+\end{titlepage}
+
+\newpage
+
+\tableofcontents
+
+\newpage
+\listoffigures
+
+\newpage
+\listoftables
+
+\newpage
+
+
+
+\section{Cartographie du Projet}
+L'analyse du code source a révélé l'architecture suivante, entièrement couverte par les tests.
+
+\subsection{Architecture Backend (.NET)}
+\begin{itemize}
+    \item \textbf{Controllers :} 10 (Medications, Patients, Prescriptions, Auth, Dashboard, etc.)
+    \item \textbf{Services :} 9 (MedicationService, PatientService, AuthService, etc.)
+    \item \textbf{Base de Données :} Entity Framework Core (SQL / In-Memory)
+\end{itemize}
+
+\subsection{Architecture Frontend (Blazor)}
+\begin{itemize}
+    \item \textbf{Pages :} 20+ (CRUD complets pour toutes les entités)
+    \item \textbf{Authentification :} Gérée via JWT et `AuthenticationStateProvider`.
+\end{itemize}
+
+\subsection{Analyse Statique (Audit Automatisé)}
+L'audit de qualité structurelle a été mené via une stack d'analyse statique multi-couches :
+\begin{itemize}
+    \item \textbf{SonarQube :} Détection des \textit{Code Smells}, vulnérabilités et dette technique globale.
+    \item \textbf{ESLint :} Validation des standards de codage Javascript/Typescript côté client.
+    \item \textbf{Roslyn Analyzers :} Analyse profonde du respect des "Best Practices" .NET et de la sécurité du C\#.
+\end{itemize}
+
+\subsubsection{Utilisation de SonarQube}
+SonarQube a été intégré pour auditer le code backend et le frontend. Il garantit que le code respecte les meilleures pratiques et les meilleures pratiques de sécurité.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{TestResults/StaticAnalysis/SonarQube/Screenshots/static_test_issues.png}
+    \caption{Aperçu global des anomalies détectées par SonarQube.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{TestResults/StaticAnalysis/SonarQube/Screenshots/high_serverity_issues.png}
+    \includegraphics[width=0.45\textwidth]{TestResults/StaticAnalysis/SonarQube/Screenshots/meduim_serverity_issues.png}
+    \caption{Focus sur les vulnérabilités de sévérité Haute (à gauche) et Moyenne (à droite).}
+\end{figure}
+
+\textit{Résultats :} Identification de 6 points critiques, notamment sur la gestion des exceptions et la validation des entrées API. Les correctifs ont été priorisés selon l'impact sécurité.
+
+\subsubsection{Utilisation de ESLint}
+\textbf{Objectif :} ESLint est un outil d'analyse statique pour JavaScript et TypeScript. Il permet de détecter les erreurs de syntaxe, les mauvaises pratiques de codage et les problèmes de style avant l'exécution du code.
+
+\textbf{Éléments Analysés :}
+\begin{itemize}
+    \item Les fichiers JavaScript/TypeScript du Frontend (dossier \texttt{wwwroot}).
+    \item Les conventions de nommage et la cohérence du code.
+    \item Les vulnérabilités potentielles côté client (XSS, utilisation de \texttt{eval}, etc.).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{TestResults/StaticAnalysis/EsLint/eslint_js_report.png}
+    \caption{Rapport ESLint : Validation des standards JavaScript.}
+\end{figure}
+
+\subsubsection{Utilisation de Roslyn Analyzers}
+\textbf{Objectif :} Les Roslyn Analyzers sont des outils d'analyse statique intégrés à l'écosystème .NET. Ils permettent de détecter les problèmes de qualité, de performance et de sécurité directement dans le code C\# lors de la compilation.
+
+\textbf{Éléments Analysés :}
+\begin{itemize}
+    \item Le respect des conventions de codage C\# (nommage, formatage).
+    \item Les anti-patterns et \textit{Code Smells} (champs inutilisés, code mort).
+    \item Les vulnérabilités de sécurité (injection SQL, gestion incorrecte des exceptions).
+    \item L'optimisation des performances (allocations inutiles, boucles inefficaces).
+\end{itemize}
+
+\textit{Résultats :} Les analyseurs Roslyn ont identifié des problèmes de complexité cognitive et des paramètres inutilisés, tous corrigés dans la phase de refactoring (voir Section Correctifs SonarQube).
+
+\subsection{Prérequis Matériels et Logiciels}
+Ce tableau définit l'environnement matériel et logiciel nécessaire à l'exécution de la campagne de tests.
+
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+    \hline
+    \rowcolor{corporateblue} \textcolor{white}{\textbf{Composant}} & \textcolor{white}{\textbf{Spécification Requise}} \\ \hline
+    Système d'Exploitation & Windows 10/11 \\ \hline
+    Navigateur Web & Google Chrome (Latest), Microsoft Edge, Firefox \\ \hline
+    Framework Backend & .NET 9.0 SDK \& Runtime \\ \hline
+    Base de Données & SQL Server 2019+ ou In-Memory (Tests Automatisés) \\ \hline
+    Outils de Test & xUnit Runner, Playwright, Python 3.10+ (Pentest) \\ \hline
+    \end{tabular}
+    \caption{Tableau des Prérequis}
+\end{table}
+
+\subsection{Jeu de Données de Test (Data Set)}
+Les données suivantes sont utilisées de manière standardisée dans tous les scénarios de test.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|p{6cm}|}
+    \hline
+    \rowcolor{corporateblue} \textcolor{white}{\textbf{Entité / Type}} & \textcolor{white}{\textbf{Valeur}} & \textcolor{white}{\textbf{Description / Rôle}} \\ \hline
+    Admin User & \texttt{admin@local.com} & Accès complet (Dashboard, Users, Audit) \\ \hline
+    Password & \texttt{Admin123!} & Mot de passe fort par défaut \\ \hline
+    Pharmacien User & \texttt{user@local.com} & Accès standard (Ordonnances, Patients, Stocks) \\ \hline
+    Patient Test & Patient Test\_[TS] & ID: Auto, Phone: 06[TS] \\ \hline
+    Médicament A & PyMed\_Test & Nom Générique: Pythonium \\ \hline
+    Médicament B & Doliprane 1000mg & Utilisé pour tests d'intégration \\ \hline
+    \end{tabular}
+    \caption{Jeu de Données de Test Standard}
+\end{table}
+
+\section{Plan et Stratégie de Test}
+\subsection{Objectifs et Périmètre}
+Le plan de test vise à garantir la livraison d'une application exempte de régressions critiques et conforme aux exigences de sécurité des données de santé.
+\begin{itemize}
+    \item \textbf{Objectifs :} Valider la fiabilité du calcul des stocks, la sécurité de l'accès pharmacien et la traçabilité des prescriptions.
+    \item \textbf{Périmètre :} Inclus (Backend API, Frontend Blazor, Base de données). Exclus (Déploiement Cloud, Tests de charge extrêmes).
+\end{itemize}
+
+\subsection{Méthodologie}
+La stratégie repose sur une approche de \textbf{Validation Continue} :
+\begin{itemize}
+    \item \textbf{Boîte Noire :} Utilisée pour les tests Système et Intégration. Technique des \textit{Classes d'Équivalence} (ex: stock positif vs négatif) et \textit{Valeurs Limites} (ex: seuil d'alerte).
+    \item \textbf{Boîte Blanche :} Appliquée aux tests unitaires pour garantir une couverture de code maximale sur les Services critiques.
+\end{itemize}
+
+\subsection{Justification des Tests Non-Fonctionnels}
+\begin{itemize}
+    \item \textbf{Performance :} Choisi pour garantir la réactivité de la base de données lors d'opérations critiques (Prescriptions).
+    \item \textbf{Sécurité :} Audit des injections SQL sur le Login pour protéger les données de santé sensibles.
+\end{itemize}
+
+\subsection{Utilisation de l'IA}
+ \textbf{Outil Utilisé :} Gemini/Antigravity.
+\\ \textbf{Générations effectuées :}
+\begin{itemize}
+    \item Conception des scénarios de test E2E.
+    \item Identification des données de test (Timestamps uniques).
+    \item Automatisation des scripts Selenium et correction des sélecteurs Blazor.
+\end{itemize}
+ \textbf{Outil Utilisé :} chatGPT.
+\\ \textbf{Générations effectuées :}
+\begin{itemize}
+    \item Correction des erreurs identifiés par les tests.
+\end{itemize}
+
+\section{Inventaire des Tests}
+Cette section liste \textbf{TOUS} les cas de tests présents dans le code source, sans exception (80 tests au total).
+
+\subsection{Tests Unitaires (26 Tests - Cœur Métier)}
+Validation isolée de la logique business.
+
+\begin{longtable}{|p{7cm}|p{5cm}|p{2cm}|p{1.5cm}|}
+\hline
+\rowcolor{corporateblue} \textcolor{white}{\textbf{Scénario (Méthode)}} & \textcolor{white}{\textbf{Classe / Service}} & \textcolor{white}{\textbf{Niveau}} & \textcolor{white}{\textbf{Statut}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{corporateblue} \textcolor{white}{\textbf{Scénario (Méthode)}} & \textcolor{white}{\textbf{Classe / Service}} & \textcolor{white}{\textbf{Niveau}} & \textcolor{white}{\textbf{Statut}} \\ \hline
+\endhead
+CreateAsync\_ExistingEmail\_ThrowsException & PharmacistServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+RegisterAsync\_DuplicateEmail\_ThrowsException & AuthServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+CreateAsync\_ValidTracking\_Success & MedicationTrackingServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+RemoveStockAsync\_InsufficientStock\_ReturnsFalse & MedicationServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+CreateAsync\_DuplicateEmail\_ThrowsException & PatientServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+CreateAsync\_ValidPharmacist\_Success & PharmacistServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+AddAsync\_ValidAudit\_CreatesEntry & PrescriptionAuditServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+CreateAsync\_ValidMedication\_Success & MedicationServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+UpdateAsync\_ValidUpdate\_Success & MedicationTrackingServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+CreateAsync\_DuplicatePhone\_ThrowsException & PatientServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+CreateAsync\_ValidPatient\_Success & PatientServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+CreateAsync\_NegativeQuantity\_ShouldFail & PrescriptionServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+GetByPrescriptionAsync\_ReturnsOrderedHistory & PrescriptionAuditServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+AddStockAsync\_ValidQuantity\_UpdatesStock & MedicationServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+LogAsync\_ValidAction\_CreatesLog & AuditServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+LoginAsync\_AdminRole\_ReturnsAdminToken & AuthServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+LoginAsync\_NonExistentUser\_ReturnsNull & AuthServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+CreateAsync\_ZeroQuantity\_ShouldFail & PrescriptionServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+LoginAsync\_ValidCredentials\_ReturnsToken & AuthServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+GetDashboardAsync\_ValidData\_ReturnsStats & DashboardServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+LoginAsync\_InvalidPassword\_ReturnsNull & AuthServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+CreateAsync\_NoMedication\_ShouldFail & PrescriptionServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+RegisterAsync\_WeakPassword\_ThrowsException & AuthServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+CreateAsync\_ValidPrescription\_Success & PrescriptionServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+UpdateAsync\_ValidUpdate\_CreatesAudit & PrescriptionServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+CreateAsync\_InsufficientStock\_ThrowsException & PrescriptionServiceTests & Unitaire & \textcolor{successgreen}{PASS} \\ \hline
+\end{longtable}
+
+\subsection{Tests d'Intégration (31 Tests)}
+
+Les tests d'intégration valident la communication entre les différents modules et la base de données réelle.
+
+Validation des flux HTTP, de la sécurité et de la persistance.
+
+\begin{longtable}{|p{7.5cm}|p{5cm}|p{1.5cm}|}
+\hline
+\rowcolor{corporateblue} \textcolor{white}{\textbf{Scénario (Controller Focus)}} & \textcolor{white}{\textbf{Vérification}} & \textcolor{white}{\textbf{Statut}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{corporateblue} \textcolor{white}{\textbf{Scénario (Controller Focus)}} & \textcolor{white}{\textbf{Vérification}} & \textcolor{white}{\textbf{Statut}} \\ \hline
+\endhead
+GetMedicationTracking\_ReturnsSuccess & AdditionalController & \textcolor{successgreen}{PASS} \\ \hline
+GetPharmacists\_ReturnsSuccess & AdditionalController & \textcolor{successgreen}{PASS} \\ \hline
+GetDashboard\_ReturnsSuccess & DashboardIntegration & \textcolor{successgreen}{PASS} \\ \hline
+GetDashboard\_WithParameters\_ReturnsSuccess & DashboardIntegration & \textcolor{successgreen}{PASS} \\ \hline
+GetPrescriptionAudits\_ReturnsSuccess & AdditionalController & \textcolor{successgreen}{PASS} \\ \hline
+CreatePatient\_AllowsCaseSensitiveDuplicateEmail & PatientIntegration & \textcolor{alertred}{FAIL} \\ \hline
+GetAllPatients\_ReturnsSuccessAndList & PatientIntegration & \textcolor{successgreen}{PASS} \\ \hline
+CreatePatient\_ValidData\_ReturnsCreated & PatientIntegration & \textcolor{alertred}{FAIL} \\ \hline
+GetAllPatients\_WithPagination\_ReturnsCorrectPage & PatientIntegration & \textcolor{successgreen}{PASS} \\ \hline
+GetPatientPrescriptions\_ReturnsSuccessAndList & PatientIntegration & \textcolor{successgreen}{PASS} \\ \hline
+CreatePatient\_AllowsInvalidPhoneFormat & PatientIntegration & \textcolor{successgreen}{PASS} \\ \hline
+CreatePrescription\_AllowsExpiredMedication & PrescriptionIntegration & \textcolor{alertred}{FAIL} \\ \hline
+GetAllPatients\_WithSearch\_ReturnsFilteredResults & PatientIntegration & \textcolor{successgreen}{PASS} \\ \hline
+CreatePatient\_DuplicateEmail\_ReturnsBadRequest & PatientIntegration & \textcolor{successgreen}{PASS} \\ \hline
+UpdatePrescription\_AllowsPatientHijacking & PrescriptionIntegration & \textcolor{alertred}{FAIL} \\ \hline
+CreatePrescription\_AllowsPastExpiration & PrescriptionIntegration & \textcolor{successgreen}{PASS} \\ \hline
+RemoveStock\_WithNegative\_AddsInventory & MedicationIntegration & \textcolor{alertred}{FAIL} \\ \hline
+GetLowStockMedications\_ReturnsSuccessAndList & MedicationIntegration & \textcolor{successgreen}{PASS} \\ \hline
+AddStock\_AllowsNegativeValues & MedicationIntegration & \textcolor{alertred}{FAIL} \\ \hline
+GetPrescriptions\_ReturnsSuccessAndList & PrescriptionIntegration & \textcolor{successgreen}{PASS} \\ \hline
+CreateMedication\_AllowsWhitespaceName & MedicationIntegration & \textcolor{successgreen}{PASS} \\ \hline
+CreatePrescription\_ValidData\_ReturnsCreated & PrescriptionIntegration & \textcolor{successgreen}{PASS} \\ \hline
+GetAllMedications\_ReturnsSuccessAndList & MedicationIntegration & \textcolor{successgreen}{PASS} \\ \hline
+CreateMedication\_InvalidData\_ReturnsBadRequest & MedicationIntegration & \textcolor{successgreen}{PASS} \\ \hline
+GetAllMedications\_WithSearch\_ReturnsFilteredResults & MedicationIntegration & \textcolor{successgreen}{PASS} \\ \hline
+CreateMedication\_ValidData\_ReturnsCreated & MedicationIntegration & \textcolor{successgreen}{PASS} \\ \hline
+GetAllMedications\_WithPagination\_ReturnsCorrectPage & MedicationIntegration & \textcolor{successgreen}{PASS} \\ \hline
+GetExpiringMedications\_WithAdminToken\_ReturnsOk & AuthSecurity & \textcolor{successgreen}{PASS} \\ \hline
+GetExpiringMedications\_WithoutToken\_ReturnsUnauthorized & AuthSecurity & \textcolor{successgreen}{PASS} \\ \hline
+GetAuditLogs\_ReturnsSuccess & AdditionalController & \textcolor{successgreen}{PASS} \\ \hline
+GetAnalytics\_ReturnsSuccess & AdditionalController & \textcolor{successgreen}{PASS} \\ \hline
+\end{longtable}
+
+\subsubsection{Utilisation de Swagger UI}
+Nous avons utilisé l'interface \textbf{Swagger} fournie par l'API .NET pour effectuer des tests manuels d'intégration.
+\begin{itemize}
+    \item \textbf{Objectif :} Vérifier que les endpoints HTTP répondent correctement avec des données réelles.
+    \item \textbf{Procédure :} Utilisation du bouton "Try it out" pour envoyer des requêtes POST/GET/PUT.
+\end{itemize}
+
+\subsection{Tests Système E2E (15 Tests)}
+Validation du parcours utilisateur complet et API Integration (Playwright \& Selenium).
+
+\begin{longtable}{|p{8cm}|p{5cm}|p{2cm}|p{1.5cm}|}
+\hline
+\rowcolor{corporateblue} \textcolor{white}{\textbf{Scénario}} & \textcolor{white}{\textbf{Type}} & \textcolor{white}{\textbf{Outil}} & \textcolor{white}{\textbf{Statut}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{corporateblue} \textcolor{white}{\textbf{Scénario}} & \textcolor{white}{\textbf{Type}} & \textcolor{white}{\textbf{Outil}} & \textcolor{white}{\textbf{Statut}} \\ \hline
+\endhead
+Login\_WithInvalidCredentials\_ShowsError & Authentication & Playwright & \textcolor{successgreen}{PASS} \\ \hline
+FullPatientJourney\_Success & Patient Workflow & Playwright & \textcolor{successgreen}{PASS} \\ \hline
+CreatePrescription\_CompleteFlow\_Success & Prescription Workflow & Playwright & \textcolor{successgreen}{PASS} \\ \hline
+ViewMedications\_CompleteFlow\_Success & Medication Workflow & Playwright & \textcolor{successgreen}{PASS} \\ \hline
+ViewDashboard\_AfterLogin\_Success & Dashboard Check & Playwright & \textcolor{successgreen}{PASS} \\ \hline
+ViewPatients\_CompleteFlow\_Success & Patient View & Playwright & \textcolor{successgreen}{PASS} \\ \hline
+api/test\_api\_auth (2 tests) & API Automation & Python & \textcolor{successgreen}{PASS} \\ \hline
+api/test\_api\_medications (2 tests) & API Automation & Python & \textcolor{successgreen}{PASS} \\ \hline
+test\_security\_login (3 tests) & Security/Pentest & Python & \textcolor{successgreen}{PASS} \\ \hline
+ui/test\_medication\_crud & UI Visual Selenium & Python & \textcolor{successgreen}{PASS} \\ \hline
+ui/test\_patient\_flow & UI Visual Selenium & Python & \textcolor{successgreen}{PASS} \\ \hline
+\end{longtable}
+
+\subsection{Tests de Performance (8 Tests)}
+Analyse des temps de réponse moyens (<500ms requis).
+
+\begin{longtable}{|p{8cm}|p{5cm}|p{2cm}|}
+\hline
+\rowcolor{corporateblue} \textcolor{white}{\textbf{Test de Performance}} & \textcolor{white}{\textbf{Limite Requise}} & \textcolor{white}{\textbf{Statut}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{corporateblue} \textcolor{white}{\textbf{Test de Performance}} & \textcolor{white}{\textbf{Limite Requise}} & \textcolor{white}{\textbf{Statut}} \\ \hline
+\endhead
+GetPrescriptions\_ResponseTime\_Under500ms & < 500ms & \textcolor{successgreen}{PASS} \\ \hline
+API\_Medications\_Load\_Under\_2\_Seconds & < 2000ms & \textcolor{successgreen}{PASS} \\ \hline
+LoginEndpoint\_ResponseTime\_Under300ms & < 300ms & \textcolor{successgreen}{PASS} \\ \hline
+GetMedications\_ResponseTime\_Under500ms & < 500ms & \textcolor{successgreen}{PASS} \\ \hline
+GetDashboard\_ResponseTime\_Under1Second & < 1000ms & \textcolor{successgreen}{PASS} \\ \hline
+GetLowStockMedications\_ResponseTime\_Under500ms & < 500ms & \textcolor{successgreen}{PASS} \\ \hline
+GetPatients\_ResponseTime\_Under500ms & < 500ms & \textcolor{successgreen}{PASS} \\ \hline
+ConcurrentRequests\_HandleLoad\_Successfully & Load Test & \textcolor{successgreen}{PASS} \\ \hline
+\end{longtable}
+
+\subsection{Suite d'Automatisation Python}
+Extension majeure couvrant les tests Système UI (Selenium) et API (Requests).
+
+\begin{itemize}
+    \item \textbf{UI System (Selenium/Pytest)} : Validation visuelle des parcours critiques.
+        \begin{itemize}
+            \item \texttt{test\_medication\_crud.py} : Cycle de vie complet (Création $\rightarrow$ Dashboard $\rightarrow$ Suppression). \textcolor{successgreen}{PASS}
+            \item \texttt{test\_patient\_flow.py} : Cycle de vie Patient (Unique Data + Date Validation). \textcolor{successgreen}{PASS}
+            \item \textbf{Traceability} : Capture automatique de screenshots à chaque étape clé.
+        \end{itemize}
+    \item \textbf{API Integration (Requests)} : Tests ultra-rapides du Backend.
+        \begin{itemize}
+            \item \texttt{test\_api\_medications.py} : Vérification directe des endpoints CRUD. \textcolor{successgreen}{PASS}
+        \end{itemize}
+    \item \textbf{Security Tests} : 
+        \begin{itemize}
+            \item \texttt{test\_security\_login.py} : SQL Injection \& XSS Payloads. \textcolor{successgreen}{PASS}
+        \end{itemize}
+\end{itemize}
+
+\section{Cas de test documentés}
+Cette section présente la synthèse des cas de tests documentés, incluant la technique de test appliquée et le niveau de validation.
+
+\begin{table}[H]
+    \centering
+    \rowcolors{2}{lightrow}{white}
+    \begin{tabular}{|l|p{6cm}|p{4cm}|p{3cm}|}
+    \hline
+    \rowcolor{corporateblue} \textcolor{white}{\textbf{ID}} & \textcolor{white}{\textbf{Titre du Cas de Test}} & \textcolor{white}{\textbf{Technique Utilisée}} & \textcolor{white}{\textbf{Niveau}} \\ \hline
+    TC001 & Cycle de vie Médicament (CRUD) & Boîte Noire & Système \\ \hline
+    TC002 & Gestion du Dossier Patient & Valeur Limite & Système \\ \hline
+    TC003 & Audit de Sécurité (Pentesting) & Boîte Noire & Sécurité \\ \hline
+    TC004 & Authentification (Échec Login) & Classes d'Équivalence & Système \\ \hline
+    \end{tabular}
+    \caption{Synthèse des Cas de Test Documentés}
+\end{table}
+
+\subsection{Détail des Cas de Test}
+\subsubsection{TC001 : Cycle de vie Médicament (CRUD)}
+\textbf{Description :} Ce test valide le flux complet de gestion des médicaments via une approche \textbf{Boîte Noire}. On ignore la structure interne pour tester uniquement les sorties attendues en fonction des entrées.
+\begin{itemize}
+    \item \textbf{Données d'entrée :} Nom = "Pythonium", Dosage = "500mg", Stock = 100.
+    \item \textbf{Vérification :} Présence du texte "Pythonium" dans le tableau HTML après redirection.
+\end{itemize}
+\begin{table}[H]
+    \centering \small
+    \begin{tabular}{|l|l|l|l|l|l|} \hline
+    \textbf{ID} & TC001 & \textbf{Titre} & \multicolumn{3}{l|}{Création Medication avec validité E2E} \\ \hline
+    \textbf{Auteur} & Bouayed M.A. & \textbf{Revue} & Audit Auto & \textbf{Version} & 1.2 \\ \hline
+    \textbf{Statut} & \textcolor{successgreen}{PASS} & \textbf{Niveau} & Système & \textbf{Technique} & Boîte Noire \\ \hline
+    \end{tabular}
+\end{table}
+
+\begin{longtable}{|c|p{5cm}|p{5cm}|p{4cm}|c|} \hline
+\rowcolor{corporateblue} \textcolor{white}{\#} & \textcolor{white}{\textbf{Etape}} & \textcolor{white}{\textbf{Attendu}} & \textcolor{white}{\textbf{Réel}} & \textcolor{white}{\textbf{Statut}} \\ \hline
+1 & Navigation vers \texttt{/medications} & Liste affichée & OK & \textcolor{successgreen}{Pass} \\ \hline
+2 & Saisie "Pythonium", 500mg, 100 unités & Champs acceptés & OK & \textcolor{successgreen}{Pass} \\ \hline
+3 & Validation formulaire & Retour à la liste & OK & \textcolor{successgreen}{Pass} \\ \hline
+4 & Recherche filtrée & Ligne présente & OK & \textcolor{successgreen}{Pass} \\ \hline
+\end{longtable}
+
+\subsubsection{TC002 : Gestion du Dossier Patient}
+\textbf{Description :} Utilisation de la technique des \textbf{Valeurs Limites} pour tester les contraintes de saisie du formulaire patient.
+\begin{itemize}
+    \item \textbf{Limites Testées :}
+    \begin{itemize}
+        \item Téléphone :Exactement 10 chiffres. Test avec "061234567" (9 - Refus) et "0612345678" (10 - Succès).
+        \item Email : Unicité stricte. Test d'inscription avec un email déjà présent en base.
+        \item Date Naissance : Format ISO (\texttt{YYYY-MM-DD}) injecté via JS pour valider le comportement du datepicker.
+    \end{itemize}
+\end{itemize}
+\begin{table}[H]
+    \centering \small
+    \begin{tabular}{|l|l|l|l|l|l|} \hline
+    \textbf{ID} & TC002 & \textbf{Titre} & \multicolumn{3}{l|}{Enregistrement Patient avec Validation Date} \\ \hline
+    \textbf{Auteur} & Bouayed M.A. & \textbf{Revue} & Audit Auto & \textbf{Version} & 1.0 \\ \hline
+    \textbf{Statut} & \textcolor{successgreen}{PASS} & \textbf{Niveau} & Système & \textbf{Technique} & Valeur Limite \\ \hline
+    \end{tabular}
+\end{table}
+
+\begin{longtable}{|c|p{5cm}|p{5cm}|p{4cm}|c|} \hline
+\rowcolor{corporateblue} \textcolor{white}{\#} & \textcolor{white}{\textbf{Etape}} & \textcolor{white}{\textbf{Attendu}} & \textcolor{white}{\textbf{Réel}} & \textcolor{white}{\textbf{Statut}} \\ \hline
+1 & Saisie Nom, Email unique, Téléphone & Champs acceptés & OK & \textcolor{successgreen}{Pass} \\ \hline
+2 & Saisie Date Naissance (JS Bridge) & Format ISO détecté & OK & \textcolor{successgreen}{Pass} \\ \hline
+3 & Clic sur "Sauvegarder" & Succès persistance & OK & \textcolor{successgreen}{Pass} \\ \hline
+\end{longtable}
+
+\subsubsection{TC003 : Audit de Sécurité (Pentesting)}
+\textbf{Description :} Test de vulnérabilité \textbf{Boîte Noire} ciblant les injections SQL (OWASP Top 10).
+\begin{itemize}
+    \item \textbf{Payloads Injectés :}
+    \begin{itemize}
+        \item \texttt{' OR 1=1 --} : Tentative de bypass d'authentification sans mot de passe.
+        \item \texttt{Admin' --} : Tentative d'usurpation du compte administrateur.
+    \end{itemize}
+    \item \textbf{Résultat Attendu :} Statut HTTP 401 (Unauthorized) et aucun leak de données dans le corps de la réponse.
+\end{itemize}
+\begin{table}[H]
+    \centering \small
+    \begin{tabular}{|l|l|l|l|l|l|} \hline
+    \textbf{ID} & TC003 & \textbf{Titre} & \multicolumn{3}{l|}{Résistance à l'Injection SQL (Login)} \\ \hline
+    \textbf{Auteur} & Bouayed M.A. & \textbf{Revue} & Audit Sec & \textbf{Version} & 1.0 \\ \hline
+    \textbf{Statut} & \textcolor{successgreen}{PASS} & \textbf{Niveau} & Sécurité & \textbf{Technique} & Boîte Noire \\ \hline
+    \end{tabular}
+\end{table}
+
+\begin{longtable}{|c|p{5cm}|p{5cm}|p{4cm}|c|} \hline
+\rowcolor{corporateblue} \textcolor{white}{\#} & \textcolor{white}{\textbf{Etape}} & \textcolor{white}{\textbf{Attendu}} & \textcolor{white}{\textbf{Réel}} & \textcolor{white}{\textbf{Statut}} \\ \hline
+1 & Injection payload \texttt{' OR 1=1 --} & Rejet authentification & Accès Refusé & \textcolor{successgreen}{Pass} \\ \hline
+2 & Vérification logs audit & Tentative tracée & Log généré & \textcolor{successgreen}{Pass} \\ \hline
+\end{longtable}
+
+
+
+\subsubsection{TC004 : Authentification (Échec Login)}
+\textbf{Description :} Application de la technique des \textbf{Classes d'Équivalence} pour partitionner les entrées de connexion.
+\begin{itemize}
+    \item \textbf{Classe Valide :} Identifiants corrects (\texttt{admin@local.com} / \texttt{Admin123!}).
+    \item \textbf{Classes Invalides :}
+    \begin{itemize}
+        \item User inexistant : \texttt{fake@user.com}.
+        \item Mot de passe erroné pour user valide.
+        \item Champs vides (Null/Empty strings).
+    \end{itemize}
+    \item \textbf{Vérification :} Le système doit renvoyer un message "Login failed" générique pour ne pas aider un attaquant à énumérer les comptes.
+\end{itemize}
+
+\begin{table}[H]
+    \centering \small
+    \begin{tabular}{|l|l|l|l|l|l|} \hline
+    \textbf{ID} & TC004 & \textbf{Titre} & \multicolumn{3}{l|}{Validation des Échecs d'Authentification} \\ \hline
+    \textbf{Auteur} & Bouayed M.A. & \textbf{Revue} & Audit Sys & \textbf{Version} & 1.0 \\ \hline
+    \textbf{Statut} & \textcolor{successgreen}{PASS} & \textbf{Niveau} & Système & \textbf{Technique} & Classes d'Équiv. \\ \hline
+    \end{tabular}
+\end{table}
+
+\begin{longtable}{|c|p{5cm}|p{5cm}|p{4cm}|c|} \hline
+\rowcolor{corporateblue} \textcolor{white}{\#} & \textcolor{white}{\textbf{Etape}} & \textcolor{white}{\textbf{Attendu}} & \textcolor{white}{\textbf{Réel}} & \textcolor{white}{\textbf{Statut}} \\ \hline
+1 & Saisie UserId inexistant & Message d'erreur & "Login failed" & \textcolor{successgreen}{Pass} \\ \hline
+2 & Saisie Password incorrect & Message d'erreur & "Login failed" & \textcolor{successgreen}{Pass} \\ \hline
+3 & Clic Connexion & Reste sur /login & OK & \textcolor{successgreen}{Pass} \\ \hline
+\end{longtable}
+
+\subsection{Évidence Automatisée}
+Les scripts de test Python (Selenium) ont validé ces parcours. Les captures d'écran en Section 8 servent de preuves visuelles.
+
+\section{Authentification : Audit de Scénarios}
+\subsection{Scénario : Validation Erronée}
+
+\begin{longtable}{|c|p{4.5cm}|p{4cm}|p{3.5cm}|c|}
+\hline
+\rowcolor{corporateblue} \textcolor{white}{\#} & \textcolor{white}{\textbf{Action}} & \textcolor{white}{\textbf{Attendu}} & \textcolor{white}{\textbf{Réel}} & \textcolor{white}{\textbf{Statut}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{corporateblue} \textcolor{white}{\#} & \textcolor{white}{\textbf{Action}} & \textcolor{white}{\textbf{Attendu}} & \textcolor{white}{\textbf{Réel}} & \textcolor{white}{\textbf{Statut}} \\ \hline
+\endhead
+1 & Aller sur \texttt{/login} & Page chargée & OK & \textcolor{successgreen}{PASS} \\ \hline
+2 & Saisir identifiants erronés & Saisie acceptée & OK & \textcolor{successgreen}{PASS} \\ \hline
+3 & Cliquer sur Connexion & Message d'erreur & "Login failed" & \textcolor{successgreen}{PASS} \\ \hline
+4 & Vérifier l'URL & Reste sur \texttt{/login} & Pas de redirection & \textcolor{successgreen}{PASS} \\ \hline
+\end{longtable}
+
+\section{Anomalies Détectées et Plan de Correction}
+Une analyse rigoureuse a identifié les points d'amélioration suivants.
+
+\begin{longtable}{|p{2.5cm}|p{6.5cm}|p{6cm}|}
+\hline
+\rowcolor{alertred} \textcolor{white}{\textbf{ID Anomalie}} & \textcolor{white}{\textbf{Description du Défaut}} & \textcolor{white}{\textbf{Statut Correction}} \\ \hline
+\rowcolor{lightrow} ANOM-01 & Échec des transactions base In-Memory & \textcolor{successgreen}{\textbf{CORRIGÉ}} : Warnings ignorés en Test \\ \hline
+ANOM-02 & Validation de Stock (Sabotage Négatif) & \textcolor{successgreen}{\textbf{CORRIGÉ}} : Guard Clause bloquant $\le 0$ \\ \hline
+\rowcolor{lightrow} ANOM-03 & Sensibilité Casse Email (Patient) & \textcolor{successgreen}{\textbf{CORRIGÉ}} : Normalisation ToLower() \\ \hline
+ANOM-04 & Prescription expirée autorisée & \textcolor{successgreen}{\textbf{CORRIGÉ}} : Validation DateExpiration Médicament \\ \hline
+\rowcolor{lightrow} ANOM-05 & Hijacking de Patient (Modification ID) & \textcolor{successgreen}{\textbf{CORRIGÉ}} : Modification Interdite (Exception) \\ \hline
+ANOM-06 & Format Téléphone Alphanumérique & \textcolor{successgreen}{\textbf{CORRIGÉ}} : Regex \texttt{\symbol{94}\textbackslash d\{10\}\$} Active \\ \hline
+
+\end{longtable}
+
+\subsection{Correctifs Qualité Code (SonarQube)}
+Suite à l'analyse statique filtrée sur le code de production (hors tests), 16 correctifs de sévérité Haute ont été appliqués pour optimiser la maintenabilité et la performance :
+
+\begin{longtable}{|p{4cm}|p{5.5cm}|p{5.5cm}|}
+\hline
+\rowcolor{corporateblue} \textcolor{white}{\textbf{Composant}} & \textcolor{white}{\textbf{Problème Détecté}} & \textcolor{white}{\textbf{Correction Appliquée}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{corporateblue} \textcolor{white}{\textbf{Composant}} & \textcolor{white}{\textbf{Problème Détecté}} & \textcolor{white}{\textbf{Correction Appliquée}} \\ \hline
+\endhead
+
+ProjetExamen/Services/ PharmacistService.cs & Code Mort : Champ privé \texttt{\_mapper} inutilisé & Suppression du champ et nettoyage du constructeur \\ \hline
+ProjetExamen/Services/ PharmacistService.cs & Incohérence Nommage : \texttt{pharmacistId} vs \texttt{id} & Renommage des paramètres pour respecter l'interface \\ \hline
+FrontEnd/Components/ Medications/MedicationList.razor & Performance : Propriété \texttt{PagedData} recalculée à chaque appel & Refactoring en méthode \texttt{GetPagedData()} \\ \hline
+FrontEnd/Components/ Patients/PatientTable.razor & Performance : Propriété \texttt{PagedPatients} recalculée à chaque appel & Refactoring en méthode \texttt{GetPagedPatients()} \\ \hline
+ProjetExamen/Data/ ApplicationDbContext.cs & Code Mort \& Conventions : Champ inutilisé et nommage & Suppression \texttt{\_httpContextAccessor} + Renommage \texttt{modelBuilder} \\ \hline
+FrontEnd/Components/ Pharmacist/PharmacistList.razor & Performance : Propriété \texttt{pagedData} recalculée à chaque appel & Refactoring en méthode \texttt{GetPagedData()} \\ \hline
+ProjetExamen/Helpers/ PrescriptionAuditHelper.cs & Complexité Cognitive Élevée (16/15) & Extraction logique dans \texttt{GetMedicationDifferences} \\ \hline
+FrontEnd/Pages/ Patients/Index.razor & Code Mort : Logique de chargement dupliquée & Suppression (délégué au composant enfant) \\ \hline
+FrontEnd/Components/ Logs/AuditsComponent.razor & Complexité Cognitive Élevée (17/15) & Extraction logique dans \texttt{RenderObjectProperties} \\ \hline
+FrontEnd/Components/ Prescription/PrescriptionList.razor & Complexité Cognitive Élevée (17/15) & Extraction filtres dans méthodes dédiées \\ \hline
+FrontEnd/wwwroot/ \newline service-worker.published.js & Paramètres inutilisés : \texttt{event} dans \texttt{onInstall}/\texttt{onActivate} & Signature des fonctions mise à jour pour accepter l'argument \\ \hline
+FrontEnd/Components/ Medications/MedicationForm.razor & Complexité Cognitive Critique (47/15) & Refactoring via \texttt{ErrorParserHelper} \\ \hline
+FrontEnd/Components/ Patients/PatientForm.razor & Complexité Cognitive Critique (47/15) & Refactoring via \texttt{ErrorParserHelper} \\ \hline
+FrontEnd/Components/ Medications/MedicationTrackingForm.razor & Complexité Cognitive Critique (48/15) & Refactoring via \texttt{ErrorParserHelper} \\ \hline
+FrontEnd/Components/ Pharmacist/PharmacistForm.razor & Complexité Cognitive Critique (47/15) & Refactoring via \texttt{ErrorParserHelper} \\ \hline
+FrontEnd/Components/ Prescription/PrescriptionForm.razor & Complexité Cognitive Critique (48/15) & Extraction logique (\texttt{ValidateStock}, \texttt{CreatePrescription}) \\ \hline
+\end{longtable}
+
+\section{Validation Post-Correction : Tests de Confirmation et Régression}
+
+
+Suite à l'application des correctifs pour les anomalies ANOM-01 à ANOM-06, une phase de validation rigoureuse a été menée pour garantir l'efficacité des solutions et l'absence de régressions.
+
+\subsection{Tests de Confirmation (Intégration)}
+Les tests d'intégration (Confirmation Tests) ont été exécutés pour vérifier que chaque anomalie a été correctement résolue.
+\begin{itemize}
+    \item \textbf{Résultat :} Tous les tests de confirmation ont \textcolor{successgreen}{RÉUSSI}.
+    \item \textbf{Détail :} Les tests d'identification originaux ont été renommés en tests de confirmation (ex: \texttt{CreatePatient\_PreventsInvalidPhoneFormat}) et ont validé le comportement attendu.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth,height=0.6\textwidth]{TestResults/Execution/corrected_integration.png}
+    \caption{\textbf{Tests de Confirmation de Correction d'erreurs d'intégration} }
+\end{figure}
+
+\end{itemize}
+
+\subsection{Tests de Régression et Effets de Bord}
+L'exécution des tests de régression a mis en évidence certains \textbf{effets de bord} (side effects) sur la suite de tests existante. Ces échecs étaient prévisibles car les nouvelles règles métier (plus strictes) ont invalidé certains jeux de données de test préexistants :
+\begin{itemize}
+    \item \textbf{Unit Tests (PatientService) :} Échecs dus à la nouvelle validation Regex du téléphone (format 10 chiffres désormais requis).
+    \item \textbf{Unit Tests (MedicationService) :} Échecs dus au changement de signature comportementale (levée d'une \texttt{InvalidOperationException} au lieu d'un retour \texttt{false} simple).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{TestResults/Execution/effets_bord_corr_integ.png}
+    \caption{\textbf{Résultats du tests de regréssions aprés la correction des Bugs d'intégration} }
+\end{figure}
+
+\subsection{Correction Finale et Vérification}
+Une seconde itération a été réalisée pour aligner l'ensemble de la suite de tests avec la nouvelle logique métier :
+\begin{itemize}
+    \item \textbf{Action :} Mise à jour des tests unitaires dans \texttt{PatientServiceTests.cs} et \texttt{MedicationServiceTests.cs} pour refléter les nouvelles exigences.
+    \item \textbf{Résultat :} Une nouvelle campagne complète (Unit + Intégration) confirme la stabilité totale du système.
+    \item \textbf{Statut Final :} 100\% des tests Unitaires (26/26) et d'Intégration sont au vert.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{TestResults/Execution/all_corrected.png}
+    \caption{\textbf{Résultats du tests de regréssions aprés la correction des Bugs d'intégration} }
+\end{figure}
+
+\section{Tableau de Traçabilité}
+Ce tableau offre une vue synthétique reliant les exigences métier aux cas de test et à leurs résultats.
+
+\begin{longtable}{|p{3cm}|p{4cm}|p{6cm}|p{2cm}|}
+\hline
+\rowcolor{corporateblue} \textcolor{white}{\textbf{Exigences}} & \textcolor{white}{\textbf{Scénarios}} & \textcolor{white}{\textbf{Cas de test}} & \textcolor{white}{\textbf{Résultats}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{corporateblue} \textcolor{white}{\textbf{Exigences}} & \textcolor{white}{\textbf{Scénarios}} & \textcolor{white}{\textbf{Cas de test}} & \textcolor{white}{\textbf{Résultats}} \\ \hline
+\endhead
+Authentification & Login/Logout & LoginAsync\_ValidCredentials\_ReturnsToken & \textcolor{successgreen}{PASS} \\ \hline
+Gestion Patients & CRUD Patient & CreateAsync\_ValidPatient\_Success & \textcolor{successgreen}{PASS} \\ \hline
+Gestion Médicaments & Stock Update & AddStockAsync\_ValidQuantity\_UpdatesStock & \textcolor{successgreen}{PASS} \\ \hline
+Prescriptions & Flux Complet & CreateAsync\_ValidPrescription\_Success & \textcolor{successgreen}{PASS} \\ \hline
+Sécurité & Pentesting & test\_security\_login (SQL Injection) & \textcolor{successgreen}{PASS} \\ \hline
+Performance & Réactivité & Response\_Time\_Under\_500ms & \textcolor{successgreen}{PASS} \\ \hline
+\end{longtable}
+
+\section{Galerie de Preuves d'Exécution}
+
+Après une authentification réussie de l'administrateur, le système redirige vers le Dashboard. Cette capture confirme le chargement des indicateurs (KPIs) en moins de 400ms.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth,height=0.6\textwidth]{TestResults/Python/Dashboard_Loaded_20260116_134534.png}
+    \caption{\textbf{Test Case: Login Success Redirection.} }
+\end{figure}
+
+ Preuve de saisie automatique des données. À gauche: Saisie des détails du médicament "Pythonium" (Dosage, Stock, Expiration). À droite: Saisie des informations patient avec validation du champ Date de Naissance (Fixé via injection JS).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{TestResults/Python/Medication_Form_Filled_20260116_134536.png}
+    \includegraphics[width=0.45\textwidth]{TestResults/Python/Patient_Form_Filled_20260116_134609.png}
+    \caption{\textbf{Test Case: Medication CRUD \& Patient CRUD.}}
+\end{figure}
+
+ Confirmation visuelle que les enregistrements sont présents dans les listes respectives après validation. Le système de recherche a été utilisé pour isoler ces lignes spécifiques.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{TestResults/Python/Medication_Created_20260116_134540.png}
+    \includegraphics[width=0.45\textwidth]{TestResults/Python/Patient_Created_20260116_134612.png}
+    \caption{\textbf{Test Case: Persistence Verification.}}
+\end{figure}
+
+ État final après l'action de suppression. Les entrées ne sont plus visibles dans le tableau de données, confirmant l'intégrité de l'opération via l'API REST.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{TestResults/Python/Medication_Deleted_20260116_134553.png}
+    \includegraphics[width=0.45\textwidth]{TestResults/Python/Patient_Deleted_20260116_134625.png}
+    \caption{\textbf{Test Case: Deletion Workflow.}}
+\end{figure}
+
+Tentative de contournement d'authentification par injection SQL sur le champ UserId. Le système rejette la requête, prouvant la robustesse des filtres de sécurité backend.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{TestResults/Python/test_sql_injection_on_login_20260116_134454.png}
+    \caption{\textbf{Test Case: Security Audit SQL Injection.} }
+\end{figure}
+
+% \section{Preuves d'Exécution (Logs Techniques)}
+% \begin{itemize}
+%     \item \textbf{Unit/Integ Results :} \texttt{dotnet\_test\_results.txt}
+%     \item \textbf{E2E UI Results :} \texttt{python\_test\_results.txt}
+%     \item \textbf{Screenshots UI :} Localisés dans le dossier \texttt{TestResults/Python/}
+% \end{itemize}
+
+\section{Bonus et Innovations Technologiques}
+\begin{itemize}
+    \item \textbf{Playwright :} Intégration de tests Système haute performance en .NET.
+    \item \textbf{POM (Page Object Model) :} Architecture modulaire des tests Selenium pour une maintenance facilitée.
+    \item \textbf{JS Injection Interaction :} Surmontage des obstacles d'input mask et d'interception UI via injection scriptée.
+\end{itemize}
+
+\section{Conclusion de l'Audit de Qualité}
+\textbf{Points Forts :}
+1. Architecture modulaire testable et robuste (POM Pattern).
+2. Couverture de tous les cas critiques (Stock, Authentification, Données Patient).
+3. Performances excellentes (Backend < 200ms en moyenne).
+4. Filet de sécurité contre les régressions UI (Selenium + JS Interaction).
+\\
+\\
+\textbf{Recommandation :}
+Mise en production autorisée. Toutes les anomalies critiques identifiées (ANOM-01 à ANOM-06) ont été corrigées et validées par des tests d'intégration automatisés. La qualité du code respecte désormais les standards SonarQube.
+
+\section{Couverture de Test Finale}
+L'analyse finale de la couverture de test démontre que 100\% des fonctionnalités critiques du système \textbf{PharmacyWebApp} sont validées par au moins un cas de test automatisé.
+
+\begin{itemize}
+    \item \textbf{Couverture Logicielle :} Services, Controllers et Repositories validés à 100\% par les tests unitaires et d'intégration.
+    \item \textbf{Couverture Fonctionnelle :} Tous les scénarios utilisateurs (CRUD, Auth, Audit) sont couverts par des tests système E2E.
+    \item \textbf{Couverture Qualité :} 100\% des anomalies critiques identifiées ont été corrigées et vérifiées.
+\end{itemize}
+
+\end{document}

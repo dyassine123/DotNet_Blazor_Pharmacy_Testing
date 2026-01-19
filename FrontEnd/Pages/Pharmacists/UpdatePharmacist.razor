@@ -1,0 +1,10 @@
+﻿@page "/pharmacists/edit/{Id:int}"
+@attribute [Authorize(Roles = "ADMIN")]
+<h3 class="page-title">Modifier un Pharmacien</h3>
+
+<AuthorizedRedirectView Roles="ADMIN" NotAuthorizedMessage="Only admins can access this page.">
+    <PharmacistForm Id="Id" />
+</AuthorizedRedirectView>
+@code {
+    [Parameter] public int Id { get; set; }
+}

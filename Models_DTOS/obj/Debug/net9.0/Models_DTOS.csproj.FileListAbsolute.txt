@@ -1,0 +1,12 @@
+C:\Users\amine\OneDrive\Desktop\ING2\.NET\ProjetExamen\Models_DTOS\bin\Debug\net9.0\Models_DTOS.deps.json
+C:\Users\amine\OneDrive\Desktop\ING2\.NET\ProjetExamen\Models_DTOS\bin\Debug\net9.0\Models_DTOS.dll
+C:\Users\amine\OneDrive\Desktop\ING2\.NET\ProjetExamen\Models_DTOS\bin\Debug\net9.0\Models_DTOS.pdb
+C:\Users\amine\OneDrive\Desktop\ING2\.NET\ProjetExamen\Models_DTOS\obj\Debug\net9.0\Models_DTOS.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\amine\OneDrive\Desktop\ING2\.NET\ProjetExamen\Models_DTOS\obj\Debug\net9.0\Models_DTOS.AssemblyInfoInputs.cache
+C:\Users\amine\OneDrive\Desktop\ING2\.NET\ProjetExamen\Models_DTOS\obj\Debug\net9.0\Models_DTOS.AssemblyInfo.cs
+C:\Users\amine\OneDrive\Desktop\ING2\.NET\ProjetExamen\Models_DTOS\obj\Debug\net9.0\Models_DTOS.csproj.CoreCompileInputs.cache
+C:\Users\amine\OneDrive\Desktop\ING2\.NET\ProjetExamen\Models_DTOS\obj\Debug\net9.0\Models_DTOS.sourcelink.json
+C:\Users\amine\OneDrive\Desktop\ING2\.NET\ProjetExamen\Models_DTOS\obj\Debug\net9.0\Models_DTOS.dll
+C:\Users\amine\OneDrive\Desktop\ING2\.NET\ProjetExamen\Models_DTOS\obj\Debug\net9.0\refint\Models_DTOS.dll
+C:\Users\amine\OneDrive\Desktop\ING2\.NET\ProjetExamen\Models_DTOS\obj\Debug\net9.0\Models_DTOS.pdb
+C:\Users\amine\OneDrive\Desktop\ING2\.NET\ProjetExamen\Models_DTOS\obj\Debug\net9.0\ref\Models_DTOS.dll

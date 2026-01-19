@@ -1,0 +1,13 @@
+{
+  "TestName": "Modification prescription avec audit",
+  "Timestamp": "2026-01-02T17:50:23.9290095+01:00",
+  "Status": "SUCCESS",
+  "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Modification prescription avec audit_20260102_175023_924_SUCCESS.png",
+  "TestData": {
+    "PatientId": 1,
+    "PharmacistId": 0,
+    "DateExpiration": "2026-02-16T16:50:23.9148575Z",
+    "Statut": "MODIFIED",
+    "Details": []
+  }
+}

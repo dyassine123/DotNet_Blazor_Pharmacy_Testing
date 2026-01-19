@@ -1,0 +1,211 @@
+﻿@inject PrescriptionService PrescriptionService
+@inject NavigationManager Nav
+
+<h3>Prescription Details</h3>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="alert alert-danger">@ErrorMessage</div>
+}
+else if (Prescription == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <!-- Prescription info -->
+    <div class="card p-3 mb-3">
+        <p><strong>Prescription ID:</strong> @Prescription.PrescriptionId</p>
+        <p><strong>Patient ID:</strong> @Prescription.PatientId</p>
+        <p><strong>Pharmacist ID:</strong> @Prescription.PharmacistId</p>
+        <p><strong>Date:</strong> @Prescription.DatePrescription.ToShortDateString()</p>
+        <p><strong>Expiration:</strong> @Prescription.DateExpiration.ToShortDateString()</p>
+        <p><strong>Status:</strong> @Prescription.Statut</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="card p-3 mb-3">
+        <div class="row g-3">
+            <div class="col-md-3">
+                <input class="form-control"
+                       placeholder="Filter by medication ID..."
+                       @bind="FilterMedicationId"
+                       @bind:event="oninput" />
+            </div>
+            <div class="col-md-3">
+                <input class="form-control"
+                       placeholder="Filter by posologie..."
+                       @bind="FilterPosologie"
+                       @bind:event="oninput" />
+            </div>
+            <div class="col-md-3">
+                <select class="form-control" @bind="PageSize">
+                    <option value="5">5 per page</option>
+                    <option value="10">10 per page</option>
+                    <option value="20">20 per page</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medications table -->
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Medication ID</th>
+                <th>Quantity</th>
+                <th>Posologie</th>
+                <th>Frequency</th>
+                <th>Duration</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var d in PagedDetails)
+            {
+                <tr @key="d.MedicationId">
+                    <td>@d.MedicationId</td>
+                    <td>@d.Quantite</td>
+                    <td>@d.Posologie</td>
+                    <td>@d.Frequence</td>
+                    <td>@d.Duree</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <span>Page @CurrentPage of @TotalPages</span>
+        <div>
+            <button class="btn btn-secondary me-2" @onclick="PrevPage" disabled="@(CurrentPage == 1)">
+                Previous
+            </button>
+            <button class="btn btn-secondary" @onclick="NextPage" disabled="@(CurrentPage == TotalPages)">
+                Next
+            </button>
+        </div>
+    </div>
+
+    <button class="btn btn-secondary mt-3" @onclick="GoBack">Back</button>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private PrescriptionDTO? Prescription;
+    private List<PrescriptionDetailDTO> FilteredDetails = new();
+    private List<PrescriptionDetailDTO> PagedDetails = new();
+
+    private string? filterMedicationId = "";
+    private string? FilterMedicationId
+    {
+        get => filterMedicationId;
+        set
+        {
+            filterMedicationId = value;
+            ApplyFilters();
+        }
+    }
+
+    private string? filterPosologie = "";
+    private string? FilterPosologie
+    {
+        get => filterPosologie;
+        set
+        {
+            filterPosologie = value;
+            ApplyFilters();
+        }
+    }
+
+    private int pageSize = 10;
+    private int PageSize
+    {
+        get => pageSize;
+        set
+        {
+            pageSize = value;
+            ApplyFilters();
+        }
+    }
+
+    private int currentPage = 1;
+    private int CurrentPage
+    {
+        get => currentPage;
+        set
+        {
+            currentPage = value;
+            UpdatePagination();
+        }
+    }
+
+    private int TotalPages = 1;
+    private string? ErrorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Prescription = await PrescriptionService.GetByIdAsync(Id);
+            if (Prescription == null)
+            {
+                ErrorMessage = "Prescription not found.";
+                return;
+            }
+            ApplyFilters();
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Error loading prescription: {ex.Message}";
+        }
+    }
+
+    private void ApplyFilters()
+    {
+        if (Prescription == null) return;
+
+        FilteredDetails = Prescription.Details
+            .Where(d =>
+                (string.IsNullOrWhiteSpace(FilterMedicationId) || d.MedicationId.ToString().Contains(FilterMedicationId)) &&
+                (string.IsNullOrWhiteSpace(FilterPosologie) || d.Posologie.Contains(FilterPosologie, StringComparison.OrdinalIgnoreCase))
+            ).ToList();
+
+        CurrentPage = 1;
+        UpdatePagination();
+    }
+
+    private void UpdatePagination()
+    {
+        if (FilteredDetails == null) return;
+
+        TotalPages = (int)Math.Ceiling(FilteredDetails.Count / (double)PageSize);
+        PagedDetails = FilteredDetails
+            .Skip((CurrentPage - 1) * PageSize)
+            .Take(PageSize)
+            .ToList();
+
+        StateHasChanged();
+    }
+
+    private void NextPage()
+    {
+        if (CurrentPage < TotalPages)
+        {
+            CurrentPage++;
+        }
+    }
+
+    private void PrevPage()
+    {
+        if (CurrentPage > 1)
+        {
+            CurrentPage--;
+        }
+    }
+
+    private void GoBack()
+    {
+        Nav.NavigateTo("/prescriptions");
+    }
+}

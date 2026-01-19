@@ -1,0 +1,59 @@
+{
+  "GeneratedAt": "2026-01-18T10:04:29.0295696+01:00",
+  "TotalTests": 1,
+  "Tests": [
+    {
+      "TestId": "TC-PRES-002",
+      "TestName": "Création prescription valide avec audit",
+      "RequirementIds": [
+        "RM-PRES-01",
+        "RM-STOCK-03",
+        "RM-AUD-01"
+      ],
+      "TestType": "Unit",
+      "Priority": "High",
+      "TestData": {
+        "Description": "Création d'une prescription valide avec vérification des transactions stock et audit",
+        "BusinessRules": [
+          "RM-PRES-01: Au moins un médicament",
+          "RM-STOCK-03: Transaction stock obligatoire",
+          "RM-AUD-01: Audit des actions critiques"
+        ],
+        "Expected": "Prescription créée avec transactions stock et audit"
+      },
+      "StartTime": "2026-01-18T10:04:28.9636654+01:00",
+      "EndTime": "2026-01-18T10:04:29.0292999+01:00",
+      "Duration": "00:00:00.0656345",
+      "Status": "SUCCESS",
+      "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Création prescription valide avec audit_20260118_100429_020_SUCCESS.png",
+      "Result": {
+        "PrescriptionId": 1,
+        "StockTransactions": 1,
+        "AuditCalled": true,
+        "FinalStock": 90
+      },
+      "Exception": null,
+      "StackTrace": null
+    }
+  ],
+  "Requirements": [
+    {
+      "RequirementId": "RM-PRES-01",
+      "TestIds": [
+        "TC-PRES-002"
+      ]
+    },
+    {
+      "RequirementId": "RM-STOCK-03",
+      "TestIds": [
+        "TC-PRES-002"
+      ]
+    },
+    {
+      "RequirementId": "RM-AUD-01",
+      "TestIds": [
+        "TC-PRES-002"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+﻿@page "/prescriptions/{PrescriptionId:int}/audits"
+
+@inject PrescriptionAuditService AuditClient
+@inject PharmacistService PharmacistClient
+@inject NavigationManager Nav
+
+<h3>Audit Trail — Prescription @PrescriptionId</h3>
+
+@if (isLoading)
+{
+    <p>Loading...</p>
+}
+else if (audits == null || !audits.Any())
+{
+    <p>No audit records found.</p>
+}
+else
+{
+    <div class="timeline">
+        @foreach (var a in audits)
+        {
+            var color = GetColor(a.Action);
+            var icon = GetIcon(a.Action);
+
+            PharmacistDTO? pharmacist = null;
+
+            if (a.PharmacistId > 0 && pharmacistCache.ContainsKey(a.PharmacistId))
+            {
+                pharmacist = pharmacistCache[a.PharmacistId];
+            }
+
+            <div class="card mb-3 shadow-sm border-@color">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <span class="me-2">@icon</span>
+                            <strong class="text-@color">@a.Action</strong>
+
+                            <div class="small text-muted mt-1">
+
+                                @if (a.PharmacistId > 0 && pharmacist == null)
+                                {
+                                    <div>Pharmacist ID: @a.PharmacistId</div>
+                                }
+
+                                @if (pharmacist != null)
+                                {
+                                    <div class="mt-1">
+                                        Pharmacist: <strong>@pharmacist.Prenom @pharmacist.Nom</strong>
+                                        <div class="small">
+                                            📞 @pharmacist.Telephone
+                                            ✉️ @pharmacist.Email
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="text-end small text-muted">
+                            @a.CreatedAt.ToLocalTime().ToString("g")
+                        </div>
+                    </div>
+
+                    <!-- JSON diff -->
+                    <button class="btn btn-outline-secondary btn-sm mt-3"
+                            @onclick="() => Toggle(a.AuditId)">
+                        @(expanded.Contains(a.AuditId) ? "Hide changes ▲" : "Show changes ▼")
+                    </button>
+
+                    @if (expanded.Contains(a.AuditId))
+                    {
+                        <pre class="bg-light p-3 mt-2 rounded border">
+            @FormatJson(a.ChampsModifies)
+                                    </pre>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public int PrescriptionId { get; set; }
+
+    private bool isLoading = true;
+    private IEnumerable<PrescriptionAuditDTO>? audits;
+
+    private HashSet<int> expanded = new();
+    private Dictionary<int, PharmacistDTO?> pharmacistCache = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAudits();
+    }
+
+    private async Task LoadAudits()
+    {
+        isLoading = true;
+
+        audits = await AuditClient.GetByPrescription(PrescriptionId);
+
+        // preload pharmacists where needed
+        foreach (var a in audits)
+        {
+            if (a.PharmacistId > 0 && !pharmacistCache.ContainsKey(a.PharmacistId))
+            {
+                pharmacistCache[a.PharmacistId] = await PharmacistClient.GetByIdAsync(a.PharmacistId);
+            }
+        }
+
+        isLoading = false;
+    }
+
+    private void Toggle(int auditId)
+    {
+        if (expanded.Contains(auditId))
+            expanded.Remove(auditId);
+        else
+            expanded.Add(auditId);
+    }
+
+    private string FormatJson(string? json)
+    {
+        if (string.IsNullOrWhiteSpace(json))
+            return "{}";
+
+        try
+        {
+            var parsed = System.Text.Json.JsonSerializer.Deserialize<object>(json);
+            return System.Text.Json.JsonSerializer.Serialize(
+                parsed,
+                new System.Text.Json.JsonSerializerOptions { WriteIndented = true }
+            );
+        }
+        catch
+        {
+            return json; // fallback
+        }
+    }
+
+    private string GetColor(string action) =>
+        action.ToUpper() switch
+        {
+            "ADD" => "success",
+            "REMOVE" => "danger",
+            "UPDATE" => "primary",
+            "DELETE" => "danger",
+            _ => "secondary"
+        };
+
+    private string GetIcon(string action) =>
+        action.ToUpper() switch
+        {
+            "ADD" => "➕",
+            "REMOVE" => "🗑️",
+            "UPDATE" => "✏️",
+            "DELETE" => "🗑️",
+            _ => "ℹ️"
+        };
+}

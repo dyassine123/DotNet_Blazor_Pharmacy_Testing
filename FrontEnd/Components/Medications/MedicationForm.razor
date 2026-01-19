@@ -1,0 +1,195 @@
+﻿@inject MedicationService MedicationService
+@inject NavigationManager Nav
+@inject IJSRuntime JSRuntime
+
+<h3 class="page-title">@((Id == null) ? "Ajouter un médicament" : "Modifier un médicament")</h3>
+
+<div class="card shadow-sm form-card">
+    <div class="card-body">
+
+        <EditForm Model="model" OnValidSubmit="Submit">
+            <DataAnnotationsValidator />
+
+            @if (ValidationErrors.Any())
+            {
+                <div class="alert alert-danger">
+                    <h5 class="alert-heading">Erreurs de validation:</h5>
+                    <ul class="mb-0">
+                        @foreach (var error in ValidationErrors)
+                        {
+                            <li>@error</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(ApiError))
+            {
+                <div class="alert alert-danger">
+                    <h5 class="alert-heading">Erreur:</h5>
+                    <p class="mb-0">@ApiError</p>
+                </div>
+            }
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nom *</label>
+                    <InputText class="@GetFieldClass(nameof(model.Nom))" @bind-Value="model.Nom" />
+                    <ValidationMessage For="@(() => model.Nom)" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nom Générique *</label>
+                    <InputText class="@GetFieldClass(nameof(model.NomGenerique))" @bind-Value="model.NomGenerique" />
+                    <ValidationMessage For="@(() => model.NomGenerique)" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Fabricant</label>
+                    <InputText class="@GetFieldClass(nameof(model.Fabricant))" @bind-Value="model.Fabricant" />
+                    <ValidationMessage For="@(() => model.Fabricant)" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Forme *</label>
+                    <InputText class="@GetFieldClass(nameof(model.Forme))" @bind-Value="model.Forme" />
+                    <ValidationMessage For="@(() => model.Forme)" />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Dosage *</label>
+                    <InputText class="@GetFieldClass(nameof(model.Dosage))" @bind-Value="model.Dosage" />
+                    <ValidationMessage For="@(() => model.Dosage)" />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Unité Dosage</label>
+                    <InputText class="@GetFieldClass(nameof(model.UnitéDosage))" @bind-Value="model.UnitéDosage" />
+                    <ValidationMessage For="@(() => model.UnitéDosage)" />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Stock *</label>
+                    <InputNumber class="@GetFieldClass(nameof(model.Stock))" @bind-Value="model.Stock" />
+                    <ValidationMessage For="@(() => model.Stock)" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Date d'expiration</label>
+                    <InputDate class="@GetFieldClass(nameof(model.DateExpiration))" @bind-Value="model.DateExpiration" />
+                    <ValidationMessage For="@(() => model.DateExpiration)" />
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <label class="form-label">Classe Thérapeutique</label>
+                    <InputText class="@GetFieldClass(nameof(model.ClasseTherapeutique))" @bind-Value="model.ClasseTherapeutique" />
+                    <ValidationMessage For="@(() => model.ClasseTherapeutique)" />
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <label class="form-label">Description</label>
+                    <InputTextArea class="@GetFieldClass(nameof(model.Description))" @bind-Value="model.Description" />
+                    <ValidationMessage For="@(() => model.Description)" />
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success" disabled="@IsSubmitting">
+                    @if (IsSubmitting)
+                    {
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        <span class="ms-2">En cours...</span>
+                    }
+                    else
+                    {
+                        @(Id == null ? "Ajouter" : "Mettre à jour")
+                    }
+                </button>
+                <button type="button" class="btn btn-secondary" @onclick="Cancel" disabled="@IsSubmitting">
+                    Annuler
+                </button>
+            </div>
+        </EditForm>
+    </div>
+</div>
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    private MedicationCreateDTO model = new();
+    private List<string> ValidationErrors = new();
+    private Dictionary<string, List<string>> FieldErrors = new();
+    private string ApiError = string.Empty;
+    private bool IsSubmitting = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Id != null)
+        {
+            var med = await MedicationService.GetByIdAsync(Id.Value);
+            if (med != null)
+            {
+                model = new MedicationCreateDTO
+                {
+                    Nom = med.Nom,
+                    NomGenerique = med.NomGenerique,
+                    Fabricant = med.Fabricant,
+                    Forme = med.Forme,
+                    Dosage = med.Dosage,
+                    UnitéDosage = med.UnitéDosage,
+                    Stock = med.Stock,
+                    DateExpiration = med.DateExpiration,
+                    ClasseTherapeutique = med.ClasseTherapeutique,
+                    Description = med.Description
+                };
+            }
+        }
+    }
+
+    private string GetFieldClass(string fieldName)
+    {
+        var baseClass = "form-control";
+        return FieldHasError(fieldName) ? $"{baseClass} is-invalid" : baseClass;
+    }
+
+    private async Task Submit()
+    {
+        IsSubmitting = true;
+        ValidationErrors.Clear();
+        FieldErrors.Clear();
+        ApiError = string.Empty;
+
+        try
+        {
+            if (Id == null)
+                await MedicationService.CreateAsync(model);
+            else
+                await MedicationService.UpdateAsync(Id.Value, model);
+
+            Nav.NavigateTo("/medications");
+        }
+        catch (Exception ex)
+        {
+            ParseError(ex.Message);
+        }
+        finally
+        {
+            IsSubmitting = false;
+        }
+    }
+
+    private void ParseError(string errorMessage)
+    {
+        FrontEnd.Helpers.ErrorParserHelper.ParseError(errorMessage, ValidationErrors, FieldErrors, msg => ApiError = msg);
+    }
+
+    private bool FieldHasError(string fieldName)
+    {
+        return FieldErrors.ContainsKey(fieldName);
+    }
+
+    private void Cancel()
+    {
+        Nav.NavigateTo("/medications");
+    }
+}

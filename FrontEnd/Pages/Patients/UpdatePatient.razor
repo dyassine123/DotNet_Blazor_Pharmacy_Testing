@@ -1,0 +1,29 @@
+﻿@page "/patients/edit/{PatientId:int}"
+@inject PatientService PatientService
+@inject NavigationManager Navigation
+
+<h3>Modifier Patient</h3>
+
+@if (patient == null)
+{
+    <p><em>Chargement...</em></p>
+}
+else
+{
+    <PatientForm Patient="patient" OnSaved="NavigateBack" />
+}
+
+@code {
+    [Parameter] public int PatientId { get; set; }
+    private PatientDTO? patient;
+
+    protected override async Task OnInitializedAsync()
+    {
+        patient = await PatientService.GetByIdAsync(PatientId);
+    }
+
+    private void NavigateBack()
+    {
+        Navigation.NavigateTo("/patients");
+    }
+}

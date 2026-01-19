@@ -1,0 +1,12 @@
+[00:27:30.988] [INFO] 🚀 Début du test: PrescriptionServiceTests
+[00:27:30.988] [INFO] 📅 Heure de début: 2025-12-17 00:27:30.988
+[00:27:30.988] [INFO] Initialisation des données de test...
+[00:27:30.995] [INFO] ✅ 3 médicaments ajoutés
+[00:27:30.995] [INFO] ✅ Patient ajouté
+[00:27:30.995] [INFO] ✅ Pharmacien ajouté
+[00:27:30.995] [INFO] ✅ Données initialisées avec succès (5 entités sauvegardées)
+[00:27:30.995] [INFO] 📊 Statistiques base: 3 médicaments, 1 patients, 1 pharmaciens
+[00:27:30.995] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire
+[00:27:30.997] [INFO] 👤 Utilisateur courant configuré: pharmacist-123
+[00:27:30.998] [INFO] 🏁 Fin du test à: 2025-12-17 00:27:30.998
+[00:27:30.998] [INFO] ⏱️  Durée totale: 00:00:00.010

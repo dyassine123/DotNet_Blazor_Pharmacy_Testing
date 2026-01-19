@@ -1,0 +1,7 @@
+﻿@page "/prescriptions/edit/{Id:int}"
+<h3 class="page-title">Modifier une Prescription</h3>
+<PrescriptionForm Id="@Id" />
+
+@code {
+    [Parameter] public int Id { get; set; }
+}

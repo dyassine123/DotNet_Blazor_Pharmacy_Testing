@@ -1,0 +1,10 @@
+[12:42:53.913] [INFO] 🚀 Début du test: PrescriptionServiceTests
+[12:42:53.914] [INFO] 📅 Heure de début: 2026-01-02 12:42:53.914
+[12:42:54.029] [INFO] Initialisation des données de test...
+[12:42:54.483] [INFO] ✅ Données de test initialisées
+[12:42:54.484] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire
+[12:42:54.485] [INFO] 👤 Utilisateur courant configuré: pharmacist-123
+[12:42:54.486] [INFO] ▶ Tentative avec quantité négative...
+[12:42:54.499] [SUCCESS] ✅ SUCCÈS: Validation échouée comme attendu (quantité négative)
+[12:42:54.541] [INFO] 🏁 Fin du test à: 2026-01-02 12:42:54.541
+[12:42:54.541] [INFO] ⏱️  Durée totale: 00:00:00.628

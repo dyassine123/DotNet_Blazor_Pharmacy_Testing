@@ -1,0 +1,12 @@
+{
+    "python.testing.pytestArgs": [
+        "ProjetExamen.Tests.PythonE2E",
+        "-v",
+        "-s",
+        "-rA",
+        "--html=TestResults/report.html"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+    "python.defaultInterpreterPath": "python"
+}

@@ -1,0 +1,7 @@
+﻿@page "/audits"
+
+
+<AuthorizedRedirectView Roles="ADMIN" NotAuthorizedMessage="Only admins can access this page.">
+    <AuditsComponent />
+</AuthorizedRedirectView>
+

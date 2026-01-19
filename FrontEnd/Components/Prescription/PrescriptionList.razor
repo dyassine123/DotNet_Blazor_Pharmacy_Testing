@@ -1,0 +1,395 @@
+﻿@inject PrescriptionService PrescriptionService
+@inject NavigationManager Nav
+@inject AuthenticationStateProvider AuthProvider
+@inject PharmacistService PharmacistService
+@inject PatientService PatientService
+
+
+
+<button class="btn btn-primary mb-3" @onclick='() => Nav.NavigateTo("/prescriptions/add")'>
+    Add Prescription
+</button>
+
+<!-- FILTERS -->
+<div class="card p-3 mb-3">
+    <div class="row g-3">
+        <div class="col-md-3">
+            <input class="form-control"
+                   placeholder="Search by patient..."
+                   @bind="FilterPatientName"
+                   @bind:event="oninput" />
+        </div>
+
+        @if (IsAdmin)
+        {
+            <div class="col-md-3">
+                <input class="form-control"
+                       placeholder="Search by pharmacist..."
+                       @bind="FilterPharmacistName"
+                       @bind:event="oninput" />
+            </div>
+        }
+
+        <div class="col-md-3">
+            <select class="form-control" @bind="FilterStatus">
+                <option value="">All statuses</option>
+                <option>Active</option>
+                <option>Expired</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <select class="form-control" @bind="PageSize">
+                <option value="5">5 per page</option>
+                <option value="10">10 per page</option>
+                <option value="20">20 per page</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+@if (PagedPrescriptions == null || (IsAdmin && pharmacistCache == null))
+{
+    <p>Loading...</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                @if (IsAdmin)
+                {
+                    <th>Pharmacist</th>
+                }
+                <th>Date</th>
+                <th>Expiration</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in PagedPrescriptions)
+            {
+                <tr @key="p.PrescriptionId">
+                    <td>@p.PrescriptionId</td>
+                    <td>
+                        @if (patientNames.ContainsKey(p.PatientId))
+                        {
+                            <span>@patientNames[p.PatientId]</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Loading...</span>
+                        }
+                    </td>
+                    @if (IsAdmin)
+                    {
+                        <td>
+                            @if (pharmacistCache != null && pharmacistCache.ContainsKey(p.PharmacistId))
+                            {
+                                <span>@pharmacistCache[p.PharmacistId]</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">@p.PharmacistId</span>
+                            }
+                        </td>
+                    }
+                    <td>@p.DatePrescription.ToShortDateString()</td>
+                    <td>@p.DateExpiration.ToShortDateString()</td>
+                    <td>
+                        <span class="badge @GetStatusBadgeClass(p.Statut)">
+                            @p.Statut
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-info me-1"
+                                @onclick='() => Nav.NavigateTo($"/prescriptions/details/{p.PrescriptionId}")'>
+                            Details
+                        </button>
+                        <button class="btn btn-sm btn-warning me-1"
+                                @onclick='() => Nav.NavigateTo($"/prescriptions/edit/{p.PrescriptionId}")'>
+                            Edit
+                        </button>
+                        <button class="btn btn-sm btn-danger"
+                                @onclick="() => Delete(p.PrescriptionId)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- PAGINATION -->
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <span>Page @CurrentPage of @TotalPages</span>
+        <div>
+            <button class="btn btn-secondary me-2" @onclick="PrevPage" disabled="@(CurrentPage == 1)">
+                Previous
+            </button>
+            <button class="btn btn-secondary" @onclick="NextPage" disabled="@(CurrentPage == TotalPages)">
+                Next
+            </button>
+        </div>
+    </div>
+}
+
+@code {
+    private List<PrescriptionDTO>? Prescriptions;
+    private List<PrescriptionDTO>? FilteredPrescriptions;
+    private List<PrescriptionDTO>? PagedPrescriptions;
+    private bool IsAdmin = false;
+
+    // Caches for names
+    private Dictionary<int, string> patientNames = new Dictionary<int, string>();
+    private Dictionary<int, string>? pharmacistCache;
+
+    // Filters
+    private string? filterPatientName = "";
+    private string? FilterPatientName
+    {
+        get => filterPatientName;
+        set
+        {
+            filterPatientName = value;
+            ApplyFilters();
+        }
+    }
+
+    private string? filterPharmacistName = "";
+    private string? FilterPharmacistName
+    {
+        get => filterPharmacistName;
+        set
+        {
+            filterPharmacistName = value;
+            ApplyFilters();
+        }
+    }
+
+    private string? filterStatus = "";
+    private string? FilterStatus
+    {
+        get => filterStatus;
+        set
+        {
+            filterStatus = value;
+            ApplyFilters();
+        }
+    }
+
+    // Pagination
+    private int currentPage = 1;
+    private int CurrentPage
+    {
+        get => currentPage;
+        set
+        {
+            currentPage = value;
+            UpdatePagination();
+        }
+    }
+
+    private int pageSize = 10;
+    private int PageSize
+    {
+        get => pageSize;
+        set
+        {
+            pageSize = value;
+            ApplyFilters();
+        }
+    }
+
+    private int TotalPages = 1;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Check user role
+        var authState = await AuthProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+        IsAdmin = user.IsInRole("ADMIN");
+
+        // Load prescriptions
+        Prescriptions = await PrescriptionService.GetAllAsync();
+
+        // Load patient names
+        await LoadPatientNames();
+
+        // Load pharmacist names if admin
+        if (IsAdmin)
+        {
+            await LoadPharmacistNames();
+        }
+
+        ApplyFilters();
+    }
+
+    private async Task LoadPatientNames()
+    {
+        try
+        {
+            // Get unique patient IDs from prescriptions
+            var patientIds = Prescriptions?
+                .Select(p => p.PatientId)
+                .Distinct()
+                .ToList() ?? new List<int>();
+
+            // Fetch each patient's details
+            foreach (var patientId in patientIds)
+            {
+                var patient = await PatientService.GetByIdAsync(patientId);
+                if (patient != null)
+                {
+                    patientNames[patientId] = $"{patient.Nom} {patient.Prenom}";
+                }
+                else
+                {
+                    patientNames[patientId] = $"Patient #{patientId}";
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading patient names: {ex.Message}");
+        }
+    }
+
+    private async Task LoadPharmacistNames()
+    {
+        try
+        {
+            pharmacistCache = new Dictionary<int, string>();
+
+            // Get unique pharmacist IDs from prescriptions
+            var pharmacistIds = Prescriptions?
+                .Select(p => p.PharmacistId)
+                .Distinct()
+                .ToList() ?? new List<int>();
+
+            // Fetch each pharmacist's details
+            foreach (var pharmacistId in pharmacistIds)
+            {
+                var pharmacist = await PharmacistService.GetByIdAsync(pharmacistId);
+                if (pharmacist != null)
+                {
+                    pharmacistCache[pharmacistId] = $"{pharmacist.Nom} {pharmacist.Prenom}";
+                }
+                else
+                {
+                    pharmacistCache[pharmacistId] = $"Pharmacist #{pharmacistId}";
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading pharmacist names: {ex.Message}");
+            // If we can't load pharmacists, show IDs
+            pharmacistCache = null;
+        }
+    }
+
+    private void ApplyFilters()
+    {
+        if (Prescriptions == null) return;
+
+        FilteredPrescriptions = Prescriptions
+            .Where(p =>
+                DoesPatientMatch(p) &&
+                DoesPharmacistMatch(p) &&
+                DoesStatusMatch(p))
+            .ToList();
+
+        CurrentPage = 1;
+        UpdatePagination();
+    }
+
+    private bool DoesPatientMatch(PrescriptionDTO p)
+    {
+        if (string.IsNullOrWhiteSpace(FilterPatientName)) return true;
+
+        if (patientNames.TryGetValue(p.PatientId, out var patientName))
+        {
+            return patientName.Contains(FilterPatientName, StringComparison.OrdinalIgnoreCase);
+        }
+
+        return false;
+    }
+
+    private bool DoesPharmacistMatch(PrescriptionDTO p)
+    {
+        if (!IsAdmin || string.IsNullOrWhiteSpace(FilterPharmacistName)) return true;
+
+        if (pharmacistCache != null && pharmacistCache.TryGetValue(p.PharmacistId, out var pharmacistName))
+        {
+            return pharmacistName.Contains(FilterPharmacistName, StringComparison.OrdinalIgnoreCase);
+        }
+
+        return false;
+    }
+
+    private bool DoesStatusMatch(PrescriptionDTO p)
+    {
+        return string.IsNullOrWhiteSpace(FilterStatus) ||
+               p.Statut.Equals(FilterStatus, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void UpdatePagination()
+    {
+        if (FilteredPrescriptions == null) return;
+
+        TotalPages = (int)Math.Ceiling(FilteredPrescriptions.Count / (double)PageSize);
+
+        PagedPrescriptions = FilteredPrescriptions
+            .Skip((CurrentPage - 1) * PageSize)
+            .Take(PageSize)
+            .ToList();
+
+        StateHasChanged();
+    }
+
+    private void NextPage()
+    {
+        if (CurrentPage < TotalPages)
+        {
+            CurrentPage++;
+        }
+    }
+
+    private void PrevPage()
+    {
+        if (CurrentPage > 1)
+        {
+            CurrentPage--;
+        }
+    }
+
+    private async Task Delete(int id)
+    {
+        if (await PrescriptionService.DeleteAsync(id))
+        {
+            // Reload data
+            Prescriptions = await PrescriptionService.GetAllAsync();
+            await LoadPatientNames();
+            if (IsAdmin)
+            {
+                await LoadPharmacistNames();
+            }
+            ApplyFilters();
+        }
+    }
+
+    private string GetStatusBadgeClass(string status)
+    {
+        return status?.ToLower() switch
+        {
+            "valid" => "bg-success",
+            "expired" => "bg-danger",
+            "pending" => "bg-warning",
+            _ => "bg-secondary"
+        };
+    }
+}

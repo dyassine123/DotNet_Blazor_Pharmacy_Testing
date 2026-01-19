@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c5066f85-03d0-4820-aa5c-22eeec980866" name="amine@AMINE 2025-12-27 13:59:50" runUser="AMINE\amine" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-12-27T13:59:50.1629343+01:00" queuing="2025-12-27T13:59:50.1629346+01:00" start="2025-12-27T13:59:49.6616881+01:00" finish="2025-12-27T13:59:50.1714749+01:00" />
+  <TestSettings name="default" id="2a04149f-1fc5-44fd-9aaf-c9e90a563899">
+    <Deployment runDeploymentRoot="amine_AMINE_2025-12-27_13_59_50" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="801acf0a-31f3-4e0c-b9f2-5add4c6e8c96" testId="f188b5d2-1968-c731-cb62-20a7e698c369" testName="ProjetExamen.Tests.Performance.ResponseTimeTests.Home_Page_Load_Under_2_Seconds" computerName="AMINE" duration="00:00:00.0010000" startTime="2025-12-27T13:59:50.1077942+01:00" endTime="2025-12-27T13:59:50.1078048+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="801acf0a-31f3-4e0c-b9f2-5add4c6e8c96">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Services for database providers 'Microsoft.EntityFrameworkCore.SqlServer', 'Microsoft.EntityFrameworkCore.InMemory' have been registered in the service provider. Only a single database provider can be registered in a service provider. If possible, ensure that Entity Framework is managing its service provider by removing the call to 'UseInternalServiceProvider'. Otherwise, consider conditionally registering the database provider, or maintaining one service provider per database provider.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.Internal.DbContextServices.Initialize(IServiceProvider scopedProvider, DbContextOptions contextOptions, DbContext context)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.get_ContextServices()&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.get_InternalServiceProvider()&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.get_DbContextDependencies()&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.Set[TEntity]()&#xD;
+   at Microsoft.AspNetCore.Identity.EntityFrameworkCore.RoleStore`5.get_Roles()&#xD;
+   at Microsoft.AspNetCore.Identity.EntityFrameworkCore.RoleStore`5.FindByNameAsync(String normalizedName, CancellationToken cancellationToken)&#xD;
+   at Microsoft.AspNetCore.Identity.RoleManager`1.RoleExistsAsync(String roleName)&#xD;
+   at ProjetExamen.Program.SeedIdentityDataAsync(WebApplication app) in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen\Program.cs:line 222&#xD;
+   at ProjetExamen.Program.Main(String[] args) in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen\Program.cs:line 184&#xD;
+   at ProjetExamen.Program.&lt;Main&gt;(String[] args)&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)&#xD;
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.EnsureServer()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+   at ProjetExamen.Tests.Performance.ResponseTimeTests..ctor(PerformanceHelper`1 factory) in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Tests.Performance\ResponseTimeTests.cs:line 32&#xD;
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="ProjetExamen.Tests.Performance.ResponseTimeTests.Home_Page_Load_Under_2_Seconds" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.tests.performance\bin\debug\net9.0\projetexamen.tests.performance.dll" id="f188b5d2-1968-c731-cb62-20a7e698c369">
+      <Execution id="801acf0a-31f3-4e0c-b9f2-5add4c6e8c96" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Tests.Performance\bin\Debug\net9.0\ProjetExamen.Tests.Performance.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Performance.ResponseTimeTests" name="Home_Page_Load_Under_2_Seconds" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="f188b5d2-1968-c731-cb62-20a7e698c369" executionId="801acf0a-31f3-4e0c-b9f2-5add4c6e8c96" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 9.0.11)&#xD;
+[xUnit.net 00:00:00.04]   Discovering: ProjetExamen.Tests.Performance&#xD;
+[xUnit.net 00:00:00.06]   Discovered:  ProjetExamen.Tests.Performance&#xD;
+[xUnit.net 00:00:00.07]   Starting:    ProjetExamen.Tests.Performance&#xD;
+[xUnit.net 00:00:00.23]       System.InvalidOperationException : Services for database providers 'Microsoft.EntityFrameworkCore.SqlServer', 'Microsoft.EntityFrameworkCore.InMemory' have been registered in the service provider. Only a single database provider can be registered in a service provider. If possible, ensure that Entity Framework is managing its service provider by removing the call to 'UseInternalServiceProvider'. Otherwise, consider conditionally registering the database provider, or maintaining one service provider per database provider.&#xD;
+[xUnit.net 00:00:00.23]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.EntityFrameworkCore.Internal.DbContextServices.Initialize(IServiceProvider scopedProvider, DbContextOptions contextOptions, DbContext context)&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.EntityFrameworkCore.DbContext.get_ContextServices()&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.EntityFrameworkCore.DbContext.get_InternalServiceProvider()&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.EntityFrameworkCore.DbContext.get_DbContextDependencies()&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.EntityFrameworkCore.DbContext.Set[TEntity]()&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.AspNetCore.Identity.EntityFrameworkCore.RoleStore`5.get_Roles()&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.AspNetCore.Identity.EntityFrameworkCore.RoleStore`5.FindByNameAsync(String normalizedName, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.AspNetCore.Identity.RoleManager`1.RoleExistsAsync(String roleName)&#xD;
+[xUnit.net 00:00:00.23]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen\Program.cs(222,0): at ProjetExamen.Program.SeedIdentityDataAsync(WebApplication app)&#xD;
+[xUnit.net 00:00:00.23]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen\Program.cs(184,0): at ProjetExamen.Program.Main(String[] args)&#xD;
+[xUnit.net 00:00:00.23]            at ProjetExamen.Program.&lt;Main&gt;(String[] args)&#xD;
+[xUnit.net 00:00:00.23]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)&#xD;
+[xUnit.net 00:00:00.23]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.23]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.DeferredHost.StartAsync(CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Start(IHost host)&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.EnsureServer()&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+[xUnit.net 00:00:00.23]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+[xUnit.net 00:00:00.23]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Tests.Performance\ResponseTimeTests.cs(32,0): at ProjetExamen.Tests.Performance.ResponseTimeTests..ctor(PerformanceHelper`1 factory)&#xD;
+[xUnit.net 00:00:00.23]            at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)&#xD;
+[xUnit.net 00:00:00.23]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.24]   Finished:    ProjetExamen.Tests.Performance&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="AMINE" outcome="Error" timestamp="2025-12-27T13:59:50.1063085+01:00">
+        <Text>[xUnit.net 00:00:00.23]     ProjetExamen.Tests.Performance.ResponseTimeTests.Home_Page_Load_Under_2_Seconds [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

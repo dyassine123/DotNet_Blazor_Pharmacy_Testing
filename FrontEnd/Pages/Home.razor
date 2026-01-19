@@ -1,0 +1,123 @@
+﻿@page "/"
+@using FrontEnd.Services
+@inject DashboardService DashboardService
+@inject NavigationManager Nav
+@attribute [Authorize(Roles="ADMIN")]
+
+<h3>Pharmacy Dashboard</h3>
+
+@if (isLoading)
+{
+    <p>Loading...</p>
+}
+else if (model == null)
+{
+    <p>Error loading dashboard.</p>
+}
+else
+{
+    <div class="row g-3 mb-3">
+        <div class="col">
+            <div class="card p-3">
+                <h6>Total medications</h6>
+                <div class="display-6">@model.TotalMedications</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card p-3">
+                <h6>Total patients</h6>
+                <div class="display-6">@model.TotalPatients</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card p-3">
+                <h6>Prescriptions today</h6>
+                <div class="display-6">@model.PrescriptionsToday</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card p-3">
+                <h6>Prescriptions this month</h6>
+                <div class="display-6">@model.PrescriptionsThisMonth</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div class="card p-3">
+                <h6>Low stock (@lowStockThreshold)</h6>
+                @if (model.LowStock.Any())
+                {
+                    <ul class="list-unstyled mb-0">
+                        @foreach (var x in model.LowStock)
+                        {
+                            <li>@x.Nom — @x.Stock</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <div>No low stock items.</div>
+                }
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card p-3">
+                <h6>Audit actions (last 7 days): @model.AuditActionsLast7Days</h6>
+                <ul class="mb-0">
+                    @foreach (var kv in model.ActionsByTableLast7Days)
+                    {
+                        <li>@kv.Key — @kv.Value</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-3 mb-3">
+        <h6>Top prescribed medications</h6>
+        <table class="table">
+            <thead><tr><th>Med</th><th>Generic</th><th class="text-end">Total</th></tr></thead>
+            <tbody>
+                @foreach (var t in model.TopMedications)
+                {
+                    <tr>
+                        <td>@t.Nom</td>
+                        <td>@t.NomGenerique</td>
+                        <td class="text-end">@t.TotalPrescribed</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button class="btn btn-secondary" @onclick="Refresh">Refresh</button>
+        <input class="form-control w-25" @bind="lowStockThreshold" />
+    </div>
+}
+
+@code {
+    private ProjetExamen.DTOs.DashboardDto? model;
+    private bool isLoading = true;
+    private int lowStockThreshold = 10;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Load();
+    }
+
+    private async Task Load()
+    {
+        isLoading = true;
+        model = await DashboardService.GetAsync(lowStockThreshold, 10);
+        isLoading = false;
+    }
+
+    private async Task Refresh()
+    {
+        await Load();
+    }
+}

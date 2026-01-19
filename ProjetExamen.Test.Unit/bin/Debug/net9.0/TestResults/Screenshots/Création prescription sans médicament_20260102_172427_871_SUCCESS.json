@@ -1,0 +1,12 @@
+{
+  "TestName": "Création prescription sans médicament",
+  "Timestamp": "2026-01-02T17:24:27.8761849+01:00",
+  "Status": "SUCCESS",
+  "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Création prescription sans médicament_20260102_172427_871_SUCCESS.png",
+  "TestData": {
+    "PatientId": 1,
+    "DateExpiration": "2026-02-01T16:24:27.8692711Z",
+    "Statut": "ACTIVE",
+    "Details": []
+  }
+}

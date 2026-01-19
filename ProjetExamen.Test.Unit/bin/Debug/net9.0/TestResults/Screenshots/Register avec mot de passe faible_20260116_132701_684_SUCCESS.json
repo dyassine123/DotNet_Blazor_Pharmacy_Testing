@@ -1,0 +1,10 @@
+{
+  "TestName": "Register avec mot de passe faible",
+  "Timestamp": "2026-01-16T13:27:01.6906147+01:00",
+  "Status": "SUCCESS",
+  "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Register avec mot de passe faible_20260116_132701_684_SUCCESS.png",
+  "TestData": {
+    "Email": "test.e19aaf9a-5f57-486d-ba8e-781774e54b2d@test.com",
+    "PasswordLength": 3
+  }
+}

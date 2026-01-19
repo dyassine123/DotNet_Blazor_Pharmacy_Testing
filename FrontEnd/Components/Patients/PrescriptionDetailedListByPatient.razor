@@ -1,0 +1,153 @@
+﻿@inject PrescriptionService PrescriptionService
+@inject NavigationManager Nav
+
+<h3>Prescriptions for Patient @PatientId</h3>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="alert alert-danger">@ErrorMessage</div>
+}
+else if (Prescriptions == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <!-- Filters -->
+    <div class="card p-3 mb-3">
+        <div class="row g-3">
+            <div class="col-md-3">
+                <input class="form-control"
+                       placeholder="Filter by status..."
+                       @bind="FilterStatus"
+                       @bind:event="oninput" />
+            </div>
+            <div class="col-md-3">
+                <select class="form-control" @bind="PageSize">
+                    <option value="5">5 per page</option>
+                    <option value="10">10 per page</option>
+                    <option value="20">20 per page</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Prescription ID</th>
+                <th>Date</th>
+                <th>Expiration</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in PagedPrescriptions)
+            {
+                <tr @key="p.PrescriptionId">
+                    <td>@p.PrescriptionId</td>
+                    <td>@p.DatePrescription.ToShortDateString()</td>
+                    <td>@p.DateExpiration.ToShortDateString()</td>
+                    <td>@p.Statut</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary"
+                                @onclick='() => Nav.NavigateTo($"/prescriptions/details/{p.PrescriptionId}")'>
+                            View Details
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <span>Page @CurrentPage of @TotalPages</span>
+        <div>
+            <button class="btn btn-secondary me-2" @onclick="PrevPage" disabled="@(CurrentPage == 1)">
+                Previous
+            </button>
+            <button class="btn btn-secondary" @onclick="NextPage" disabled="@(CurrentPage == TotalPages)">
+                Next
+            </button>
+        </div>
+    </div>
+
+    <button class="btn btn-secondary mt-3" @onclick="GoBack">Back</button>
+}
+
+@code {
+    [Parameter] public int PatientId { get; set; }
+
+    private List<PrescriptionDTO>? Prescriptions;
+    private List<PrescriptionDTO> FilteredPrescriptions = new();
+    private List<PrescriptionDTO> PagedPrescriptions = new();
+
+    private string? filterStatus = "";
+    private string? FilterStatus
+    {
+        get => filterStatus;
+        set { filterStatus = value; ApplyFilters(); }
+    }
+
+    private int pageSize = 10;
+    private int PageSize
+    {
+        get => pageSize;
+        set { pageSize = value; ApplyFilters(); }
+    }
+
+    private int currentPage = 1;
+    private int CurrentPage
+    {
+        get => currentPage;
+        set { currentPage = value; UpdatePagination(); }
+    }
+
+    private int TotalPages = 1;
+    private string? ErrorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Prescriptions = (await PrescriptionService.GetAllAsync())
+                            .Where(p => p.PatientId == PatientId).ToList();
+            ApplyFilters();
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Error loading prescriptions: {ex.Message}";
+        }
+    }
+
+    private void ApplyFilters()
+    {
+        if (Prescriptions == null) return;
+
+        FilteredPrescriptions = Prescriptions
+            .Where(p => string.IsNullOrWhiteSpace(FilterStatus) || p.Statut.Contains(FilterStatus, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        CurrentPage = 1;
+        UpdatePagination();
+    }
+
+    private void UpdatePagination()
+    {
+        if (FilteredPrescriptions == null) return;
+
+        TotalPages = (int)Math.Ceiling(FilteredPrescriptions.Count / (double)PageSize);
+        PagedPrescriptions = FilteredPrescriptions
+            .Skip((CurrentPage - 1) * PageSize)
+            .Take(PageSize)
+            .ToList();
+
+        StateHasChanged();
+    }
+
+    private void NextPage() { if (CurrentPage < TotalPages) CurrentPage++; }
+    private void PrevPage() { if (CurrentPage > 1) CurrentPage--; }
+    private void GoBack() => Nav.NavigateTo("/prescriptions");
+}

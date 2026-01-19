@@ -1,0 +1,36 @@
+{
+  "GeneratedAt": "2025-12-27T11:20:03.1865492+01:00",
+  "TotalTests": 1,
+  "Tests": [
+    {
+      "TestId": "TC-PRES-006",
+      "TestName": "Création avec quantité négative",
+      "RequirementIds": [
+        "RM-PRES-02"
+      ],
+      "TestType": "Unit",
+      "Priority": "High",
+      "TestData": {
+        "Description": "Tentative de créer une prescription avec quantité négative",
+        "BusinessRule": "RM-PRES-02: Quantité > 0",
+        "Expected": "Validation échouée"
+      },
+      "StartTime": "2025-12-27T11:20:03.0816338+01:00",
+      "EndTime": "2025-12-27T11:20:03.1860449+01:00",
+      "Duration": "00:00:00.1044111",
+      "Status": "FAILURE",
+      "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Création avec quantité négative_20251227_112003_178_FAILURE.png",
+      "Result": "Validation RM-PRES-02 nécessaire",
+      "Exception": null,
+      "StackTrace": null
+    }
+  ],
+  "Requirements": [
+    {
+      "RequirementId": "RM-PRES-02",
+      "TestIds": [
+        "TC-PRES-006"
+      ]
+    }
+  ]
+}

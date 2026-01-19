@@ -1,0 +1,11 @@
+﻿@page "/patients/create"
+@inject NavigationManager Navigation
+
+<PatientForm OnSaved="NavigateBack" />
+
+@code {
+    private void NavigateBack()
+    {
+        Navigation.NavigateTo("/patients");
+    }
+}

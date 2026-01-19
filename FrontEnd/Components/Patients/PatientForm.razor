@@ -1,0 +1,201 @@
+﻿@inject PatientService PatientService
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+<EditForm Model="PatientModel" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+
+    @if (ValidationErrors.Any())
+    {
+        <div class="alert alert-danger">
+            <h5 class="alert-heading">Validation Errors:</h5>
+            <ul class="mb-0">
+                @foreach (var error in ValidationErrors)
+                {
+                    <li>@error</li>
+                }
+            </ul>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(ApiError))
+    {
+        <div class="alert alert-danger">
+            <h5 class="alert-heading">Error:</h5>
+            <p class="mb-0">@ApiError</p>
+        </div>
+    }
+
+    <div class="form-container">
+        <h3>@Title</h3>
+
+        <div class="form-group">
+            <label>Nom *</label>
+            <InputText class="@GetFieldClass(nameof(PatientModel.Nom))"
+                       @bind-Value="PatientModel.Nom" />
+            <ValidationMessage For="@(() => PatientModel.Nom)" />
+        </div>
+
+        <div class="form-group">
+            <label>Prénom *</label>
+            <InputText class="@GetFieldClass(nameof(PatientModel.Prenom))"
+                       @bind-Value="PatientModel.Prenom" />
+            <ValidationMessage For="@(() => PatientModel.Prenom)" />
+        </div>
+
+        <div class="form-group">
+            <label>Email *</label>
+            <InputText type="email" class="@GetFieldClass(nameof(PatientModel.Email))"
+                       @bind-Value="PatientModel.Email" />
+            <ValidationMessage For="@(() => PatientModel.Email)" />
+        </div>
+
+        <div class="form-group">
+            <label>Téléphone</label>
+            <InputText class="@GetFieldClass(nameof(PatientModel.Telephone))"
+                       @bind-Value="PatientModel.Telephone" />
+            <ValidationMessage For="@(() => PatientModel.Telephone)" />
+        </div>
+
+        <div class="form-group">
+            <label>Adresse *</label>
+            <InputText class="@GetFieldClass(nameof(PatientModel.Adresse))"
+                       @bind-Value="PatientModel.Adresse" />
+            <ValidationMessage For="@(() => PatientModel.Adresse)" />
+        </div>
+
+        <div class="form-group">
+            <label>Date de naissance</label>
+            <InputDate class="@GetFieldClass(nameof(PatientModel.DateNaissance))"
+                       @bind-Value="PatientModel.DateNaissance" />
+            <ValidationMessage For="@(() => PatientModel.DateNaissance)" />
+        </div>
+
+        <div class="form-group">
+            <label>Sexe</label>
+            <InputSelect class="@GetFieldClass(nameof(PatientModel.Sexe))"
+                         @bind-Value="PatientModel.Sexe">
+                <option value="">Sélectionner</option>
+                <option value="M">Masculin</option>
+                <option value="F">Féminin</option>
+            </InputSelect>
+            <ValidationMessage For="@(() => PatientModel.Sexe)" />
+        </div>
+
+        <button class="btn btn-primary mt-3" type="submit" disabled="@IsSubmitting">
+            @if (IsSubmitting)
+            {
+                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                <span class="ml-2">Processing...</span>
+            }
+            else
+            {
+                @ButtonText
+            }
+        </button>
+        <button class="btn btn-secondary mt-3 ml-2" type="button" @onclick="Cancel" disabled="@IsSubmitting">
+            Annuler
+        </button>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter] public PatientDTO? Patient { get; set; } // null = add, not null = update
+    [Parameter] public EventCallback OnSaved { get; set; }
+
+    private PatientCreateDTO PatientModel = new();
+    private string Title => Patient != null ? "Modifier Patient" : "Ajouter Patient";
+    private string ButtonText => Patient != null ? "Mettre à jour" : "Ajouter";
+
+    private List<string> ValidationErrors = new();
+    private Dictionary<string, List<string>> FieldErrors = new();
+    private string ApiError = string.Empty;
+    private bool IsSubmitting = false;
+
+    protected override void OnInitialized()
+    {
+        if (Patient != null)
+        {
+            // Map existing patient to form model
+            PatientModel = new PatientCreateDTO
+            {
+                Nom = Patient.Nom,
+                Prenom = Patient.Prenom,
+                Email = Patient.Email,
+                Telephone = Patient.Telephone,
+                Adresse = Patient.Adresse,
+                DateNaissance = Patient.DateNaissance,
+                Sexe = Patient.Sexe
+            };
+        }
+    }
+
+    private string GetFieldClass(string fieldName)
+    {
+        var baseClass = "form-control";
+        return FieldHasError(fieldName) ? $"{baseClass} is-invalid" : baseClass;
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        IsSubmitting = true;
+        ValidationErrors.Clear();
+        FieldErrors.Clear();
+        ApiError = string.Empty;
+
+        try
+        {
+            if (Patient == null)
+            {
+                // Add new patient
+                await PatientService.CreateAsync(PatientModel);
+                await JSRuntime.InvokeVoidAsync("alert", "Patient ajouté avec succès !");
+            }
+            else
+            {
+                // Update patient
+                var updateDto = new PatientUpdateDTO
+                {
+                    Nom = PatientModel.Nom,
+                    Prenom = PatientModel.Prenom,
+                    Email = PatientModel.Email,
+                    Telephone = PatientModel.Telephone,
+                    Adresse = PatientModel.Adresse,
+                    DateNaissance = PatientModel.DateNaissance,
+                    Sexe = PatientModel.Sexe
+                };
+
+                await PatientService.UpdateAsync(Patient.PatientId, updateDto);
+                await JSRuntime.InvokeVoidAsync("alert", "Patient mis à jour avec succès !");
+            }
+
+            if (OnSaved.HasDelegate)
+                await OnSaved.InvokeAsync(null);
+        }
+        catch (Exception ex)
+        {
+            // Parse the error message from your service
+            // Your service throws the raw error string from the API
+            ParseError(ex.Message);
+        }
+        finally
+        {
+            IsSubmitting = false;
+        }
+    }
+
+    private void ParseError(string errorMessage)
+    {
+        FrontEnd.Helpers.ErrorParserHelper.ParseError(errorMessage, ValidationErrors, FieldErrors, msg => ApiError = msg);
+    }
+
+    private bool FieldHasError(string fieldName)
+    {
+        return FieldErrors.ContainsKey(fieldName);
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo("/patients");
+    }
+}

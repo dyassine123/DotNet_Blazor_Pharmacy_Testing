@@ -1,0 +1,10 @@
+{
+  "TestName": "Login avec rôle ADMIN",
+  "Timestamp": "2026-01-18T10:10:59.3043789+01:00",
+  "Status": "SUCCESS",
+  "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Login avec rôle ADMIN_20260118_101059_298_SUCCESS.png",
+  "TestData": {
+    "Email": "admin@test.com",
+    "Password": "AdminPassword123!"
+  }
+}

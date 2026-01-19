@@ -1,0 +1,27 @@
+[23:33:22.428] [INFO] 🚀 Début du test: PrescriptionServiceTests
+[23:33:22.428] [INFO] 📅 Heure de début: 2025-12-16 23:33:22.428
+[23:33:22.428] [INFO] Initialisation des données de test...
+[23:33:22.428] [INFO] ✅ 3 médicaments ajoutés
+[23:33:22.428] [INFO] ✅ Patient ajouté
+[23:33:22.428] [INFO] ✅ Pharmacien ajouté
+[23:33:22.429] [INFO] ✅ Données initialisées avec succès (5 entités sauvegardées)
+[23:33:22.429] [INFO] 📊 Statistiques base: 3 médicaments, 1 patients, 1 pharmaciens
+[23:33:22.429] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire
+[23:33:22.429] [INFO] 👤 Utilisateur courant configuré: pharmacist-123
+[23:33:22.429] [REQUIREMENT] 📋 Exigence RM-PRES-03: DateExpiration > DatePrescription
+[23:33:22.430] [INFO] 📊 PrescriptionCreateDTO (date expirée): {
+  "PatientId": 1,
+  "DateExpiration": "2025-12-15T22:33:22.4298826Z",
+  "DateActuelle": "2025-12-16T22:33:22.429894Z",
+  "EstPassée": true
+}
+[23:33:22.430] [INFO] ▶ Tentative avec date d'expiration passée...
+[23:33:22.430] [ERROR] ❌ EXCEPTION Création avec date d'expiration passée: InvalidOperationException - An error was generated for warning 'Microsoft.EntityFrameworkCore.Database.Transaction.TransactionIgnoredWarning': Transactions are not supported by the in-memory store. See https://go.microsoft.com/fwlink/?LinkId=800142 This exception can be suppressed or logged by passing event ID 'InMemoryEventId.TransactionIgnoredWarning' to the 'ConfigureWarnings' method in 'DbContext.OnConfiguring' or 'AddDbContext'.
+[23:33:22.430] [ERROR] 📋 StackTrace:    at Microsoft.EntityFrameworkCore.Diagnostics.EventDefinition.Log[TLoggerCategory](IDiagnosticsLogger`1 logger, Exception exception)
+   at Microsoft.EntityFrameworkCore.InMemory.Internal.InMemoryLoggerExtensions.TransactionIgnoredWarning(IDiagnosticsLogger`1 diagnostics)
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTransactionManager.BeginTransactionAsync(CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade.BeginTransactionAsync(CancellationToken cancellationToken)
+   at ProjetExamen.Services.PrescriptionService.CreateAsync(PrescriptionCreateDTO dto) in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen\Services\PrescriptionService.cs:line 84
+   at ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_ExpiredPrescriptionDate_ShouldBeValidated() in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PrescriptionServiceTests.cs:line 615
+[23:33:22.436] [INFO] 🏁 Fin du test à: 2025-12-16 23:33:22.436
+[23:33:22.436] [INFO] ⏱️  Durée totale: 00:00:00.008

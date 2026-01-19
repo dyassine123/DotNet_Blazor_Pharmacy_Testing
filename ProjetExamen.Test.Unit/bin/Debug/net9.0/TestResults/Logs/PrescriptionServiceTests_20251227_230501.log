@@ -1,0 +1,21 @@
+[23:05:01.733] [INFO] 🚀 Début du test: PrescriptionServiceTests
+[23:05:01.733] [INFO] 📅 Heure de début: 2025-12-27 23:05:01.733
+[23:05:01.733] [INFO] Initialisation des données de test...
+[23:05:01.734] [INFO] ✅ Données de test initialisées
+[23:05:01.734] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire
+[23:05:01.734] [INFO] 👤 Utilisateur courant configuré: pharmacist-123
+[23:05:01.734] [REQUIREMENT] 📋 Exigence RM-PRES-01: Une prescription doit avoir au moins un médicament
+[23:05:01.734] [REQUIREMENT] 📋 Exigence RM-PRES-02: Quantité > 0
+[23:05:01.734] [REQUIREMENT] 📋 Exigence RM-STOCK-02: Quantité délivrée ≤ stock
+[23:05:01.735] [INFO] 📊 PrescriptionCreateDTO (stock insuffisant): {
+  "PatientId": 1,
+  "MedicationId": 1,
+  "QuantiteDemandée": 150,
+  "StockDisponible": 100,
+  "Différence": 50
+}
+[23:05:01.735] [INFO] ▶ Tentative de création avec stock insuffisant...
+[23:05:01.735] [INFO] 🔍 Vérification du message d'erreur...
+[23:05:01.735] [SUCCESS] ✅ SUCCÈS: Exception levée comme attendu pour stock insuffisant
+[23:05:01.741] [INFO] 🏁 Fin du test à: 2025-12-27 23:05:01.741
+[23:05:01.741] [INFO] ⏱️  Durée totale: 00:00:00.008

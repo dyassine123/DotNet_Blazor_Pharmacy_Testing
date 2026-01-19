@@ -1,0 +1,10 @@
+{
+  "TestName": "Création prescription sans médicament",
+  "Timestamp": "2025-12-17T00:38:46.2389028+01:00",
+  "Status": "FAILURE",
+  "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Création prescription sans médicament_20251217_003846_230_FAILURE.png",
+  "TestData": {
+    "Status": "ÉCHEC - validation nécessaire",
+    "Message": "La validation RM-PRES-01 devrait échouer"
+  }
+}

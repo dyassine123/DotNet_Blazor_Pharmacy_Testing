@@ -1,0 +1,9 @@
+./ProjetExamen.Test.Unit
+./TestResults
+./.sonarqube
+./pytest_cache
+./vs
+./vscode
+./ProjetExamen
+./FrontEnd
+./GUIDELINE DU PROJET.pdf

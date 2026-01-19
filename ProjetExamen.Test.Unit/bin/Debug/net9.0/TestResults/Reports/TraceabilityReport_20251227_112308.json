@@ -1,0 +1,36 @@
+{
+  "GeneratedAt": "2025-12-27T11:23:09.0209708+01:00",
+  "TotalTests": 1,
+  "Tests": [
+    {
+      "TestId": "TC-PRES-004",
+      "TestName": "Création avec quantité zéro",
+      "RequirementIds": [
+        "RM-STOCK-01"
+      ],
+      "TestType": "Unit",
+      "Priority": "High",
+      "TestData": {
+        "Description": "Tentative de créer une prescription avec quantité = 0",
+        "BusinessRule": "RM-STOCK-01: Quantité > 0",
+        "Expected": "Validation échouée"
+      },
+      "StartTime": "2025-12-27T11:23:09.0137278+01:00",
+      "EndTime": "2025-12-27T11:23:09.0206139+01:00",
+      "Duration": "00:00:00.0068861",
+      "Status": "FAILURE",
+      "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Création avec quantité zéro_20251227_112309_015_FAILURE.png",
+      "Result": "Validation RM-STOCK-01 nécessaire",
+      "Exception": null,
+      "StackTrace": null
+    }
+  ],
+  "Requirements": [
+    {
+      "RequirementId": "RM-STOCK-01",
+      "TestIds": [
+        "TC-PRES-004"
+      ]
+    }
+  ]
+}

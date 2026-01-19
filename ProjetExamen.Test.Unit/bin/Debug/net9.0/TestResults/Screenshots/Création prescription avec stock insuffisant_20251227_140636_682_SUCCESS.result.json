@@ -1,0 +1,7 @@
+{
+  "ExceptionMessage": "Paracétamol 500mg stock insufficient. Available: 100, Required: 150",
+  "Medication": "Paracétamol",
+  "StockDemandé": 150,
+  "StockDisponible": 100,
+  "Différence": 50
+}

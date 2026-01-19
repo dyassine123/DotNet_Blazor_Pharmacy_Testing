@@ -1,0 +1,20 @@
+{
+  "TestName": "Création prescription avec stock insuffisant",
+  "Timestamp": "2025-12-27T14:46:29.6711266+01:00",
+  "Status": "SUCCESS",
+  "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Création prescription avec stock insuffisant_20251227_144629_663_SUCCESS.png",
+  "TestData": {
+    "PatientId": 1,
+    "DateExpiration": "2026-01-26T13:46:29.6625698Z",
+    "Statut": "ACTIVE",
+    "Details": [
+      {
+        "MedicationId": 1,
+        "Quantite": 150,
+        "Posologie": "1 comprimé 3 fois par jour",
+        "Frequence": 3,
+        "Duree": 7
+      }
+    ]
+  }
+}

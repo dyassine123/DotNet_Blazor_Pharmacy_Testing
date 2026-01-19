@@ -1,0 +1,20 @@
+{
+  "TestName": "Création prescription valide avec audit",
+  "Timestamp": "2026-01-02T18:02:28.2819784+01:00",
+  "Status": "SUCCESS",
+  "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Création prescription valide avec audit_20260102_180228_276_SUCCESS.png",
+  "TestData": {
+    "PatientId": 1,
+    "DateExpiration": "2026-02-01T17:02:28.2183563Z",
+    "Statut": "ACTIVE",
+    "Details": [
+      {
+        "MedicationId": 1,
+        "Quantite": 10,
+        "Posologie": "1 matin et soir",
+        "Frequence": 2,
+        "Duree": 10
+      }
+    ]
+  }
+}

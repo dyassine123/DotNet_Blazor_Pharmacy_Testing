@@ -1,0 +1,29 @@
+[00:27:31.019] [INFO] 🚀 Début du test: PrescriptionServiceTests
+[00:27:31.019] [INFO] 📅 Heure de début: 2025-12-17 00:27:31.019
+[00:27:31.019] [INFO] Initialisation des données de test...
+[00:27:31.020] [INFO] ✅ 3 médicaments ajoutés
+[00:27:31.020] [INFO] ✅ Patient ajouté
+[00:27:31.020] [INFO] ✅ Pharmacien ajouté
+[00:27:31.020] [INFO] ✅ Données initialisées avec succès (5 entités sauvegardées)
+[00:27:31.020] [INFO] 📊 Statistiques base: 3 médicaments, 1 patients, 1 pharmaciens
+[00:27:31.020] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire
+[00:27:31.020] [INFO] 👤 Utilisateur courant configuré: pharmacist-123
+[00:27:31.020] [REQUIREMENT] 📋 Exigence RM-PRES-01: Une prescription doit avoir au moins un médicament
+[00:27:31.020] [REQUIREMENT] 📋 Exigence RM-PRES-02: Quantité > 0
+[00:27:31.020] [REQUIREMENT] 📋 Exigence RM-STOCK-02: Quantité délivrée ≤ stock
+[00:27:31.021] [INFO] 📊 PrescriptionCreateDTO (stock insuffisant): {
+  "PatientId": 1,
+  "MedicationId": 1,
+  "QuantiteDemandée": 150,
+  "StockDisponible": 100,
+  "Différence": 50
+}
+[00:27:31.021] [INFO] ▶ Tentative de création avec stock insuffisant...
+[00:27:31.021] [INFO] 🔍 Vérification du message d'erreur...
+[00:27:31.022] [ERROR] ❌ EXCEPTION Création prescription avec stock insuffisant: ContainsException - Assert.Contains() Failure: Sub-string not found
+String:    "An error was generated for warning 'Micro"···
+Not found: "stock insufficient"
+[00:27:31.022] [ERROR] 📋 StackTrace:    at Xunit.Assert.Contains(String expectedSubstring, String actualString, StringComparison comparisonType) in /_/src/xunit.assert/Asserts/StringAsserts.cs:line 66
+   at ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_InsufficientStock_ThrowsException() in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PrescriptionServiceTests.cs:line 246
+[00:27:31.028] [INFO] 🏁 Fin du test à: 2025-12-17 00:27:31.028
+[00:27:31.028] [INFO] ⏱️  Durée totale: 00:00:00.009

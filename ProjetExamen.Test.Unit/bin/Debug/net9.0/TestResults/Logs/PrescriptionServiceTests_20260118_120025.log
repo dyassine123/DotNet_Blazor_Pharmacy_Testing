@@ -1,0 +1,21 @@
+[12:00:25.940] [INFO] 🚀 Début du test: PrescriptionServiceTests
+[12:00:25.940] [INFO] 📅 Heure de début: 2026-01-18 12:00:25.940
+[12:00:25.941] [INFO] Initialisation des données de test...
+[12:00:25.941] [INFO] ✅ Données de test initialisées
+[12:00:25.941] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire
+[12:00:25.943] [INFO] 👤 Utilisateur courant configuré: pharmacist-123
+[12:00:25.943] [INFO] 📊 PrescriptionCreateDTO (valide): {
+  "PatientId": 1,
+  "NombreMédicaments": 1,
+  "TotalQuantité": 10
+}
+[12:00:25.944] [INFO] ▶ Création de prescription valide...
+[12:00:25.998] [INFO] 🔍 Vérifications post-création...
+[12:00:25.998] [INFO] ✅ Prescription retournée avec succès
+[12:00:25.999] [INFO] ✅ Stock mis à jour correctement
+[12:00:26.001] [INFO] ✅ Transaction stock créée
+[12:00:26.001] [INFO] ✅ Audit appelé
+[12:00:26.001] [INFO] ✅ PrescriptionAuditService appelé
+[12:00:26.001] [SUCCESS] ✅ SUCCÈS: Prescription créée avec succès (audit + transaction)
+[12:00:26.008] [INFO] 🏁 Fin du test à: 2026-01-18 12:00:26.008
+[12:00:26.008] [INFO] ⏱️  Durée totale: 00:00:00.068

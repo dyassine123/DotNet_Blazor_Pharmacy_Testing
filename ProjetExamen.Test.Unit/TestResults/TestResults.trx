@@ -1,0 +1,836 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="89fe1f83-bd91-4a03-b1a4-7e8e440edd8c" name="amine@AMINE 2025-12-27 13:59:50" runUser="AMINE\amine" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-12-27T13:59:50.0810847+01:00" queuing="2025-12-27T13:59:50.0810849+01:00" start="2025-12-27T13:59:49.6340169+01:00" finish="2025-12-27T13:59:50.4799904+01:00" />
+  <TestSettings name="default" id="fd620b64-12fe-4728-ab44-6d021d9e1a91">
+    <Deployment runDeploymentRoot="amine_AMINE_2025-12-27_13_59_50" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="304c2670-e6c0-4f11-905c-e41a8c0c4f56" testId="cc50f833-c0b7-ea29-3b8e-067e1ee3ae47" testName="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionAuditServiceTests.AddAsync_ValidAudit_CreatesEntry" computerName="AMINE" duration="00:00:00.3390027" startTime="2025-12-27T13:59:50.2706798+01:00" endTime="2025-12-27T13:59:50.2706798+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="304c2670-e6c0-4f11-905c-e41a8c0c4f56">
+      <Output>
+        <StdOut>[13:59:49.931] [INFO] \ud83d\ude80 Début du test: PrescriptionAuditServiceTests&#xD;
+[13:59:49.932] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:49.932</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e7eb687f-51d7-4d9b-aa56-b0a84103db71" testId="ba7ab7c6-154d-33ae-2f63-0d6e185ff341" testName="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_InvalidPassword_ReturnsNull" computerName="AMINE" duration="00:00:00.0075631" startTime="2025-12-27T13:59:50.3386058+01:00" endTime="2025-12-27T13:59:50.3386059+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e7eb687f-51d7-4d9b-aa56-b0a84103db71">
+      <Output>
+        <StdOut>[13:59:50.331] [INFO] \ud83d\ude80 Début du test: AuthServiceTests&#xD;
+[13:59:50.331] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.331&#xD;
+[13:59:50.331] [INFO] ✅ AuthServiceTests initialisé avec succès&#xD;
+\ud83d\udcdd Test enregistré: TC-AUTH-002 - Login avec mot de passe invalide&#xD;
+   Exigences: RM-AUTH-01&#xD;
+[13:59:50.332] [INFO] \ud83d\udcca LoginDTO (mot de passe invalide): {&#xD;
+  "Email": "pharmacien@test.com",&#xD;
+  "Password": "WrongPassword123"&#xD;
+}&#xD;
+[13:59:50.332] [INFO] ▶ Tentative de login avec mot de passe invalide...&#xD;
+[13:59:50.332] [INFO] \ud83d\udd0d Vérification que le résultat est null...&#xD;
+[13:59:50.332] [SUCCESS] ✅ SUCCÈS: Login échoué comme attendu (retour null)&#xD;
+\ud83d\udcca Résultat test TC-AUTH-002: SUCCESS (6.0302ms)&#xD;
+✅ Login avec mot de passe invalide - PASSED&#xD;
+   Résultat:  (attendu: null)&#xD;
+   Screenshot: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Screenshots\Login avec mot de passe invalide_20251227_135950_332_SUCCESS.png&#xD;
+[13:59:50.337] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-27 13:59:50.337&#xD;
+[13:59:50.337] [INFO] ⏱️  Durée totale: 00:00:00.006&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\AuthServiceTests_20251227_135950.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251227_135950.json&#xD;
+\ud83d\udccb Rapport de synthèse généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\AuthServiceTests_Summary_20251227_135950.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e5cba02a-a0e4-411d-b2dd-6ecc0a4a3edd" testId="d19ac6f9-042c-c708-2b28-f59efc0f7064" testName="ProjetExamen.Tests.Unit.ServicesTests.PharmacistServiceTests.CreateAsync_ValidPharmacist_Success" computerName="AMINE" duration="00:00:00.2298227" startTime="2025-12-27T13:59:50.2706475+01:00" endTime="2025-12-27T13:59:50.2706475+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e5cba02a-a0e4-411d-b2dd-6ecc0a4a3edd">
+      <Output>
+        <StdOut>[13:59:50.038] [INFO] \ud83d\ude80 Début du test: PharmacistServiceTests&#xD;
+[13:59:50.038] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.038</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9173a0c8-9a53-4f1a-bb02-6ae790edaf59" testId="2965aa42-87e2-8edc-d5b1-bd031b75e6d7" testName="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.RegisterAsync_DuplicateEmail_ThrowsException" computerName="AMINE" duration="00:00:00.1506475" startTime="2025-12-27T13:59:50.0791997+01:00" endTime="2025-12-27T13:59:50.0791998+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9173a0c8-9a53-4f1a-bb02-6ae790edaf59">
+      <Output>
+        <StdOut>[13:59:49.932] [INFO] \ud83d\ude80 Début du test: AuthServiceTests&#xD;
+[13:59:49.932] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:49.932&#xD;
+[13:59:50.030] [INFO] ✅ AuthServiceTests initialisé avec succès&#xD;
+\ud83d\udcdd Test enregistré: TC-AUTH-003 - Register avec email déjà existant&#xD;
+   Exigences: RM-AUTH-01, RM-AUTH-02&#xD;
+[13:59:50.034] [INFO] \ud83d\udcca RegisterDTO (email dupliqué): {&#xD;
+  "Email": "existing@test.com",&#xD;
+  "Password": "Password123!",&#xD;
+  "Nom": "Dupont",&#xD;
+  "Prenom": "Jean",&#xD;
+  "Telephone": "0123456789"&#xD;
+}&#xD;
+[13:59:50.034] [REQUIREMENT] \ud83d\udccb Exigence RM-AUTH-01: Email obligatoire et format valide&#xD;
+[13:59:50.034] [REQUIREMENT] \ud83d\udccb Exigence RM-AUTH-02: Mot de passe ≥ 8 caractères&#xD;
+[13:59:50.034] [INFO] ▶ Tentative d'inscription avec email existant...&#xD;
+[13:59:50.036] [INFO] \ud83d\udd0d Vérification du message d'erreur...&#xD;
+[13:59:50.041] [SUCCESS] ✅ SUCCÈS: Exception levée comme attendu&#xD;
+\ud83d\udcca Résultat test TC-AUTH-003: SUCCESS (37.3926ms)&#xD;
+✅ Register avec email déjà existant - PASSED&#xD;
+   Exception: Email déjà utilisé.&#xD;
+   Screenshot: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Screenshots\Register avec email déjà existant_20251227_135950_044_SUCCESS.png&#xD;
+[13:59:50.072] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-27 13:59:50.072&#xD;
+[13:59:50.073] [INFO] ⏱️  Durée totale: 00:00:00.140&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\AuthServiceTests_20251227_135949.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251227_135949.json&#xD;
+\ud83d\udccb Rapport de synthèse généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\AuthServiceTests_Summary_20251227_135950.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="cd7a39e3-fc77-4080-bf7b-8ffc43a7e6ff" testId="03b62fac-fe58-ba80-809c-78e69d4afd3f" testName="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_NegativeQuantity_ShouldFail" computerName="AMINE" duration="00:00:00.3675692" startTime="2025-12-27T13:59:50.2960844+01:00" endTime="2025-12-27T13:59:50.2960844+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cd7a39e3-fc77-4080-bf7b-8ffc43a7e6ff">
+      <Output>
+        <StdOut>[13:59:49.931] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[13:59:49.932] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:49.932&#xD;
+[13:59:50.000] [INFO] Initialisation des données de test...&#xD;
+[13:59:50.267] [INFO] ✅ Données de test initialisées&#xD;
+[13:59:50.268] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+\ud83d\udcdd Test enregistré: TC-PRES-006 - Création avec quantité négative&#xD;
+   Exigences: RM-PRES-02&#xD;
+[13:59:50.269] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[13:59:50.269] [INFO] ▶ Tentative avec quantité négative...&#xD;
+[13:59:50.276] [SUCCESS] ✅ SUCCÈS: Validation échouée comme attendu (quantité négative)&#xD;
+\ud83d\udcca Résultat test TC-PRES-006: SUCCESS (24.7375ms)&#xD;
+✅ Création avec quantité négative - PASSED&#xD;
+[13:59:50.293] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-27 13:59:50.293&#xD;
+[13:59:50.293] [INFO] ⏱️  Durée totale: 00:00:00.362&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251227_135949.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251227_135949.json&#xD;
+\ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251227_135950.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="959c6ab5-25db-4bff-9ea1-26defd97df07" testId="4894aac0-0322-3768-6868-cb85f17109fe" testName="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_ValidCredentials_ReturnsToken" computerName="AMINE" duration="00:00:00.0099767" startTime="2025-12-27T13:59:50.3309999+01:00" endTime="2025-12-27T13:59:50.3310001+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="959c6ab5-25db-4bff-9ea1-26defd97df07">
+      <Output>
+        <StdOut>[13:59:50.321] [INFO] \ud83d\ude80 Début du test: AuthServiceTests&#xD;
+[13:59:50.321] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.321&#xD;
+[13:59:50.321] [INFO] ✅ AuthServiceTests initialisé avec succès&#xD;
+\ud83d\udcdd Test enregistré: TC-AUTH-001 - Login avec credentials valides&#xD;
+   Exigences: RM-AUTH-01, RM-AUTH-02&#xD;
+[13:59:50.322] [INFO] \ud83d\udcca LoginDTO: {&#xD;
+  "Email": "pharmacien@test.com",&#xD;
+  "Password": "Password123!"&#xD;
+}&#xD;
+[13:59:50.322] [INFO] ▶ Exécution de LoginAsync...&#xD;
+[13:59:50.323] [INFO] \ud83d\udd0d Vérification des assertions...&#xD;
+[13:59:50.323] [SUCCESS] ✅ SUCCÈS: Login réussi avec token valide&#xD;
+\ud83d\udcca Résultat test TC-AUTH-001: SUCCESS (7.3776ms)&#xD;
+✅ Login avec credentials valides - PASSED&#xD;
+   Token généré: 347 caractères&#xD;
+   Email: pharmacien@test.com&#xD;
+   Rôles: PHARMACIST&#xD;
+   Screenshot: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Screenshots\Login avec credentials valides_20251227_135950_323_SUCCESS.png&#xD;
+[13:59:50.329] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-27 13:59:50.329&#xD;
+[13:59:50.329] [INFO] ⏱️  Durée totale: 00:00:00.008&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\AuthServiceTests_20251227_135950.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251227_135950.json&#xD;
+\ud83d\udccb Rapport de synthèse généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\AuthServiceTests_Summary_20251227_135950.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="57278150-4c37-45d0-93fd-1417af46d532" testId="f413bfc1-9ae9-680f-0bd3-d365a24a9a30" testName="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_AdminRole_ReturnsAdminToken" computerName="AMINE" duration="00:00:00.2316957" startTime="2025-12-27T13:59:50.3108508+01:00" endTime="2025-12-27T13:59:50.3108509+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="57278150-4c37-45d0-93fd-1417af46d532">
+      <Output>
+        <StdOut>[13:59:50.079] [INFO] \ud83d\ude80 Début du test: AuthServiceTests&#xD;
+[13:59:50.079] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.079&#xD;
+[13:59:50.079] [INFO] ✅ AuthServiceTests initialisé avec succès&#xD;
+\ud83d\udcdd Test enregistré: TC-AUTH-005 - Login avec rôle ADMIN&#xD;
+   Exigences: RM-AUTH-04&#xD;
+[13:59:50.083] [REQUIREMENT] \ud83d\udccb Exigence RM-AUTH-04: Pharmacien ≠ Administrateur (droits distincts)&#xD;
+[13:59:50.083] [INFO] \ud83d\udcca LoginDTO (admin): {&#xD;
+  "Email": "admin@test.com",&#xD;
+  "Password": "AdminPassword123!"&#xD;
+}&#xD;
+[13:59:50.083] [INFO] ▶ Login avec rôle ADMIN...&#xD;
+[13:59:50.303] [SUCCESS] ✅ SUCCÈS: Login admin réussi avec rôles multiples&#xD;
+\ud83d\udcca Résultat test TC-AUTH-005: SUCCESS (227.9236ms)&#xD;
+✅ Login avec rôle ADMIN - PASSED&#xD;
+   Rôles: ADMIN, PHARMACIST&#xD;
+   Claims rôles dans token: 2&#xD;
+[13:59:50.309] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-27 13:59:50.309&#xD;
+[13:59:50.309] [INFO] ⏱️  Durée totale: 00:00:00.230&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\AuthServiceTests_20251227_135950.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251227_135950.json&#xD;
+\ud83d\udccb Rapport de synthèse généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\AuthServiceTests_Summary_20251227_135950.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="efd0be57-7018-4f5d-b0f8-4ed4ce61a4fd" testId="200e8baa-697e-8864-1bc2-9e9fde762713" testName="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionAuditServiceTests.GetByPrescriptionAsync_ReturnsOrderedHistory" computerName="AMINE" duration="00:00:00.0080241" startTime="2025-12-27T13:59:50.2784528+01:00" endTime="2025-12-27T13:59:50.2784529+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="efd0be57-7018-4f5d-b0f8-4ed4ce61a4fd">
+      <Output>
+        <StdOut>[13:59:50.269] [INFO] \ud83d\ude80 Début du test: PrescriptionAuditServiceTests&#xD;
+[13:59:50.269] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.269</StdOut>
+        <ErrorInfo>
+          <Message>Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'ChampsModifies'}' are missing for the instance of entity type 'PrescriptionAudit'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at ProjetExamen.Tests.Unit.ServicesTests.PrescriptionAuditServiceTests.GetByPrescriptionAsync_ReturnsOrderedHistory() in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PrescriptionAuditServiceTests.cs:line 66&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="88240c61-5de0-45e0-9b39-4c6e3a969057" testId="2872290a-f5ef-df48-890f-05424c388b2c" testName="ProjetExamen.Tests.Unit.ServicesTests.MedicationTrackingServiceTests.UpdateAsync_ValidUpdate_Success" computerName="AMINE" duration="00:00:00.0303971" startTime="2025-12-27T13:59:50.2937643+01:00" endTime="2025-12-27T13:59:50.2937644+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="88240c61-5de0-45e0-9b39-4c6e3a969057">
+      <Output>
+        <StdOut>[13:59:50.263] [INFO] \ud83d\ude80 Début du test: MedicationTrackingServiceTests&#xD;
+[13:59:50.263] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.263</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="54deaf4e-82e6-4061-bc14-154a5b00e9c6" testId="bce3f865-6143-d0a4-6a9e-2daff966dd38" testName="ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.CreateAsync_ValidMedication_Success" computerName="AMINE" duration="00:00:00.0144652" startTime="2025-12-27T13:59:50.2789707+01:00" endTime="2025-12-27T13:59:50.2789708+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="54deaf4e-82e6-4061-bc14-154a5b00e9c6">
+      <Output>
+        <StdOut>[13:59:50.263] [INFO] \ud83d\ude80 Début du test: MedicationServiceTests&#xD;
+[13:59:50.263] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.263</StdOut>
+        <ErrorInfo>
+          <Message>Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'ClasseTherapeutique', 'Description', 'Dosage', 'Fabricant', 'Forme', 'NomGenerique', 'UnitéDosage'}' are missing for the instance of entity type 'Medication'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at ProjetExamen.Services.MedicationService.CreateAsync(MedicationCreateDTO dto) in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen\Services\MedicationService.cs:line 53&#xD;
+   at ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.CreateAsync_ValidMedication_Success() in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\MedicationServiceTests.cs:line 71&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4c53631e-c891-464c-a766-503448d2dcc8" testId="72a25805-f125-5fdf-f06b-83cead452a9e" testName="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.RegisterAsync_WeakPassword_ThrowsException" computerName="AMINE" duration="00:00:00.0082438" startTime="2025-12-27T13:59:50.3469006+01:00" endTime="2025-12-27T13:59:50.3469007+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4c53631e-c891-464c-a766-503448d2dcc8">
+      <Output>
+        <StdOut>[13:59:50.338] [INFO] \ud83d\ude80 Début du test: AuthServiceTests&#xD;
+[13:59:50.338] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.338&#xD;
+[13:59:50.338] [INFO] ✅ AuthServiceTests initialisé avec succès&#xD;
+\ud83d\udcdd Test enregistré: TC-AUTH-004 - Register avec mot de passe faible&#xD;
+   Exigences: RM-AUTH-02&#xD;
+[13:59:50.340] [INFO] \ud83d\udcca RegisterDTO (mot de passe faible): {&#xD;
+  "Email": "test.7b8fa88d-acf9-465a-8f69-e6917d1606b8@test.com",&#xD;
+  "PasswordLength": 3&#xD;
+}&#xD;
+[13:59:50.340] [INFO] ▶ Tentative d'inscription avec mot de passe faible...&#xD;
+[13:59:50.340] [INFO] \ud83d\udd0d Vérification du message d'erreur...&#xD;
+[13:59:50.340] [SUCCESS] ✅ SUCCÈS: Exception levée comme attendu pour mot de passe faible&#xD;
+\ud83d\udcca Résultat test TC-AUTH-004: SUCCESS (6.4298ms)&#xD;
+✅ Register avec mot de passe faible - PASSED&#xD;
+   Exception: Impossible de créer l'utilisateur: Password must be at least 8 characters.; Password requires a non-...&#xD;
+[13:59:50.346] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-27 13:59:50.346&#xD;
+[13:59:50.346] [INFO] ⏱️  Durée totale: 00:00:00.008&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\AuthServiceTests_20251227_135950.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251227_135950.json&#xD;
+\ud83d\udccb Rapport de synthèse généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\AuthServiceTests_Summary_20251227_135950.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="61c1e89d-b797-4fc3-99b3-effce71d691f" testId="63f7c9b2-1b9b-3322-aa38-98b9928002c3" testName="ProjetExamen.Tests.Unit.ServicesTests.PharmacistServiceTests.CreateAsync_ExistingEmail_ThrowsException" computerName="AMINE" duration="00:00:00.1081349" startTime="2025-12-27T13:59:50.0387739+01:00" endTime="2025-12-27T13:59:50.0387943+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="61c1e89d-b797-4fc3-99b3-effce71d691f">
+      <Output>
+        <StdOut>[13:59:49.931] [INFO] \ud83d\ude80 Début du test: PharmacistServiceTests&#xD;
+[13:59:49.932] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:49.932</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="40b72975-f1b1-48cd-b330-bf6f7ff7cb51" testId="83eafc63-6ac0-fd1e-ba5e-7b6c1a664ea5" testName="ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_ValidPatient_Success" computerName="AMINE" duration="00:00:00.0199701" startTime="2025-12-27T13:59:50.3001077+01:00" endTime="2025-12-27T13:59:50.3001077+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="40b72975-f1b1-48cd-b330-bf6f7ff7cb51">
+      <Output>
+        <StdOut>[13:59:50.278] [INFO] \ud83d\ude80 Début du test: PatientServiceTests&#xD;
+[13:59:50.278] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.278</StdOut>
+        <ErrorInfo>
+          <Message>Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'Adresse', 'Nom', 'Prenom', 'Sexe'}' are missing for the instance of entity type 'Patient'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at ProjetExamen.Services.PatientService.CreateAsync(PatientCreateDTO dto) in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen\Services\PatientService.cs:line 66&#xD;
+   at ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_ValidPatient_Success() in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PatientServiceTests.cs:line 89&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5981dcd1-32ad-44a5-99d9-a44f8a002de5" testId="9f0f1d90-0f36-e7d0-9391-aa960885f9de" testName="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_InsufficientStock_ThrowsException" computerName="AMINE" duration="00:00:00.0088867" startTime="2025-12-27T13:59:50.4439559+01:00" endTime="2025-12-27T13:59:50.4439560+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5981dcd1-32ad-44a5-99d9-a44f8a002de5">
+      <Output>
+        <StdOut>[13:59:50.435] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[13:59:50.435] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.435&#xD;
+[13:59:50.435] [INFO] Initialisation des données de test...&#xD;
+[13:59:50.435] [INFO] ✅ Données de test initialisées&#xD;
+[13:59:50.435] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+\ud83d\udcdd Test enregistré: TC-PRES-001 - Création prescription avec stock insuffisant&#xD;
+   Exigences: RM-PRES-01, RM-PRES-02, RM-STOCK-02&#xD;
+[13:59:50.436] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[13:59:50.436] [REQUIREMENT] \ud83d\udccb Exigence RM-PRES-01: Une prescription doit avoir au moins un médicament&#xD;
+[13:59:50.436] [REQUIREMENT] \ud83d\udccb Exigence RM-PRES-02: Quantité &gt; 0&#xD;
+[13:59:50.436] [REQUIREMENT] \ud83d\udccb Exigence RM-STOCK-02: Quantité délivrée ≤ stock&#xD;
+[13:59:50.436] [INFO] \ud83d\udcca PrescriptionCreateDTO (stock insuffisant): {&#xD;
+  "PatientId": 1,&#xD;
+  "MedicationId": 1,&#xD;
+  "QuantiteDemandée": 150,&#xD;
+  "StockDisponible": 100,&#xD;
+  "Différence": 50&#xD;
+}&#xD;
+[13:59:50.436] [INFO] ▶ Tentative de création avec stock insuffisant...&#xD;
+[13:59:50.437] [INFO] \ud83d\udd0d Vérification du message d'erreur...&#xD;
+[13:59:50.437] [SUCCESS] ✅ SUCCÈS: Exception levée comme attendu pour stock insuffisant&#xD;
+\ud83d\udcca Résultat test TC-PRES-001: SUCCESS (7.0477ms)&#xD;
+✅ Création prescription avec stock insuffisant - PASSED&#xD;
+   Exception: Paracétamol 500mg stock insufficient. Available: 100, Required: 150&#xD;
+[13:59:50.443] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-27 13:59:50.443&#xD;
+[13:59:50.443] [INFO] ⏱️  Durée totale: 00:00:00.008&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251227_135950.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251227_135950.json&#xD;
+\ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251227_135950.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3f59531b-5d04-4155-bc17-14a387d8b4b9" testId="a021297f-ba79-4dd7-3df6-7affc9c0003d" testName="ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_DuplicateEmail_ThrowsException" computerName="AMINE" duration="00:00:00.3290207" startTime="2025-12-27T13:59:50.2669759+01:00" endTime="2025-12-27T13:59:50.2669760+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3f59531b-5d04-4155-bc17-14a387d8b4b9">
+      <Output>
+        <StdOut>[13:59:49.931] [INFO] \ud83d\ude80 Début du test: PatientServiceTests&#xD;
+[13:59:49.932] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:49.932</StdOut>
+        <ErrorInfo>
+          <Message>Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'Adresse', 'Nom', 'Prenom', 'Sexe'}' are missing for the instance of entity type 'Patient'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_DuplicateEmail_ThrowsException() in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PatientServiceTests.cs:line 53&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="92bd758b-fec5-4516-81f7-6de55064ddd6" testId="ec2b9859-fd21-9608-f08e-bea4cc80b573" testName="ProjetExamen.Tests.Unit.ServicesTests.DashboardServiceTests.GetDashboardAsync_ValidData_ReturnsStats" computerName="AMINE" duration="00:00:00.3368728" startTime="2025-12-27T13:59:50.2695563+01:00" endTime="2025-12-27T13:59:50.2695563+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="92bd758b-fec5-4516-81f7-6de55064ddd6">
+      <Output>
+        <StdOut>[13:59:49.931] [INFO] \ud83d\ude80 Début du test: DashboardServiceTests&#xD;
+[13:59:49.932] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:49.932</StdOut>
+        <ErrorInfo>
+          <Message>Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'ClasseTherapeutique', 'Description', 'Dosage', 'Fabricant', 'Forme', 'NomGenerique', 'UnitéDosage'}' are missing for the instance of entity type 'Medication'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at ProjetExamen.Tests.Unit.ServicesTests.DashboardServiceTests.GetDashboardAsync_ValidData_ReturnsStats() in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\DashboardServiceTests.cs:line 56&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="51a5b983-9ef4-4a36-bae5-7a1803b35e8e" testId="03ff9978-a610-374f-8c72-b1a6539fdc87" testName="ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_DuplicatePhone_ThrowsException" computerName="AMINE" duration="00:00:00.0144894" startTime="2025-12-27T13:59:50.2786977+01:00" endTime="2025-12-27T13:59:50.2786977+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="51a5b983-9ef4-4a36-bae5-7a1803b35e8e">
+      <Output>
+        <StdOut>[13:59:50.263] [INFO] \ud83d\ude80 Début du test: PatientServiceTests&#xD;
+[13:59:50.263] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.263</StdOut>
+        <ErrorInfo>
+          <Message>Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'Adresse', 'Nom', 'Prenom', 'Sexe'}' are missing for the instance of entity type 'Patient'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_DuplicatePhone_ThrowsException() in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PatientServiceTests.cs:line 68&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3a1986ce-efb1-40dd-8960-6280e3207f8c" testId="b970d204-c0d1-4bd8-3bcc-87e65a04924e" testName="ProjetExamen.Tests.Unit.ServicesTests.MedicationTrackingServiceTests.CreateAsync_ValidTracking_Success" computerName="AMINE" duration="00:00:00.3348360" startTime="2025-12-27T13:59:50.2688864+01:00" endTime="2025-12-27T13:59:50.2688864+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3a1986ce-efb1-40dd-8960-6280e3207f8c">
+      <Output>
+        <StdOut>[13:59:49.931] [INFO] \ud83d\ude80 Début du test: MedicationTrackingServiceTests&#xD;
+[13:59:49.932] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:49.932</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="cb776b21-ff4c-4cf9-97c0-be0e37c2671e" testId="b4cc3946-502f-6d3a-7fc8-08e117c77f2d" testName="ProjetExamen.Tests.Unit.ServicesTests.AuditServiceTests.LogAsync_ValidAction_CreatesLog" computerName="AMINE" duration="00:00:00.3268833" startTime="2025-12-27T13:59:50.2686009+01:00" endTime="2025-12-27T13:59:50.2686010+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cb776b21-ff4c-4cf9-97c0-be0e37c2671e">
+      <Output>
+        <StdOut>[13:59:49.931] [INFO] \ud83d\ude80 Début du test: AuditServiceTests&#xD;
+[13:59:49.932] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:49.932</StdOut>
+        <ErrorInfo>
+          <Message>Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'Telephone'}' are missing for the instance of entity type 'Pharmacist'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at ProjetExamen.Tests.Unit.ServicesTests.AuditServiceTests.LogAsync_ValidAction_CreatesLog() in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\AuditServiceTests.cs:line 51&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8209d80f-7da9-41b5-afda-3b978c7848d6" testId="cf2c2156-cdc8-93a1-dfe3-8f03e6654552" testName="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_ValidPrescription_CreatesStockTransactionAndAudit" computerName="AMINE" duration="00:00:00.0784836" startTime="2025-12-27T13:59:50.4153548+01:00" endTime="2025-12-27T13:59:50.4153549+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8209d80f-7da9-41b5-afda-3b978c7848d6">
+      <Output>
+        <StdOut>[13:59:50.336] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[13:59:50.336] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.336&#xD;
+[13:59:50.337] [INFO] Initialisation des données de test...&#xD;
+[13:59:50.337] [INFO] ✅ Données de test initialisées&#xD;
+[13:59:50.337] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+\ud83d\udcdd Test enregistré: TC-PRES-002 - Création prescription valide avec audit&#xD;
+   Exigences: RM-PRES-01, RM-STOCK-03, RM-AUD-01&#xD;
+[13:59:50.338] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[13:59:50.339] [INFO] \ud83d\udcca PrescriptionCreateDTO (valide): {&#xD;
+  "PatientId": 1,&#xD;
+  "NombreMédicaments": 1,&#xD;
+  "TotalQuantité": 10&#xD;
+}&#xD;
+[13:59:50.339] [INFO] ▶ Création de prescription valide...&#xD;
+[13:59:50.402] [INFO] \ud83d\udd0d Vérifications post-création...&#xD;
+[13:59:50.403] [INFO] ✅ Prescription retournée avec succès&#xD;
+[13:59:50.404] [INFO] ✅ Stock mis à jour correctement&#xD;
+[13:59:50.407] [INFO] ✅ Transaction stock créée&#xD;
+[13:59:50.407] [INFO] ✅ Audit appelé&#xD;
+[13:59:50.407] [INFO] ✅ PrescriptionAuditService appelé&#xD;
+[13:59:50.407] [SUCCESS] ✅ SUCCÈS: Prescription créée avec succès (audit + transaction)&#xD;
+\ud83d\udcca Résultat test TC-PRES-002: SUCCESS (75.0027ms)&#xD;
+✅ Création prescription valide avec audit - PASSED&#xD;
+   Prescription ID: 1&#xD;
+   Transactions stock: 1&#xD;
+   Audit appelé: Oui&#xD;
+   Stock final: 90&#xD;
+[13:59:50.413] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-27 13:59:50.413&#xD;
+[13:59:50.413] [INFO] ⏱️  Durée totale: 00:00:00.077&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251227_135950.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251227_135950.json&#xD;
+\ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251227_135950.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0a3de392-a755-4f58-9c0f-6fd7b2ee7b45" testId="2c168c1f-bb21-8660-26e7-896ed1e60d96" testName="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.UpdateAsync_ValidUpdate_CreatesAudit" computerName="AMINE" duration="00:00:00.0195950" startTime="2025-12-27T13:59:50.4350103+01:00" endTime="2025-12-27T13:59:50.4350103+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0a3de392-a755-4f58-9c0f-6fd7b2ee7b45">
+      <Output>
+        <StdOut>[13:59:50.415] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[13:59:50.415] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.415&#xD;
+[13:59:50.415] [INFO] Initialisation des données de test...&#xD;
+[13:59:50.415] [INFO] ✅ Données de test initialisées&#xD;
+[13:59:50.415] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+\ud83d\udcdd Test enregistré: TC-PRES-005 - Modification prescription avec audit&#xD;
+   Exigences: RM-PRES-06, RM-AUD-01&#xD;
+[13:59:50.416] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[13:59:50.417] [INFO] ▶ Tentative de modification d'une prescription inexistante...&#xD;
+[13:59:50.427] [SUCCESS] ✅ SUCCÈS: Test d'audit pour modification passé&#xD;
+\ud83d\udcca Résultat test TC-PRES-005: SUCCESS (16.8242ms)&#xD;
+✅ Modification prescription avec audit - PASSED&#xD;
+   Résultat: False (attendu: false pour ID inexistant)&#xD;
+   Audit appelé: Non (comportement correct)&#xD;
+[13:59:50.433] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-27 13:59:50.433&#xD;
+[13:59:50.433] [INFO] ⏱️  Durée totale: 00:00:00.018&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251227_135950.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251227_135950.json&#xD;
+\ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251227_135950.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ddc59b40-ab3d-42c1-99a6-0cb047f05c38" testId="a55af471-28bd-f1dc-8d2a-29a413b1d629" testName="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_ZeroQuantity_ShouldFail" computerName="AMINE" duration="00:00:00.0241162" startTime="2025-12-27T13:59:50.3202252+01:00" endTime="2025-12-27T13:59:50.3202253+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ddc59b40-ab3d-42c1-99a6-0cb047f05c38">
+      <Output>
+        <StdOut>[13:59:50.296] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[13:59:50.296] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.296&#xD;
+[13:59:50.296] [INFO] Initialisation des données de test...&#xD;
+[13:59:50.307] [INFO] ✅ Données de test initialisées&#xD;
+[13:59:50.307] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+\ud83d\udcdd Test enregistré: TC-PRES-004 - Création avec quantité zéro&#xD;
+   Exigences: RM-STOCK-01&#xD;
+[13:59:50.308] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[13:59:50.308] [INFO] ▶ Tentative avec quantité zéro...&#xD;
+[13:59:50.309] [SUCCESS] ✅ SUCCÈS: Validation échouée comme attendu (quantité zéro)&#xD;
+\ud83d\udcca Résultat test TC-PRES-004: SUCCESS (11.2571ms)&#xD;
+✅ Création avec quantité zéro - PASSED&#xD;
+[13:59:50.319] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-27 13:59:50.319&#xD;
+[13:59:50.319] [INFO] ⏱️  Durée totale: 00:00:00.023&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251227_135950.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251227_135950.json&#xD;
+\ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251227_135950.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="084c8864-dd83-4c1b-b3a5-c4740fa12dcf" testId="4a17c8f7-6b11-6d1d-e59e-c736e28cbf19" testName="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_NoMedication_ShouldFail" computerName="AMINE" duration="00:00:00.0165449" startTime="2025-12-27T13:59:50.3368275+01:00" endTime="2025-12-27T13:59:50.3368276+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="084c8864-dd83-4c1b-b3a5-c4740fa12dcf">
+      <Output>
+        <StdOut>[13:59:50.320] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[13:59:50.320] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.320&#xD;
+[13:59:50.320] [INFO] Initialisation des données de test...&#xD;
+[13:59:50.327] [INFO] ✅ Données de test initialisées&#xD;
+[13:59:50.328] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+\ud83d\udcdd Test enregistré: TC-PRES-003 - Création prescription sans médicament&#xD;
+   Exigences: RM-PRES-01&#xD;
+[13:59:50.328] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[13:59:50.328] [INFO] ▶ Tentative de création sans médicament...&#xD;
+[13:59:50.330] [SUCCESS] ✅ SUCCÈS: Validation échouée comme attendu (sans médicament)&#xD;
+\ud83d\udcca Résultat test TC-PRES-003: SUCCESS (7.5465ms)&#xD;
+✅ Création prescription sans médicament - PASSED&#xD;
+[13:59:50.336] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-27 13:59:50.336&#xD;
+[13:59:50.336] [INFO] ⏱️  Durée totale: 00:00:00.016&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251227_135950.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251227_135950.json&#xD;
+\ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251227_135950.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="addcf4e3-4664-41c4-a245-fcfeb1c2a458" testId="802ae173-ca81-89f6-8038-3a83e60f3bbe" testName="ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.RemoveStockAsync_InsufficientStock_ReturnsFalse" computerName="AMINE" duration="00:00:00.3290063" startTime="2025-12-27T13:59:50.2674587+01:00" endTime="2025-12-27T13:59:50.2674587+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="addcf4e3-4664-41c4-a245-fcfeb1c2a458">
+      <Output>
+        <StdOut>[13:59:49.931] [INFO] \ud83d\ude80 Début du test: MedicationServiceTests&#xD;
+[13:59:49.932] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:49.932</StdOut>
+        <ErrorInfo>
+          <Message>Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'ClasseTherapeutique', 'Description', 'Dosage', 'Fabricant', 'Forme', 'NomGenerique', 'UnitéDosage'}' are missing for the instance of entity type 'Medication'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.RemoveStockAsync_InsufficientStock_ReturnsFalse() in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\MedicationServiceTests.cs:line 111&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ec8fe6e8-296e-4be6-91f7-1b8f1b41f81b" testId="d8de7c5b-83b5-fb2f-6433-e5c6772178df" testName="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_NonExistentUser_ReturnsNull" computerName="AMINE" duration="00:00:00.0100894" startTime="2025-12-27T13:59:50.3209722+01:00" endTime="2025-12-27T13:59:50.3209723+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec8fe6e8-296e-4be6-91f7-1b8f1b41f81b">
+      <Output>
+        <StdOut>[13:59:50.310] [INFO] \ud83d\ude80 Début du test: AuthServiceTests&#xD;
+[13:59:50.310] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.310&#xD;
+[13:59:50.311] [INFO] ✅ AuthServiceTests initialisé avec succès&#xD;
+\ud83d\udcdd Test enregistré: TC-AUTH-006 - Login avec utilisateur inexistant&#xD;
+   Exigences: RM-AUTH-03&#xD;
+[13:59:50.311] [INFO] \ud83d\udcca LoginDTO (utilisateur inexistant): {&#xD;
+  "Email": "nonexistent@test.com",&#xD;
+  "Password": "SomePassword123!"&#xD;
+}&#xD;
+[13:59:50.311] [INFO] ▶ Tentative de login avec utilisateur inexistant...&#xD;
+[13:59:50.312] [SUCCESS] ✅ SUCCÈS: Login échoué comme attendu pour utilisateur inexistant&#xD;
+\ud83d\udcca Résultat test TC-AUTH-006: SUCCESS (8.5033ms)&#xD;
+✅ Login avec utilisateur inexistant - PASSED&#xD;
+   Résultat:  (attendu: null)&#xD;
+[13:59:50.320] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-27 13:59:50.320&#xD;
+[13:59:50.320] [INFO] ⏱️  Durée totale: 00:00:00.010&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\AuthServiceTests_20251227_135950.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251227_135950.json&#xD;
+\ud83d\udccb Rapport de synthèse généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\AuthServiceTests_Summary_20251227_135950.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="062f60d6-b642-444d-8f82-ed0ea14ce060" testId="97660271-1536-ac69-1940-c88d59051145" testName="ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.AddStockAsync_ValidQuantity_UpdatesStockAndLogTransaction" computerName="AMINE" duration="00:00:00.0009884" startTime="2025-12-27T13:59:50.2796990+01:00" endTime="2025-12-27T13:59:50.2796990+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="062f60d6-b642-444d-8f82-ed0ea14ce060">
+      <Output>
+        <StdOut>[13:59:50.278] [INFO] \ud83d\ude80 Début du test: MedicationServiceTests&#xD;
+[13:59:50.278] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.278</StdOut>
+        <ErrorInfo>
+          <Message>Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'ClasseTherapeutique', 'Description', 'Dosage', 'Fabricant', 'Forme', 'NomGenerique', 'UnitéDosage'}' are missing for the instance of entity type 'Medication'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.</Message>
+          <StackTrace>   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.AddStockAsync_ValidQuantity_UpdatesStockAndLogTransaction() in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\MedicationServiceTests.cs:line 87&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_ValidCredentials_ReturnsToken" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="4894aac0-0322-3768-6868-cb85f17109fe">
+      <Execution id="959c6ab5-25db-4bff-9ea1-26defd97df07" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests" name="LoginAsync_ValidCredentials_ReturnsToken" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_AdminRole_ReturnsAdminToken" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="f413bfc1-9ae9-680f-0bd3-d365a24a9a30">
+      <Execution id="57278150-4c37-45d0-93fd-1417af46d532" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests" name="LoginAsync_AdminRole_ReturnsAdminToken" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.UpdateAsync_ValidUpdate_CreatesAudit" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="2c168c1f-bb21-8660-26e7-896ed1e60d96">
+      <Execution id="0a3de392-a755-4f58-9c0f-6fd7b2ee7b45" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests" name="UpdateAsync_ValidUpdate_CreatesAudit" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.RegisterAsync_DuplicateEmail_ThrowsException" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="2965aa42-87e2-8edc-d5b1-bd031b75e6d7">
+      <Execution id="9173a0c8-9a53-4f1a-bb02-6ae790edaf59" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests" name="RegisterAsync_DuplicateEmail_ThrowsException" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_ValidPrescription_CreatesStockTransactionAndAudit" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="cf2c2156-cdc8-93a1-dfe3-8f03e6654552">
+      <Execution id="8209d80f-7da9-41b5-afda-3b978c7848d6" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests" name="CreateAsync_ValidPrescription_CreatesStockTransactionAndAudit" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_DuplicatePhone_ThrowsException" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="03ff9978-a610-374f-8c72-b1a6539fdc87">
+      <Execution id="51a5b983-9ef4-4a36-bae5-7a1803b35e8e" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests" name="CreateAsync_DuplicatePhone_ThrowsException" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PharmacistServiceTests.CreateAsync_ExistingEmail_ThrowsException" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="63f7c9b2-1b9b-3322-aa38-98b9928002c3">
+      <Execution id="61c1e89d-b797-4fc3-99b3-effce71d691f" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PharmacistServiceTests" name="CreateAsync_ExistingEmail_ThrowsException" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.AuditServiceTests.LogAsync_ValidAction_CreatesLog" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="b4cc3946-502f-6d3a-7fc8-08e117c77f2d">
+      <Execution id="cb776b21-ff4c-4cf9-97c0-be0e37c2671e" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.AuditServiceTests" name="LogAsync_ValidAction_CreatesLog" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.CreateAsync_ValidMedication_Success" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="bce3f865-6143-d0a4-6a9e-2daff966dd38">
+      <Execution id="54deaf4e-82e6-4061-bc14-154a5b00e9c6" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests" name="CreateAsync_ValidMedication_Success" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_NegativeQuantity_ShouldFail" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="03b62fac-fe58-ba80-809c-78e69d4afd3f">
+      <Execution id="cd7a39e3-fc77-4080-bf7b-8ffc43a7e6ff" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests" name="CreateAsync_NegativeQuantity_ShouldFail" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.DashboardServiceTests.GetDashboardAsync_ValidData_ReturnsStats" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="ec2b9859-fd21-9608-f08e-bea4cc80b573">
+      <Execution id="92bd758b-fec5-4516-81f7-6de55064ddd6" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.DashboardServiceTests" name="GetDashboardAsync_ValidData_ReturnsStats" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionAuditServiceTests.GetByPrescriptionAsync_ReturnsOrderedHistory" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="200e8baa-697e-8864-1bc2-9e9fde762713">
+      <Execution id="efd0be57-7018-4f5d-b0f8-4ed4ce61a4fd" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionAuditServiceTests" name="GetByPrescriptionAsync_ReturnsOrderedHistory" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_ZeroQuantity_ShouldFail" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="a55af471-28bd-f1dc-8d2a-29a413b1d629">
+      <Execution id="ddc59b40-ab3d-42c1-99a6-0cb047f05c38" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests" name="CreateAsync_ZeroQuantity_ShouldFail" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_InsufficientStock_ThrowsException" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="9f0f1d90-0f36-e7d0-9391-aa960885f9de">
+      <Execution id="5981dcd1-32ad-44a5-99d9-a44f8a002de5" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests" name="CreateAsync_InsufficientStock_ThrowsException" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.AddStockAsync_ValidQuantity_UpdatesStockAndLogTransaction" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="97660271-1536-ac69-1940-c88d59051145">
+      <Execution id="062f60d6-b642-444d-8f82-ed0ea14ce060" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests" name="AddStockAsync_ValidQuantity_UpdatesStockAndLogTransaction" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_DuplicateEmail_ThrowsException" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="a021297f-ba79-4dd7-3df6-7affc9c0003d">
+      <Execution id="3f59531b-5d04-4155-bc17-14a387d8b4b9" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests" name="CreateAsync_DuplicateEmail_ThrowsException" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_NonExistentUser_ReturnsNull" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="d8de7c5b-83b5-fb2f-6433-e5c6772178df">
+      <Execution id="ec8fe6e8-296e-4be6-91f7-1b8f1b41f81b" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests" name="LoginAsync_NonExistentUser_ReturnsNull" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.MedicationTrackingServiceTests.UpdateAsync_ValidUpdate_Success" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="2872290a-f5ef-df48-890f-05424c388b2c">
+      <Execution id="88240c61-5de0-45e0-9b39-4c6e3a969057" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.MedicationTrackingServiceTests" name="UpdateAsync_ValidUpdate_Success" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.RegisterAsync_WeakPassword_ThrowsException" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="72a25805-f125-5fdf-f06b-83cead452a9e">
+      <Execution id="4c53631e-c891-464c-a766-503448d2dcc8" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests" name="RegisterAsync_WeakPassword_ThrowsException" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PharmacistServiceTests.CreateAsync_ValidPharmacist_Success" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="d19ac6f9-042c-c708-2b28-f59efc0f7064">
+      <Execution id="e5cba02a-a0e4-411d-b2dd-6ecc0a4a3edd" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PharmacistServiceTests" name="CreateAsync_ValidPharmacist_Success" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_NoMedication_ShouldFail" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="4a17c8f7-6b11-6d1d-e59e-c736e28cbf19">
+      <Execution id="084c8864-dd83-4c1b-b3a5-c4740fa12dcf" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests" name="CreateAsync_NoMedication_ShouldFail" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.MedicationTrackingServiceTests.CreateAsync_ValidTracking_Success" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="b970d204-c0d1-4bd8-3bcc-87e65a04924e">
+      <Execution id="3a1986ce-efb1-40dd-8960-6280e3207f8c" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.MedicationTrackingServiceTests" name="CreateAsync_ValidTracking_Success" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionAuditServiceTests.AddAsync_ValidAudit_CreatesEntry" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="cc50f833-c0b7-ea29-3b8e-067e1ee3ae47">
+      <Execution id="304c2670-e6c0-4f11-905c-e41a8c0c4f56" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionAuditServiceTests" name="AddAsync_ValidAudit_CreatesEntry" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_InvalidPassword_ReturnsNull" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="ba7ab7c6-154d-33ae-2f63-0d6e185ff341">
+      <Execution id="e7eb687f-51d7-4d9b-aa56-b0a84103db71" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests" name="LoginAsync_InvalidPassword_ReturnsNull" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.RemoveStockAsync_InsufficientStock_ReturnsFalse" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="802ae173-ca81-89f6-8038-3a83e60f3bbe">
+      <Execution id="addcf4e3-4664-41c4-a245-fcfeb1c2a458" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests" name="RemoveStockAsync_InsufficientStock_ReturnsFalse" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_ValidPatient_Success" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="83eafc63-6ac0-fd1e-ba5e-7b6c1a664ea5">
+      <Execution id="40b72975-f1b1-48cd-b330-bf6f7ff7cb51" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests" name="CreateAsync_ValidPatient_Success" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="cc50f833-c0b7-ea29-3b8e-067e1ee3ae47" executionId="304c2670-e6c0-4f11-905c-e41a8c0c4f56" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ba7ab7c6-154d-33ae-2f63-0d6e185ff341" executionId="e7eb687f-51d7-4d9b-aa56-b0a84103db71" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d19ac6f9-042c-c708-2b28-f59efc0f7064" executionId="e5cba02a-a0e4-411d-b2dd-6ecc0a4a3edd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2965aa42-87e2-8edc-d5b1-bd031b75e6d7" executionId="9173a0c8-9a53-4f1a-bb02-6ae790edaf59" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="03b62fac-fe58-ba80-809c-78e69d4afd3f" executionId="cd7a39e3-fc77-4080-bf7b-8ffc43a7e6ff" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4894aac0-0322-3768-6868-cb85f17109fe" executionId="959c6ab5-25db-4bff-9ea1-26defd97df07" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f413bfc1-9ae9-680f-0bd3-d365a24a9a30" executionId="57278150-4c37-45d0-93fd-1417af46d532" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="200e8baa-697e-8864-1bc2-9e9fde762713" executionId="efd0be57-7018-4f5d-b0f8-4ed4ce61a4fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2872290a-f5ef-df48-890f-05424c388b2c" executionId="88240c61-5de0-45e0-9b39-4c6e3a969057" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bce3f865-6143-d0a4-6a9e-2daff966dd38" executionId="54deaf4e-82e6-4061-bc14-154a5b00e9c6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="72a25805-f125-5fdf-f06b-83cead452a9e" executionId="4c53631e-c891-464c-a766-503448d2dcc8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="63f7c9b2-1b9b-3322-aa38-98b9928002c3" executionId="61c1e89d-b797-4fc3-99b3-effce71d691f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="83eafc63-6ac0-fd1e-ba5e-7b6c1a664ea5" executionId="40b72975-f1b1-48cd-b330-bf6f7ff7cb51" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9f0f1d90-0f36-e7d0-9391-aa960885f9de" executionId="5981dcd1-32ad-44a5-99d9-a44f8a002de5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a021297f-ba79-4dd7-3df6-7affc9c0003d" executionId="3f59531b-5d04-4155-bc17-14a387d8b4b9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ec2b9859-fd21-9608-f08e-bea4cc80b573" executionId="92bd758b-fec5-4516-81f7-6de55064ddd6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="03ff9978-a610-374f-8c72-b1a6539fdc87" executionId="51a5b983-9ef4-4a36-bae5-7a1803b35e8e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b970d204-c0d1-4bd8-3bcc-87e65a04924e" executionId="3a1986ce-efb1-40dd-8960-6280e3207f8c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b4cc3946-502f-6d3a-7fc8-08e117c77f2d" executionId="cb776b21-ff4c-4cf9-97c0-be0e37c2671e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cf2c2156-cdc8-93a1-dfe3-8f03e6654552" executionId="8209d80f-7da9-41b5-afda-3b978c7848d6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2c168c1f-bb21-8660-26e7-896ed1e60d96" executionId="0a3de392-a755-4f58-9c0f-6fd7b2ee7b45" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a55af471-28bd-f1dc-8d2a-29a413b1d629" executionId="ddc59b40-ab3d-42c1-99a6-0cb047f05c38" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4a17c8f7-6b11-6d1d-e59e-c736e28cbf19" executionId="084c8864-dd83-4c1b-b3a5-c4740fa12dcf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="802ae173-ca81-89f6-8038-3a83e60f3bbe" executionId="addcf4e3-4664-41c4-a245-fcfeb1c2a458" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d8de7c5b-83b5-fb2f-6433-e5c6772178df" executionId="ec8fe6e8-296e-4be6-91f7-1b8f1b41f81b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="97660271-1536-ac69-1940-c88d59051145" executionId="062f60d6-b642-444d-8f82-ed0ea14ce060" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="26" executed="26" passed="17" failed="9" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 9.0.11)&#xD;
+[xUnit.net 00:00:00.03]   Discovering: ProjetExamen.Tests.Unit&#xD;
+[xUnit.net 00:00:00.06]   Discovered:  ProjetExamen.Tests.Unit&#xD;
+[xUnit.net 00:00:00.06]   Starting:    ProjetExamen.Tests.Unit&#xD;
+[xUnit.net 00:00:00.42]       Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'Adresse', 'Nom', 'Prenom', 'Sexe'}' are missing for the instance of entity type 'Patient'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.&#xD;
+[xUnit.net 00:00:00.42]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PatientServiceTests.cs(53,0): at ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_DuplicateEmail_ThrowsException()&#xD;
+[xUnit.net 00:00:00.42]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.42]       Output:&#xD;
+[xUnit.net 00:00:00.42]         [13:59:49.931] [INFO] \ud83d\ude80 Début du test: PatientServiceTests&#xD;
+[xUnit.net 00:00:00.42]         [13:59:49.932] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:49.932&#xD;
+[xUnit.net 00:00:00.42]       Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'ClasseTherapeutique', 'Description', 'Dosage', 'Fabricant', 'Forme', 'NomGenerique', 'UnitéDosage'}' are missing for the instance of entity type 'Medication'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.&#xD;
+[xUnit.net 00:00:00.42]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\MedicationServiceTests.cs(111,0): at ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.RemoveStockAsync_InsufficientStock_ReturnsFalse()&#xD;
+[xUnit.net 00:00:00.42]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.42]       Output:&#xD;
+[xUnit.net 00:00:00.42]         [13:59:49.931] [INFO] \ud83d\ude80 Début du test: MedicationServiceTests&#xD;
+[xUnit.net 00:00:00.42]         [13:59:49.932] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:49.932&#xD;
+[xUnit.net 00:00:00.42]       Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'Telephone'}' are missing for the instance of entity type 'Pharmacist'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.&#xD;
+[xUnit.net 00:00:00.42]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\AuditServiceTests.cs(51,0): at ProjetExamen.Tests.Unit.ServicesTests.AuditServiceTests.LogAsync_ValidAction_CreatesLog()&#xD;
+[xUnit.net 00:00:00.42]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.42]       Output:&#xD;
+[xUnit.net 00:00:00.42]         [13:59:49.931] [INFO] \ud83d\ude80 Début du test: AuditServiceTests&#xD;
+[xUnit.net 00:00:00.42]         [13:59:49.932] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:49.932&#xD;
+[xUnit.net 00:00:00.42]       Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'ClasseTherapeutique', 'Description', 'Dosage', 'Fabricant', 'Forme', 'NomGenerique', 'UnitéDosage'}' are missing for the instance of entity type 'Medication'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.&#xD;
+[xUnit.net 00:00:00.42]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.42]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\DashboardServiceTests.cs(56,0): at ProjetExamen.Tests.Unit.ServicesTests.DashboardServiceTests.GetDashboardAsync_ValidData_ReturnsStats()&#xD;
+[xUnit.net 00:00:00.42]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.42]       Output:&#xD;
+[xUnit.net 00:00:00.42]         [13:59:49.931] [INFO] \ud83d\ude80 Début du test: DashboardServiceTests&#xD;
+[xUnit.net 00:00:00.42]         [13:59:49.932] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:49.932&#xD;
+[xUnit.net 00:00:00.43]       Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'ChampsModifies'}' are missing for the instance of entity type 'PrescriptionAudit'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.&#xD;
+[xUnit.net 00:00:00.43]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PrescriptionAuditServiceTests.cs(66,0): at ProjetExamen.Tests.Unit.ServicesTests.PrescriptionAuditServiceTests.GetByPrescriptionAsync_ReturnsOrderedHistory()&#xD;
+[xUnit.net 00:00:00.43]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.43]       Output:&#xD;
+[xUnit.net 00:00:00.43]         [13:59:50.269] [INFO] \ud83d\ude80 Début du test: PrescriptionAuditServiceTests&#xD;
+[xUnit.net 00:00:00.43]         [13:59:50.269] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.269&#xD;
+[xUnit.net 00:00:00.43]       Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'Adresse', 'Nom', 'Prenom', 'Sexe'}' are missing for the instance of entity type 'Patient'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.&#xD;
+[xUnit.net 00:00:00.43]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PatientServiceTests.cs(68,0): at ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_DuplicatePhone_ThrowsException()&#xD;
+[xUnit.net 00:00:00.43]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.43]       Output:&#xD;
+[xUnit.net 00:00:00.43]         [13:59:50.263] [INFO] \ud83d\ude80 Début du test: PatientServiceTests&#xD;
+[xUnit.net 00:00:00.43]         [13:59:50.263] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.263&#xD;
+[xUnit.net 00:00:00.43]       Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'ClasseTherapeutique', 'Description', 'Dosage', 'Fabricant', 'Forme', 'NomGenerique', 'UnitéDosage'}' are missing for the instance of entity type 'Medication'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.&#xD;
+[xUnit.net 00:00:00.43]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen\Services\MedicationService.cs(53,0): at ProjetExamen.Services.MedicationService.CreateAsync(MedicationCreateDTO dto)&#xD;
+[xUnit.net 00:00:00.43]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\MedicationServiceTests.cs(71,0): at ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.CreateAsync_ValidMedication_Success()&#xD;
+[xUnit.net 00:00:00.43]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.43]       Output:&#xD;
+[xUnit.net 00:00:00.43]         [13:59:50.263] [INFO] \ud83d\ude80 Début du test: MedicationServiceTests&#xD;
+[xUnit.net 00:00:00.43]         [13:59:50.263] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.263&#xD;
+[xUnit.net 00:00:00.43]       Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'ClasseTherapeutique', 'Description', 'Dosage', 'Fabricant', 'Forme', 'NomGenerique', 'UnitéDosage'}' are missing for the instance of entity type 'Medication'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.&#xD;
+[xUnit.net 00:00:00.43]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.43]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\MedicationServiceTests.cs(87,0): at ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.AddStockAsync_ValidQuantity_UpdatesStockAndLogTransaction()&#xD;
+[xUnit.net 00:00:00.43]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.43]       Output:&#xD;
+[xUnit.net 00:00:00.43]         [13:59:50.278] [INFO] \ud83d\ude80 Début du test: MedicationServiceTests&#xD;
+[xUnit.net 00:00:00.43]         [13:59:50.278] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.278&#xD;
+[xUnit.net 00:00:00.45]       Microsoft.EntityFrameworkCore.DbUpdateException : Required properties '{'Adresse', 'Nom', 'Prenom', 'Sexe'}' are missing for the instance of entity type 'Patient'. Consider using 'DbContextOptionsBuilder.EnableSensitiveDataLogging' to see the entity key value.&#xD;
+[xUnit.net 00:00:00.45]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.45]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.ThrowNullabilityErrorException(IUpdateEntry entry, IList`1 nullabilityErrors)&#xD;
+[xUnit.net 00:00:00.45]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTable`1.Create(IUpdateEntry entry, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.45]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryStore.ExecuteTransaction(IList`1 entries, IDiagnosticsLogger`1 updateLogger)&#xD;
+[xUnit.net 00:00:00.45]            at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.45]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.45]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.45]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.45]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.45]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen\Services\PatientService.cs(66,0): at ProjetExamen.Services.PatientService.CreateAsync(PatientCreateDTO dto)&#xD;
+[xUnit.net 00:00:00.45]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PatientServiceTests.cs(89,0): at ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_ValidPatient_Success()&#xD;
+[xUnit.net 00:00:00.45]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.45]       Output:&#xD;
+[xUnit.net 00:00:00.45]         [13:59:50.278] [INFO] \ud83d\ude80 Début du test: PatientServiceTests&#xD;
+[xUnit.net 00:00:00.45]         [13:59:50.278] [INFO] \ud83d\udcc5 Heure de début: 2025-12-27 13:59:50.278&#xD;
+[xUnit.net 00:00:00.60]   Finished:    ProjetExamen.Tests.Unit&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="AMINE" outcome="Error" timestamp="2025-12-27T13:59:50.2651196+01:00">
+        <Text>[xUnit.net 00:00:00.42]     ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_DuplicateEmail_ThrowsException [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="AMINE" outcome="Error" timestamp="2025-12-27T13:59:50.2673826+01:00">
+        <Text>[xUnit.net 00:00:00.42]     ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.RemoveStockAsync_InsufficientStock_ReturnsFalse [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="AMINE" outcome="Error" timestamp="2025-12-27T13:59:50.2685613+01:00">
+        <Text>[xUnit.net 00:00:00.42]     ProjetExamen.Tests.Unit.ServicesTests.AuditServiceTests.LogAsync_ValidAction_CreatesLog [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="AMINE" outcome="Error" timestamp="2025-12-27T13:59:50.2695344+01:00">
+        <Text>[xUnit.net 00:00:00.42]     ProjetExamen.Tests.Unit.ServicesTests.DashboardServiceTests.GetDashboardAsync_ValidData_ReturnsStats [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="AMINE" outcome="Error" timestamp="2025-12-27T13:59:50.2791043+01:00">
+        <Text>[xUnit.net 00:00:00.43]     ProjetExamen.Tests.Unit.ServicesTests.PrescriptionAuditServiceTests.GetByPrescriptionAsync_ReturnsOrderedHistory [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="AMINE" outcome="Error" timestamp="2025-12-27T13:59:50.2792749+01:00">
+        <Text>[xUnit.net 00:00:00.43]     ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_DuplicatePhone_ThrowsException [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="AMINE" outcome="Error" timestamp="2025-12-27T13:59:50.2794521+01:00">
+        <Text>[xUnit.net 00:00:00.43]     ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.CreateAsync_ValidMedication_Success [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="AMINE" outcome="Error" timestamp="2025-12-27T13:59:50.2799342+01:00">
+        <Text>[xUnit.net 00:00:00.43]     ProjetExamen.Tests.Unit.ServicesTests.MedicationServiceTests.AddStockAsync_ValidQuantity_UpdatesStockAndLogTransaction [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="AMINE" outcome="Error" timestamp="2025-12-27T13:59:50.3008481+01:00">
+        <Text>[xUnit.net 00:00:00.45]     ProjetExamen.Tests.Unit.ServicesTests.PatientServiceTests.CreateAsync_ValidPatient_Success [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

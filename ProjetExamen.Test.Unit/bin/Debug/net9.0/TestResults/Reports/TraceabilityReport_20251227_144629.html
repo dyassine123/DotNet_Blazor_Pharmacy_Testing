@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang='fr'>
+<head>
+    <meta charset='UTF-8'>
+    <title>Matrice de Traçabilité - Tests Unitaires</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        .success { background-color: #d4edda; color: #155724; }
+        .failure { background-color: #f8d7da; color: #721c24; }
+        .running { background-color: #fff3cd; color: #856404; }
+        .screenshot { color: #007bff; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Matrice de Traçabilité des Tests</h1>
+    <p>Généré le: 2025-12-27 14:46:29</p>
+    <p>Total tests: 1</p>
+    <h2>Couverture des Exigences</h2>
+    <table>
+        <tr><th>ID Exigence</th><th>Tests Associés</th><th>Couverture</th></tr>
+        <tr>
+            <td>RM-PRES-01</td>
+            <td>TC-PRES-001</td>
+            <td>1 test(s)</td>
+        </tr>
+        <tr>
+            <td>RM-PRES-02</td>
+            <td>TC-PRES-001</td>
+            <td>1 test(s)</td>
+        </tr>
+        <tr>
+            <td>RM-STOCK-02</td>
+            <td>TC-PRES-001</td>
+            <td>1 test(s)</td>
+        </tr>
+    </table>
+    <h2>Détail des Tests</h2>
+    <table>
+        <tr><th>ID Test</th><th>Nom</th><th>Exigences</th><th>Statut</th><th>Durée</th><th>Screenshot</th></tr>
+        <tr class='success'>
+            <td>TC-PRES-001</td>
+            <td>Création prescription avec stock insuffisant</td>
+            <td>RM-PRES-01, RM-PRES-02, RM-STOCK-02</td>
+            <td>SUCCESS</td>
+            <td>10.0329 ms</td>
+            <td class='screenshot' onclick="window.open('TestResults\Screenshots\Création prescription avec stock insuffisant_20251227_144629_663_SUCCESS.png', '_blank')">📷 Voir</td>
+        </tr>
+    </table>
+</body>
+</html>

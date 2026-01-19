@@ -1,0 +1,13 @@
+{
+  "TestName": "Register avec email déjà existant",
+  "Timestamp": "2026-01-02T17:57:11.4665209+01:00",
+  "Status": "SUCCESS",
+  "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Register avec email déjà existant_20260102_175711_447_SUCCESS.png",
+  "TestData": {
+    "Email": "existing@test.com",
+    "Password": "Password123!",
+    "Nom": "Dupont",
+    "Prenom": "Jean",
+    "Telephone": "0123456789"
+  }
+}

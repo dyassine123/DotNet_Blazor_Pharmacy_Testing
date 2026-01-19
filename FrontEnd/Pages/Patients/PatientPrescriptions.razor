@@ -1,0 +1,7 @@
+﻿@page "/prescriptions/patient/{PatientId:int}"
+
+<PrescriptionDetailedListByPatient PatientId="PatientId" />
+
+@code {
+    [Parameter] public int PatientId { get; set; }
+}

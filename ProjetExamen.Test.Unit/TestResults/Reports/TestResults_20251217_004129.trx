@@ -1,0 +1,488 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="85234fda-a933-4f5f-9559-91b3fe5f9952" name="amine@AMINE 2025-12-17 00:41:34" runUser="AMINE\amine" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-12-17T00:41:34.5957290+01:00" queuing="2025-12-17T00:41:34.5957291+01:00" start="2025-12-17T00:41:33.7835148+01:00" finish="2025-12-17T00:41:34.6514296+01:00" />
+  <TestSettings name="default" id="7d2e90ab-09c6-4a98-9df2-b9c7fe00a586">
+    <Deployment runDeploymentRoot="amine_AMINE_2025-12-17_00_41_34" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="39b22bfc-ed86-45a6-9134-218bbcd6d9bc" testId="2c168c1f-bb21-8660-26e7-896ed1e60d96" testName="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.UpdateAsync_ValidUpdate_CreatesAudit" computerName="AMINE" duration="00:00:00.0199109" startTime="2025-12-17T00:41:34.5975070+01:00" endTime="2025-12-17T00:41:34.5975071+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="39b22bfc-ed86-45a6-9134-218bbcd6d9bc">
+      <Output>
+        <StdOut>[00:41:34.577] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[00:41:34.577] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.577&#xD;
+[00:41:34.577] [INFO] Initialisation des données de test...&#xD;
+[00:41:34.578] [INFO] ✅ Données de test initialisées&#xD;
+[00:41:34.578] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+\ud83d\udcdd Test enregistré: TC-PRES-005 - Modification prescription avec audit&#xD;
+   Exigences: RM-PRES-06, RM-AUD-01&#xD;
+[00:41:34.578] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[00:41:34.579] [INFO] ▶ Tentative de modification d'une prescription inexistante...&#xD;
+[00:41:34.589] [SUCCESS] ✅ SUCCÈS: Test d'audit pour modification passé&#xD;
+\ud83d\udcca Résultat test TC-PRES-005: SUCCESS (17.0623ms)&#xD;
+✅ Modification prescription avec audit - PASSED&#xD;
+   Résultat: False (attendu: false pour ID inexistant)&#xD;
+   Audit appelé: Non (comportement correct)&#xD;
+[00:41:34.596] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.595&#xD;
+[00:41:34.596] [INFO] ⏱️  Durée totale: 00:00:00.019&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251217_004134.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+\ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251217_004134.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2a33ad68-0c81-4917-a059-198eebc9eb87" testId="d8de7c5b-83b5-fb2f-6433-e5c6772178df" testName="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_NonExistentUser_ReturnsNull" computerName="AMINE" duration="00:00:00.0076215" startTime="2025-12-17T00:41:34.4379074+01:00" endTime="2025-12-17T00:41:34.4379075+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2a33ad68-0c81-4917-a059-198eebc9eb87">
+      <Output>
+        <StdOut>[00:41:34.430] [INFO] \ud83d\ude80 Début du test: AuthServiceTests&#xD;
+[00:41:34.430] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.430&#xD;
+[00:41:34.430] [INFO] ✅ AuthServiceTests initialisé avec succès&#xD;
+\ud83d\udcdd Test enregistré: TC-AUTH-006 - Login avec utilisateur inexistant&#xD;
+   Exigences: RM-AUTH-03&#xD;
+[00:41:34.431] [INFO] \ud83d\udcca LoginDTO (utilisateur inexistant): {&#xD;
+  "Email": "nonexistent@test.com",&#xD;
+  "Password": "SomePassword123!"&#xD;
+}&#xD;
+[00:41:34.431] [INFO] ▶ Tentative de login avec utilisateur inexistant...&#xD;
+[00:41:34.431] [SUCCESS] ✅ SUCCÈS: Login échoué comme attendu pour utilisateur inexistant&#xD;
+\ud83d\udcca Résultat test TC-AUTH-006: SUCCESS (5.9993ms)&#xD;
+✅ Login avec utilisateur inexistant - PASSED&#xD;
+   Résultat:  (attendu: null)&#xD;
+[00:41:34.436] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.436&#xD;
+[00:41:34.437] [INFO] ⏱️  Durée totale: 00:00:00.007&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\AuthServiceTests_20251217_004134.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+\ud83d\udccb Rapport de synthèse généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\AuthServiceTests_Summary_20251217_004134.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ec7d2955-1686-475d-afb5-e8dec2b39044" testId="ba7ab7c6-154d-33ae-2f63-0d6e185ff341" testName="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_InvalidPassword_ReturnsNull" computerName="AMINE" duration="00:00:00.0075050" startTime="2025-12-17T00:41:34.4569383+01:00" endTime="2025-12-17T00:41:34.4569384+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec7d2955-1686-475d-afb5-e8dec2b39044">
+      <Output>
+        <StdOut>[00:41:34.449] [INFO] \ud83d\ude80 Début du test: AuthServiceTests&#xD;
+[00:41:34.449] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.449&#xD;
+[00:41:34.449] [INFO] ✅ AuthServiceTests initialisé avec succès&#xD;
+\ud83d\udcdd Test enregistré: TC-AUTH-002 - Login avec mot de passe invalide&#xD;
+   Exigences: RM-AUTH-01&#xD;
+[00:41:34.450] [INFO] \ud83d\udcca LoginDTO (mot de passe invalide): {&#xD;
+  "Email": "pharmacien@test.com",&#xD;
+  "Password": "WrongPassword123"&#xD;
+}&#xD;
+[00:41:34.450] [INFO] ▶ Tentative de login avec mot de passe invalide...&#xD;
+[00:41:34.450] [INFO] \ud83d\udd0d Vérification que le résultat est null...&#xD;
+[00:41:34.450] [SUCCESS] ✅ SUCCÈS: Login échoué comme attendu (retour null)&#xD;
+\ud83d\udcca Résultat test TC-AUTH-002: SUCCESS (5.9639ms)&#xD;
+✅ Login avec mot de passe invalide - PASSED&#xD;
+   Résultat:  (attendu: null)&#xD;
+   Screenshot: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Screenshots\Login avec mot de passe invalide_20251217_004134_450_SUCCESS.png&#xD;
+[00:41:34.456] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.456&#xD;
+[00:41:34.456] [INFO] ⏱️  Durée totale: 00:00:00.007&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\AuthServiceTests_20251217_004134.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+\ud83d\udccb Rapport de synthèse généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\AuthServiceTests_Summary_20251217_004134.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f5be66cd-2b37-4f38-9d77-ca3be1d24fd5" testId="a55af471-28bd-f1dc-8d2a-29a413b1d629" testName="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_ZeroQuantity_ShouldFail" computerName="AMINE" duration="00:00:00.0203212" startTime="2025-12-17T00:41:34.5422075+01:00" endTime="2025-12-17T00:41:34.5422076+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f5be66cd-2b37-4f38-9d77-ca3be1d24fd5">
+      <Output>
+        <StdOut>[00:41:34.521] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[00:41:34.521] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.521&#xD;
+[00:41:34.521] [INFO] Initialisation des données de test...&#xD;
+[00:41:34.533] [INFO] ✅ Données de test initialisées&#xD;
+[00:41:34.533] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+\ud83d\udcdd Test enregistré: TC-PRES-004 - Création avec quantité zéro&#xD;
+   Exigences: RM-STOCK-01&#xD;
+[00:41:34.534] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[00:41:34.534] [INFO] ▶ Tentative avec quantité zéro...&#xD;
+[00:41:34.535] [FAILURE] ❌ ÉCHEC: Validation non implémentée pour quantité zéro&#xD;
+\ud83d\udcca Résultat test TC-PRES-004: FAILURE (6.7079ms)&#xD;
+❌ Création avec quantité zéro - FAILED (validation manquante)&#xD;
+[00:41:34.540] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.540&#xD;
+[00:41:34.540] [INFO] ⏱️  Durée totale: 00:00:00.019&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251217_004134.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+\ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251217_004134.md</StdOut>
+        <ErrorInfo>
+          <Message>System.Exception : La validation RM-STOCK-01 devrait rejeter les quantités zéro</Message>
+          <StackTrace>   at ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_ZeroQuantity_ShouldFail() in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PrescriptionServiceTests.cs:line 567&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="cc14674a-578f-4937-a96c-9213c951a427" testId="72a25805-f125-5fdf-f06b-83cead452a9e" testName="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.RegisterAsync_WeakPassword_ThrowsException" computerName="AMINE" duration="00:00:00.0085194" startTime="2025-12-17T00:41:34.4655032+01:00" endTime="2025-12-17T00:41:34.4655032+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cc14674a-578f-4937-a96c-9213c951a427">
+      <Output>
+        <StdOut>[00:41:34.456] [INFO] \ud83d\ude80 Début du test: AuthServiceTests&#xD;
+[00:41:34.456] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.456&#xD;
+[00:41:34.457] [INFO] ✅ AuthServiceTests initialisé avec succès&#xD;
+\ud83d\udcdd Test enregistré: TC-AUTH-004 - Register avec mot de passe faible&#xD;
+   Exigences: RM-AUTH-02&#xD;
+[00:41:34.458] [INFO] \ud83d\udcca RegisterDTO (mot de passe faible): {&#xD;
+  "Email": "test.36f13144-5e04-4471-9290-99a733d994af@test.com",&#xD;
+  "PasswordLength": 3&#xD;
+}&#xD;
+[00:41:34.458] [INFO] ▶ Tentative d'inscription avec mot de passe faible...&#xD;
+[00:41:34.459] [INFO] \ud83d\udd0d Vérification du message d'erreur...&#xD;
+[00:41:34.459] [SUCCESS] ✅ SUCCÈS: Exception levée comme attendu pour mot de passe faible&#xD;
+\ud83d\udcca Résultat test TC-AUTH-004: SUCCESS (6.8769ms)&#xD;
+✅ Register avec mot de passe faible - PASSED&#xD;
+   Exception: Impossible de créer l'utilisateur: Password must be at least 8 characters.; Password requires a non-...&#xD;
+[00:41:34.464] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.464&#xD;
+[00:41:34.464] [INFO] ⏱️  Durée totale: 00:00:00.008&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\AuthServiceTests_20251217_004134.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+\ud83d\udccb Rapport de synthèse généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\AuthServiceTests_Summary_20251217_004134.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6478f9c4-3093-479a-9080-884b2b2dba29" testId="f413bfc1-9ae9-680f-0bd3-d365a24a9a30" testName="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_AdminRole_ReturnsAdminToken" computerName="AMINE" duration="00:00:00.2009875" startTime="2025-12-17T00:41:34.4303113+01:00" endTime="2025-12-17T00:41:34.4303114+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6478f9c4-3093-479a-9080-884b2b2dba29">
+      <Output>
+        <StdOut>[00:41:34.229] [INFO] \ud83d\ude80 Début du test: AuthServiceTests&#xD;
+[00:41:34.229] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.229&#xD;
+[00:41:34.232] [INFO] ✅ AuthServiceTests initialisé avec succès&#xD;
+\ud83d\udcdd Test enregistré: TC-AUTH-005 - Login avec rôle ADMIN&#xD;
+   Exigences: RM-AUTH-04&#xD;
+[00:41:34.237] [REQUIREMENT] \ud83d\udccb Exigence RM-AUTH-04: Pharmacien ≠ Administrateur (droits distincts)&#xD;
+[00:41:34.237] [INFO] \ud83d\udcca LoginDTO (admin): {&#xD;
+  "Email": "admin@test.com",&#xD;
+  "Password": "AdminPassword123!"&#xD;
+}&#xD;
+[00:41:34.237] [INFO] ▶ Login avec rôle ADMIN...&#xD;
+[00:41:34.419] [SUCCESS] ✅ SUCCÈS: Login admin réussi avec rôles multiples&#xD;
+\ud83d\udcca Résultat test TC-AUTH-005: SUCCESS (194.4763ms)&#xD;
+✅ Login avec rôle ADMIN - PASSED&#xD;
+   Rôles: ADMIN, PHARMACIST&#xD;
+   Claims rôles dans token: 2&#xD;
+[00:41:34.428] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.428&#xD;
+[00:41:34.428] [INFO] ⏱️  Durée totale: 00:00:00.199&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\AuthServiceTests_20251217_004134.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+\ud83d\udccb Rapport de synthèse généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\AuthServiceTests_Summary_20251217_004134.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b4af562e-3429-4306-8859-b2eac0828be4" testId="cf2c2156-cdc8-93a1-dfe3-8f03e6654552" testName="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_ValidPrescription_CreatesStockTransactionAndAudit" computerName="AMINE" duration="00:00:00.0188537" startTime="2025-12-17T00:41:34.5775722+01:00" endTime="2025-12-17T00:41:34.5775723+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b4af562e-3429-4306-8859-b2eac0828be4">
+      <Output>
+        <StdOut>[00:41:34.558] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[00:41:34.558] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.558&#xD;
+[00:41:34.558] [INFO] Initialisation des données de test...&#xD;
+[00:41:34.559] [INFO] ✅ Données de test initialisées&#xD;
+[00:41:34.559] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+\ud83d\udcdd Test enregistré: TC-PRES-002 - Création prescription valide avec audit&#xD;
+   Exigences: RM-PRES-01, RM-STOCK-03, RM-AUD-01&#xD;
+[00:41:34.560] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[00:41:34.560] [INFO] \ud83d\udcca PrescriptionCreateDTO (valide): {&#xD;
+  "PatientId": 1,&#xD;
+  "NombreMédicaments": 1,&#xD;
+  "TotalQuantité": 10&#xD;
+}&#xD;
+[00:41:34.560] [INFO] ▶ Création de prescription valide...&#xD;
+[00:41:34.561] [INFO] \ud83d\udd0d Vérifications post-création...&#xD;
+[00:41:34.561] [INFO] ✅ Prescription retournée avec succès&#xD;
+[00:41:34.564] [INFO] ✅ Stock mis à jour correctement&#xD;
+[00:41:34.567] [INFO] ✅ Transaction stock créée&#xD;
+[00:41:34.568] [INFO] ✅ Audit appelé&#xD;
+[00:41:34.568] [SUCCESS] ✅ SUCCÈS: Prescription créée avec succès (audit + transaction)&#xD;
+\ud83d\udcca Résultat test TC-PRES-002: SUCCESS (15.5171ms)&#xD;
+✅ Création prescription valide avec audit - PASSED&#xD;
+   Prescription ID: 1&#xD;
+   Transactions stock: 1&#xD;
+   Audit appelé: Oui&#xD;
+   Stock final: 90&#xD;
+[00:41:34.575] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.575&#xD;
+[00:41:34.575] [INFO] ⏱️  Durée totale: 00:00:00.017&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251217_004134.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+\ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251217_004134.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fe36c200-8b04-4e81-8121-9cf9c5ba4a9d" testId="03b62fac-fe58-ba80-809c-78e69d4afd3f" testName="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_NegativeQuantity_ShouldFail" computerName="AMINE" duration="00:00:00.4312482" startTime="2025-12-17T00:41:34.5235944+01:00" endTime="2025-12-17T00:41:34.5235946+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fe36c200-8b04-4e81-8121-9cf9c5ba4a9d">
+      <Output>
+        <StdOut>[00:41:34.089] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[00:41:34.090] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.090&#xD;
+[00:41:34.151] [INFO] Initialisation des données de test...&#xD;
+[00:41:34.411] [INFO] ✅ Données de test initialisées&#xD;
+[00:41:34.412] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+\ud83d\udcdd Test enregistré: TC-PRES-006 - Création avec quantité négative&#xD;
+   Exigences: RM-PRES-02&#xD;
+[00:41:34.416] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[00:41:34.416] [INFO] ▶ Tentative avec quantité négative...&#xD;
+[00:41:34.502] [FAILURE] ❌ ÉCHEC: Validation non implémentée pour quantité négative&#xD;
+\ud83d\udcca Résultat test TC-PRES-006: FAILURE (95.2156ms)&#xD;
+❌ Création avec quantité négative - FAILED (validation manquante)&#xD;
+[00:41:34.508] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.508&#xD;
+[00:41:34.508] [INFO] ⏱️  Durée totale: 00:00:00.419&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251217_004134.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+\ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251217_004134.md</StdOut>
+        <ErrorInfo>
+          <Message>System.Exception : La validation RM-PRES-02 devrait rejeter les quantités négatives</Message>
+          <StackTrace>   at ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_NegativeQuantity_ShouldFail() in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PrescriptionServiceTests.cs:line 752&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6bd1c4bd-6a37-49c9-9a73-80215adbab5c" testId="4894aac0-0322-3768-6868-cb85f17109fe" testName="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_ValidCredentials_ReturnsToken" computerName="AMINE" duration="00:00:00.0115111" startTime="2025-12-17T00:41:34.4494027+01:00" endTime="2025-12-17T00:41:34.4494028+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6bd1c4bd-6a37-49c9-9a73-80215adbab5c">
+      <Output>
+        <StdOut>[00:41:34.437] [INFO] \ud83d\ude80 Début du test: AuthServiceTests&#xD;
+[00:41:34.437] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.437&#xD;
+[00:41:34.438] [INFO] ✅ AuthServiceTests initialisé avec succès&#xD;
+\ud83d\udcdd Test enregistré: TC-AUTH-001 - Login avec credentials valides&#xD;
+   Exigences: RM-AUTH-01, RM-AUTH-02&#xD;
+[00:41:34.439] [INFO] \ud83d\udcca LoginDTO: {&#xD;
+  "Email": "pharmacien@test.com",&#xD;
+  "Password": "Password123!"&#xD;
+}&#xD;
+[00:41:34.439] [INFO] ▶ Exécution de LoginAsync...&#xD;
+[00:41:34.441] [INFO] \ud83d\udd0d Vérification des assertions...&#xD;
+[00:41:34.441] [SUCCESS] ✅ SUCCÈS: Login réussi avec token valide&#xD;
+\ud83d\udcca Résultat test TC-AUTH-001: SUCCESS (9.2425ms)&#xD;
+✅ Login avec credentials valides - PASSED&#xD;
+   Token généré: 347 caractères&#xD;
+   Email: pharmacien@test.com&#xD;
+   Rôles: PHARMACIST&#xD;
+   Screenshot: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Screenshots\Login avec credentials valides_20251217_004134_441_SUCCESS.png&#xD;
+[00:41:34.448] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.448&#xD;
+[00:41:34.448] [INFO] ⏱️  Durée totale: 00:00:00.011&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\AuthServiceTests_20251217_004134.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+\ud83d\udccb Rapport de synthèse généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\AuthServiceTests_Summary_20251217_004134.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="25fd0b3e-3a95-4ad9-a431-bac0dbff9b21" testId="9f0f1d90-0f36-e7d0-9391-aa960885f9de" testName="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_InsufficientStock_ThrowsException" computerName="AMINE" duration="00:00:00.0153946" startTime="2025-12-17T00:41:34.6129750+01:00" endTime="2025-12-17T00:41:34.6129751+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="25fd0b3e-3a95-4ad9-a431-bac0dbff9b21">
+      <Output>
+        <StdOut>[00:41:34.597] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[00:41:34.597] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.597&#xD;
+[00:41:34.597] [INFO] Initialisation des données de test...&#xD;
+[00:41:34.598] [INFO] ✅ Données de test initialisées&#xD;
+[00:41:34.598] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+\ud83d\udcdd Test enregistré: TC-PRES-001 - Création prescription avec stock insuffisant&#xD;
+   Exigences: RM-PRES-01, RM-PRES-02, RM-STOCK-02&#xD;
+[00:41:34.598] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[00:41:34.598] [REQUIREMENT] \ud83d\udccb Exigence RM-PRES-01: Une prescription doit avoir au moins un médicament&#xD;
+[00:41:34.598] [REQUIREMENT] \ud83d\udccb Exigence RM-PRES-02: Quantité &gt; 0&#xD;
+[00:41:34.598] [REQUIREMENT] \ud83d\udccb Exigence RM-STOCK-02: Quantité délivrée ≤ stock&#xD;
+[00:41:34.599] [INFO] \ud83d\udcca PrescriptionCreateDTO (stock insuffisant): {&#xD;
+  "PatientId": 1,&#xD;
+  "MedicationId": 1,&#xD;
+  "QuantiteDemandée": 150,&#xD;
+  "StockDisponible": 100,&#xD;
+  "Différence": 50&#xD;
+}&#xD;
+[00:41:34.599] [INFO] ▶ Tentative de création avec stock insuffisant...&#xD;
+[00:41:34.599] [INFO] \ud83d\udd0d Vérification du message d'erreur...&#xD;
+[00:41:34.599] [SUCCESS] ✅ SUCCÈS: Exception levée comme attendu pour stock insuffisant&#xD;
+\ud83d\udcca Résultat test TC-PRES-001: SUCCESS (13.1956ms)&#xD;
+✅ Création prescription avec stock insuffisant - PASSED&#xD;
+   Exception: Paracétamol 500mg stock insufficient. Available: 100, Required: 150&#xD;
+[00:41:34.611] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.611&#xD;
+[00:41:34.611] [INFO] ⏱️  Durée totale: 00:00:00.014&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251217_004134.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+\ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251217_004134.md</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="28d1720f-ee5c-45df-b535-e779e318dce8" testId="4a17c8f7-6b11-6d1d-e59e-c736e28cbf19" testName="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_NoMedication_ShouldFail" computerName="AMINE" duration="00:00:00.0165879" startTime="2025-12-17T00:41:34.5590341+01:00" endTime="2025-12-17T00:41:34.5590342+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="28d1720f-ee5c-45df-b535-e779e318dce8">
+      <Output>
+        <StdOut>[00:41:34.541] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[00:41:34.541] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.541&#xD;
+[00:41:34.542] [INFO] Initialisation des données de test...&#xD;
+[00:41:34.549] [INFO] ✅ Données de test initialisées&#xD;
+[00:41:34.549] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+\ud83d\udcdd Test enregistré: TC-PRES-003 - Création prescription sans médicament&#xD;
+   Exigences: RM-PRES-01&#xD;
+[00:41:34.549] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[00:41:34.549] [INFO] ▶ Tentative de création sans médicament...&#xD;
+[00:41:34.552] [FAILURE] ❌ ÉCHEC: Validation non implémentée pour prescription sans médicament&#xD;
+\ud83d\udcca Résultat test TC-PRES-003: FAILURE (7.9016ms)&#xD;
+❌ Création prescription sans médicament - FAILED (validation manquante)&#xD;
+[00:41:34.557] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.557&#xD;
+[00:41:34.557] [INFO] ⏱️  Durée totale: 00:00:00.016&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251217_004134.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+\ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251217_004134.md</StdOut>
+        <ErrorInfo>
+          <Message>System.Exception : La validation RM-PRES-01 devrait rejeter les prescriptions sans médicament</Message>
+          <StackTrace>   at ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_NoMedication_ShouldFail() in C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PrescriptionServiceTests.cs:line 474&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fd741873-e30d-4b4b-ab43-8c3972e391bd" testId="2965aa42-87e2-8edc-d5b1-bd031b75e6d7" testName="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.RegisterAsync_DuplicateEmail_ThrowsException" computerName="AMINE" duration="00:00:00.1404232" startTime="2025-12-17T00:41:34.2294777+01:00" endTime="2025-12-17T00:41:34.2294875+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fd741873-e30d-4b4b-ab43-8c3972e391bd">
+      <Output>
+        <StdOut>[00:41:34.089] [INFO] \ud83d\ude80 Début du test: AuthServiceTests&#xD;
+[00:41:34.090] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.090&#xD;
+[00:41:34.174] [INFO] ✅ AuthServiceTests initialisé avec succès&#xD;
+\ud83d\udcdd Test enregistré: TC-AUTH-003 - Register avec email déjà existant&#xD;
+   Exigences: RM-AUTH-01, RM-AUTH-02&#xD;
+[00:41:34.182] [INFO] \ud83d\udcca RegisterDTO (email dupliqué): {&#xD;
+  "Email": "existing@test.com",&#xD;
+  "Password": "Password123!",&#xD;
+  "Nom": "Dupont",&#xD;
+  "Prenom": "Jean",&#xD;
+  "Telephone": "0123456789"&#xD;
+}&#xD;
+[00:41:34.182] [REQUIREMENT] \ud83d\udccb Exigence RM-AUTH-01: Email obligatoire et format valide&#xD;
+[00:41:34.182] [REQUIREMENT] \ud83d\udccb Exigence RM-AUTH-02: Mot de passe ≥ 8 caractères&#xD;
+[00:41:34.182] [INFO] ▶ Tentative d'inscription avec email existant...&#xD;
+[00:41:34.184] [INFO] \ud83d\udd0d Vérification du message d'erreur...&#xD;
+[00:41:34.190] [SUCCESS] ✅ SUCCÈS: Exception levée comme attendu&#xD;
+\ud83d\udcca Résultat test TC-AUTH-003: SUCCESS (36.5461ms)&#xD;
+✅ Register avec email déjà existant - PASSED&#xD;
+   Exception: Email déjà utilisé.&#xD;
+   Screenshot: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Screenshots\Register avec email déjà existant_20251217_004134_192_SUCCESS.png&#xD;
+[00:41:34.219] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.219&#xD;
+[00:41:34.220] [INFO] ⏱️  Durée totale: 00:00:00.130&#xD;
+\ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\AuthServiceTests_20251217_004134.log&#xD;
+\ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+\ud83d\udccb Rapport de synthèse généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\AuthServiceTests_Summary_20251217_004134.md</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.UpdateAsync_ValidUpdate_CreatesAudit" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="2c168c1f-bb21-8660-26e7-896ed1e60d96">
+      <Execution id="39b22bfc-ed86-45a6-9134-218bbcd6d9bc" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests" name="UpdateAsync_ValidUpdate_CreatesAudit" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.RegisterAsync_DuplicateEmail_ThrowsException" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="2965aa42-87e2-8edc-d5b1-bd031b75e6d7">
+      <Execution id="fd741873-e30d-4b4b-ab43-8c3972e391bd" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests" name="RegisterAsync_DuplicateEmail_ThrowsException" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_InsufficientStock_ThrowsException" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="9f0f1d90-0f36-e7d0-9391-aa960885f9de">
+      <Execution id="25fd0b3e-3a95-4ad9-a431-bac0dbff9b21" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests" name="CreateAsync_InsufficientStock_ThrowsException" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_NegativeQuantity_ShouldFail" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="03b62fac-fe58-ba80-809c-78e69d4afd3f">
+      <Execution id="fe36c200-8b04-4e81-8121-9cf9c5ba4a9d" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests" name="CreateAsync_NegativeQuantity_ShouldFail" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_ValidCredentials_ReturnsToken" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="4894aac0-0322-3768-6868-cb85f17109fe">
+      <Execution id="6bd1c4bd-6a37-49c9-9a73-80215adbab5c" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests" name="LoginAsync_ValidCredentials_ReturnsToken" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_AdminRole_ReturnsAdminToken" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="f413bfc1-9ae9-680f-0bd3-d365a24a9a30">
+      <Execution id="6478f9c4-3093-479a-9080-884b2b2dba29" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests" name="LoginAsync_AdminRole_ReturnsAdminToken" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_InvalidPassword_ReturnsNull" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="ba7ab7c6-154d-33ae-2f63-0d6e185ff341">
+      <Execution id="ec7d2955-1686-475d-afb5-e8dec2b39044" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests" name="LoginAsync_InvalidPassword_ReturnsNull" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_ZeroQuantity_ShouldFail" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="a55af471-28bd-f1dc-8d2a-29a413b1d629">
+      <Execution id="f5be66cd-2b37-4f38-9d77-ca3be1d24fd5" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests" name="CreateAsync_ZeroQuantity_ShouldFail" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.LoginAsync_NonExistentUser_ReturnsNull" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="d8de7c5b-83b5-fb2f-6433-e5c6772178df">
+      <Execution id="2a33ad68-0c81-4917-a059-198eebc9eb87" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests" name="LoginAsync_NonExistentUser_ReturnsNull" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_NoMedication_ShouldFail" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="4a17c8f7-6b11-6d1d-e59e-c736e28cbf19">
+      <Execution id="28d1720f-ee5c-45df-b535-e779e318dce8" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests" name="CreateAsync_NoMedication_ShouldFail" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_ValidPrescription_CreatesStockTransactionAndAudit" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="cf2c2156-cdc8-93a1-dfe3-8f03e6654552">
+      <Execution id="b4af562e-3429-4306-8859-b2eac0828be4" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests" name="CreateAsync_ValidPrescription_CreatesStockTransactionAndAudit" />
+    </UnitTest>
+    <UnitTest name="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests.RegisterAsync_WeakPassword_ThrowsException" storage="c:\users\amine\onedrive\desktop\projetexamen\projetexamen.test.unit\bin\debug\net9.0\projetexamen.tests.unit.dll" id="72a25805-f125-5fdf-f06b-83cead452a9e">
+      <Execution id="cc14674a-578f-4937-a96c-9213c951a427" />
+      <TestMethod codeBase="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\ProjetExamen.Tests.Unit.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ProjetExamen.Tests.Unit.ServicesTests.AuthServiceTests" name="RegisterAsync_WeakPassword_ThrowsException" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="2c168c1f-bb21-8660-26e7-896ed1e60d96" executionId="39b22bfc-ed86-45a6-9134-218bbcd6d9bc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d8de7c5b-83b5-fb2f-6433-e5c6772178df" executionId="2a33ad68-0c81-4917-a059-198eebc9eb87" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ba7ab7c6-154d-33ae-2f63-0d6e185ff341" executionId="ec7d2955-1686-475d-afb5-e8dec2b39044" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a55af471-28bd-f1dc-8d2a-29a413b1d629" executionId="f5be66cd-2b37-4f38-9d77-ca3be1d24fd5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="72a25805-f125-5fdf-f06b-83cead452a9e" executionId="cc14674a-578f-4937-a96c-9213c951a427" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f413bfc1-9ae9-680f-0bd3-d365a24a9a30" executionId="6478f9c4-3093-479a-9080-884b2b2dba29" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cf2c2156-cdc8-93a1-dfe3-8f03e6654552" executionId="b4af562e-3429-4306-8859-b2eac0828be4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="03b62fac-fe58-ba80-809c-78e69d4afd3f" executionId="fe36c200-8b04-4e81-8121-9cf9c5ba4a9d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4894aac0-0322-3768-6868-cb85f17109fe" executionId="6bd1c4bd-6a37-49c9-9a73-80215adbab5c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9f0f1d90-0f36-e7d0-9391-aa960885f9de" executionId="25fd0b3e-3a95-4ad9-a431-bac0dbff9b21" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4a17c8f7-6b11-6d1d-e59e-c736e28cbf19" executionId="28d1720f-ee5c-45df-b535-e779e318dce8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2965aa42-87e2-8edc-d5b1-bd031b75e6d7" executionId="fd741873-e30d-4b4b-ab43-8c3972e391bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="12" executed="12" passed="9" failed="3" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 9.0.11)&#xD;
+[xUnit.net 00:00:00.04]   Discovering: ProjetExamen.Tests.Unit&#xD;
+[xUnit.net 00:00:00.06]   Discovered:  ProjetExamen.Tests.Unit&#xD;
+[xUnit.net 00:00:00.06]   Starting:    ProjetExamen.Tests.Unit&#xD;
+[xUnit.net 00:00:00.52]       System.Exception : La validation RM-PRES-02 devrait rejeter les quantités négatives&#xD;
+[xUnit.net 00:00:00.52]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.52]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PrescriptionServiceTests.cs(752,0): at ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_NegativeQuantity_ShouldFail()&#xD;
+[xUnit.net 00:00:00.52]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.52]       Output:&#xD;
+[xUnit.net 00:00:00.52]         [00:41:34.089] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[xUnit.net 00:00:00.52]         [00:41:34.090] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.090&#xD;
+[xUnit.net 00:00:00.52]         [00:41:34.151] [INFO] Initialisation des données de test...&#xD;
+[xUnit.net 00:00:00.52]         [00:41:34.411] [INFO] ✅ Données de test initialisées&#xD;
+[xUnit.net 00:00:00.52]         [00:41:34.412] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+[xUnit.net 00:00:00.52]         \ud83d\udcdd Test enregistré: TC-PRES-006 - Création avec quantité négative&#xD;
+[xUnit.net 00:00:00.52]            Exigences: RM-PRES-02&#xD;
+[xUnit.net 00:00:00.52]         [00:41:34.416] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[xUnit.net 00:00:00.52]         [00:41:34.416] [INFO] ▶ Tentative avec quantité négative...&#xD;
+[xUnit.net 00:00:00.52]         [00:41:34.502] [FAILURE] ❌ ÉCHEC: Validation non implémentée pour quantité négative&#xD;
+[xUnit.net 00:00:00.52]         \ud83d\udcca Résultat test TC-PRES-006: FAILURE (95.2156ms)&#xD;
+[xUnit.net 00:00:00.52]         ❌ Création avec quantité négative - FAILED (validation manquante)&#xD;
+[xUnit.net 00:00:00.52]         [00:41:34.508] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.508&#xD;
+[xUnit.net 00:00:00.52]         [00:41:34.508] [INFO] ⏱️  Durée totale: 00:00:00.419&#xD;
+[xUnit.net 00:00:00.52]         \ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251217_004134.log&#xD;
+[xUnit.net 00:00:00.52]         \ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+[xUnit.net 00:00:00.52]         \ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251217_004134.md&#xD;
+[xUnit.net 00:00:00.54]       System.Exception : La validation RM-STOCK-01 devrait rejeter les quantités zéro&#xD;
+[xUnit.net 00:00:00.54]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.54]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PrescriptionServiceTests.cs(567,0): at ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_ZeroQuantity_ShouldFail()&#xD;
+[xUnit.net 00:00:00.54]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.54]       Output:&#xD;
+[xUnit.net 00:00:00.54]         [00:41:34.521] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[xUnit.net 00:00:00.54]         [00:41:34.521] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.521&#xD;
+[xUnit.net 00:00:00.54]         [00:41:34.521] [INFO] Initialisation des données de test...&#xD;
+[xUnit.net 00:00:00.54]         [00:41:34.533] [INFO] ✅ Données de test initialisées&#xD;
+[xUnit.net 00:00:00.54]         [00:41:34.533] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+[xUnit.net 00:00:00.54]         \ud83d\udcdd Test enregistré: TC-PRES-004 - Création avec quantité zéro&#xD;
+[xUnit.net 00:00:00.54]            Exigences: RM-STOCK-01&#xD;
+[xUnit.net 00:00:00.54]         [00:41:34.534] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[xUnit.net 00:00:00.54]         [00:41:34.534] [INFO] ▶ Tentative avec quantité zéro...&#xD;
+[xUnit.net 00:00:00.54]         [00:41:34.535] [FAILURE] ❌ ÉCHEC: Validation non implémentée pour quantité zéro&#xD;
+[xUnit.net 00:00:00.54]         \ud83d\udcca Résultat test TC-PRES-004: FAILURE (6.7079ms)&#xD;
+[xUnit.net 00:00:00.54]         ❌ Création avec quantité zéro - FAILED (validation manquante)&#xD;
+[xUnit.net 00:00:00.54]         [00:41:34.540] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.540&#xD;
+[xUnit.net 00:00:00.54]         [00:41:34.540] [INFO] ⏱️  Durée totale: 00:00:00.019&#xD;
+[xUnit.net 00:00:00.54]         \ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251217_004134.log&#xD;
+[xUnit.net 00:00:00.54]         \ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+[xUnit.net 00:00:00.54]         \ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251217_004134.md&#xD;
+[xUnit.net 00:00:00.56]       System.Exception : La validation RM-PRES-01 devrait rejeter les prescriptions sans médicament&#xD;
+[xUnit.net 00:00:00.56]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.56]         C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\ServicesTests\PrescriptionServiceTests.cs(474,0): at ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_NoMedication_ShouldFail()&#xD;
+[xUnit.net 00:00:00.56]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.56]       Output:&#xD;
+[xUnit.net 00:00:00.56]         [00:41:34.541] [INFO] \ud83d\ude80 Début du test: PrescriptionServiceTests&#xD;
+[xUnit.net 00:00:00.56]         [00:41:34.541] [INFO] \ud83d\udcc5 Heure de début: 2025-12-17 00:41:34.541&#xD;
+[xUnit.net 00:00:00.56]         [00:41:34.542] [INFO] Initialisation des données de test...&#xD;
+[xUnit.net 00:00:00.56]         [00:41:34.549] [INFO] ✅ Données de test initialisées&#xD;
+[xUnit.net 00:00:00.56]         [00:41:34.549] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire&#xD;
+[xUnit.net 00:00:00.56]         \ud83d\udcdd Test enregistré: TC-PRES-003 - Création prescription sans médicament&#xD;
+[xUnit.net 00:00:00.56]            Exigences: RM-PRES-01&#xD;
+[xUnit.net 00:00:00.56]         [00:41:34.549] [INFO] \ud83d\udc64 Utilisateur courant configuré: pharmacist-123&#xD;
+[xUnit.net 00:00:00.56]         [00:41:34.549] [INFO] ▶ Tentative de création sans médicament...&#xD;
+[xUnit.net 00:00:00.56]         [00:41:34.552] [FAILURE] ❌ ÉCHEC: Validation non implémentée pour prescription sans médicament&#xD;
+[xUnit.net 00:00:00.56]         \ud83d\udcca Résultat test TC-PRES-003: FAILURE (7.9016ms)&#xD;
+[xUnit.net 00:00:00.56]         ❌ Création prescription sans médicament - FAILED (validation manquante)&#xD;
+[xUnit.net 00:00:00.56]         [00:41:34.557] [INFO] \ud83c\udfc1 Fin du test à: 2025-12-17 00:41:34.557&#xD;
+[xUnit.net 00:00:00.56]         [00:41:34.557] [INFO] ⏱️  Durée totale: 00:00:00.016&#xD;
+[xUnit.net 00:00:00.56]         \ud83d\udcc4 Log sauvegardé: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Logs\PrescriptionServiceTests_20251217_004134.log&#xD;
+[xUnit.net 00:00:00.56]         \ud83d\udccb Matrice de traçabilité générée: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\TestResults\Reports\TraceabilityReport_20251217_004134.json&#xD;
+[xUnit.net 00:00:00.56]         \ud83d\udccb Rapport généré: C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen.Test.Unit\bin\Debug\net9.0\..\TestResults\PrescriptionTests_Report_20251217_004134.md&#xD;
+[xUnit.net 00:00:00.61]   Finished:    ProjetExamen.Tests.Unit&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="AMINE" outcome="Error" timestamp="2025-12-17T00:41:34.5229713+01:00">
+        <Text>[xUnit.net 00:00:00.52]     ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_NegativeQuantity_ShouldFail [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="AMINE" outcome="Error" timestamp="2025-12-17T00:41:34.5421041+01:00">
+        <Text>[xUnit.net 00:00:00.54]     ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_ZeroQuantity_ShouldFail [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="AMINE" outcome="Error" timestamp="2025-12-17T00:41:34.5588206+01:00">
+        <Text>[xUnit.net 00:00:00.56]     ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_NoMedication_ShouldFail [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

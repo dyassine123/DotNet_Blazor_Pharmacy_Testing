@@ -1,0 +1,10 @@
+{
+  "TestName": "Login avec mot de passe invalide",
+  "Timestamp": "2026-01-16T13:00:16.7088183+01:00",
+  "Status": "SUCCESS",
+  "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Login avec mot de passe invalide_20260116_130016_703_SUCCESS.png",
+  "TestData": {
+    "Email": "pharmacien@test.com",
+    "Password": "WrongPassword123"
+  }
+}

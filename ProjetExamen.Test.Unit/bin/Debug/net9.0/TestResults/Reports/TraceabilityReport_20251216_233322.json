@@ -1,0 +1,36 @@
+{
+  "GeneratedAt": "2025-12-16T23:33:22.436818+01:00",
+  "TotalTests": 1,
+  "Tests": [
+    {
+      "TestId": "TC-PRES-004",
+      "TestName": "Création avec date d'expiration passée",
+      "RequirementIds": [
+        "RM-PRES-03"
+      ],
+      "TestType": "Unit",
+      "Priority": "High",
+      "TestData": {
+        "Description": "Test de validation date d'expiration > date prescription",
+        "BusinessRule": "RM-PRES-03: DateExpiration > DatePrescription",
+        "Expected": "Validation selon implémentation"
+      },
+      "StartTime": "2025-12-16T23:33:22.4298187+01:00",
+      "EndTime": "2025-12-16T23:33:22.4364272+01:00",
+      "Duration": "00:00:00.0066085",
+      "Status": "FAILURE",
+      "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Création avec date d'expiration passée_20251216_233322_430_FAILURE.png",
+      "Result": null,
+      "Exception": "An error was generated for warning 'Microsoft.EntityFrameworkCore.Database.Transaction.TransactionIgnoredWarning': Transactions are not supported by the in-memory store. See https://go.microsoft.com/fwlink/?LinkId=800142 This exception can be suppressed or logged by passing event ID 'InMemoryEventId.TransactionIgnoredWarning' to the 'ConfigureWarnings' method in 'DbContext.OnConfiguring' or 'AddDbContext'.",
+      "StackTrace": "   at Microsoft.EntityFrameworkCore.Diagnostics.EventDefinition.Log[TLoggerCategory](IDiagnosticsLogger`1 logger, Exception exception)\r\n   at Microsoft.EntityFrameworkCore.InMemory.Internal.InMemoryLoggerExtensions.TransactionIgnoredWarning(IDiagnosticsLogger`1 diagnostics)\r\n   at Microsoft.EntityFrameworkCore.InMemory.Storage.Internal.InMemoryTransactionManager.BeginTransactionAsync(CancellationToken cancellationToken)\r\n   at Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade.BeginTransactionAsync(CancellationToken cancellationToken)\r\n   at ProjetExamen.Services.PrescriptionService.CreateAsync(PrescriptionCreateDTO dto) in C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen\\Services\\PrescriptionService.cs:line 84\r\n   at ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_ExpiredPrescriptionDate_ShouldBeValidated() in C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\ServicesTests\\PrescriptionServiceTests.cs:line 615"
+    }
+  ],
+  "Requirements": [
+    {
+      "RequirementId": "RM-PRES-03",
+      "TestIds": [
+        "TC-PRES-004"
+      ]
+    }
+  ]
+}

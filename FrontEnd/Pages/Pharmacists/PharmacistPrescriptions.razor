@@ -1,0 +1,8 @@
+﻿@page "/prescriptions/pharmacist/{PharmacistId:int}"
+
+<AuthorizedRedirectView Roles="ADMIN" NotAuthorizedMessage="Only admins can access this page.">
+    <PrescriptionDetailedListByPharmacist PharmacistId="PharmacistId" />
+</AuthorizedRedirectView>
+@code {
+    [Parameter] public int PharmacistId { get; set; }
+}

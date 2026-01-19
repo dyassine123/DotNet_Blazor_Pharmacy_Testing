@@ -1,0 +1,9 @@
+﻿@page "/pharmacists"
+@attribute [Authorize(Roles = "ADMIN")]
+
+
+<AuthorizedRedirectView Roles="ADMIN" NotAuthorizedMessage="Only admins can access this page.">
+    <h3 class="page-title">Gestion des Pharmaciens</h3>
+    <PharmacistList />
+</AuthorizedRedirectView>
+

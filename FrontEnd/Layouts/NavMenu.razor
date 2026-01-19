@@ -1,0 +1,150 @@
+﻿@inherits LayoutComponentBase
+@inject IJSRuntime JS
+
+<div class="sidebar bg-primary text-white @(IsCollapsed ? "collapsed" : "")">
+
+    <!-- Sidebar header -->
+    <div class="sidebar-header text-center py-4 fs-4 fw-bold border-bottom"
+         data-bs-toggle="tooltip"
+         data-bs-placement="right"
+         title="PharmacyApp">
+
+        <span class="bi bi-pill"></span>
+
+        @if (!IsCollapsed)
+        {
+            <span class="ms-2">PharmacyApp</span>
+        }
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav flex-column mt-4">
+
+        <!-- Dashboard -->
+        <AuthorizeView Roles="ADMIN">
+            <NavLink class="nav-link text-white"
+                     href="/"
+                     data-bs-toggle="tooltip"
+                     data-bs-placement="right"
+                     title="Dashboard">
+
+                <i class="bi bi-person-badge-fill me-2"></i>
+
+                @if (!IsCollapsed)
+                {
+                    <span>Dashboard</span>
+                }
+            </NavLink>
+        </AuthorizeView>
+
+        <!-- Patients -->
+        <NavLink class="nav-link text-white"
+                 href="/patients"
+                 Match="NavLinkMatch.All"
+                 data-bs-toggle="tooltip"
+                 data-bs-placement="right"
+                 title="Patients">
+
+            <i class="bi bi-people-fill me-2"></i>
+
+            @if (!IsCollapsed)
+            {
+                <span>Patients</span>
+            }
+        </NavLink>
+
+        <!-- Pharmacists -->
+        <AuthorizeView Roles="ADMIN">
+        <NavLink class="nav-link text-white"
+                 href="/pharmacists"
+                 data-bs-toggle="tooltip"
+                 data-bs-placement="right"
+                 title="Pharmacists">
+
+            <i class="bi bi-person-badge-fill me-2"></i>
+
+            @if (!IsCollapsed)
+            {
+                <span>Pharmacists</span>
+            }
+        </NavLink>
+        </AuthorizeView>
+        <!-- Medications -->
+        <NavLink class="nav-link text-white"
+                 href="/medications"
+                 data-bs-toggle="tooltip"
+                 data-bs-placement="right"
+                 title="Medications">
+
+            <i class="bi bi-capsule-pill me-2"></i>
+
+            @if (!IsCollapsed)
+            {
+                <span>Medications</span>
+            }
+        </NavLink>
+
+        <! -- Medication Tracking -->
+        <NavLink class="nav-link text-white"
+                 href="/medication-tracking"
+                 data-bs-toggle="tooltip"
+                 data-bs-placement="right"
+                 title="Medication Tracking">
+            <i class="bi bi-journal-medical me-2"></i>
+            @if (!IsCollapsed)
+            {
+                <span>Medication Tracking</span>
+            }
+        </NavLink>
+
+        <!-- Prescriptions -->
+        <NavLink class="nav-link text-white"
+                 href="/prescriptions"
+                 data-bs-toggle="tooltip"
+                 data-bs-placement="right"
+                 title="Prescriptions">
+
+            <i class="bi bi-file-medical-fill me-2"></i>
+
+            @if (!IsCollapsed)
+            {
+                <span>Prescriptions</span>
+            }
+        </NavLink>
+
+        <!-- Audits -->
+        <AuthorizeView Roles="ADMIN">
+            <NavLink class="nav-link text-white"
+                     href="/audits"
+                     data-bs-toggle="tooltip"
+                     data-bs-placement="right"
+                     title="Audits">
+
+                <i class="bi bi-person-badge-fill me-2"></i>
+
+                @if (!IsCollapsed)
+                {
+                    <span>Audits</span>
+                }
+            </NavLink>
+        </AuthorizeView>
+
+    </nav>
+</div>
+
+@code {
+    [Parameter] public bool IsCollapsed { get; set; }
+    [Parameter] public EventCallback<bool> IsCollapsedChanged { get; set; }
+
+    private Task ToggleCollapse()
+    {
+        IsCollapsed = !IsCollapsed;
+        return IsCollapsedChanged.InvokeAsync(IsCollapsed);
+    }
+
+    // Enable tooltips every render
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await JS.InvokeVoidAsync("enableTooltips");
+    }
+}

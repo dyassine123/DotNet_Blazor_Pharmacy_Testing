@@ -1,0 +1,357 @@
+﻿@inject NavigationManager Nav
+@inject PatientService PatientService
+@inject MedicationService MedicationService
+@inject PrescriptionService PrescriptionService
+@inject IJSRuntime JS
+
+<h3>@(Id == 0 ? "Add Prescription" : "Edit Prescription")</h3>
+
+@if (!string.IsNullOrEmpty(ApiError))
+{
+    <div class="alert alert-danger">@ApiError</div>
+}
+
+<EditForm Model="model" OnValidSubmit="Save">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label>Patient *</label>
+            <InputSelect class="form-control" @bind-Value="model.PatientId">
+                <option value="0">-- Select Patient --</option>
+                @foreach (var p in Patients)
+                {
+                    <option value="@p.PatientId">@p.Nom @p.Prenom</option>
+                }
+            </InputSelect>
+            <ValidationMessage For="@(() => model.PatientId)" />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Expiration Date *</label>
+            <InputDate class="form-control" @bind-Value="model.DateExpiration" />
+            <ValidationMessage For="@(() => model.DateExpiration)" />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label>Status *</label>
+            <InputSelect class="form-control" @bind-Value="model.Statut">
+                <option value="">-- Select Status --</option>
+                <option value="Active">Active</option>
+                <option value="Valid">Valid</option>
+                <option value="Expired">Expired</option>
+                <option value="Pending">Pending</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="Completed">Completed</option>
+            </InputSelect>
+            <ValidationMessage For="@(() => model.Statut)" />
+        </div>
+
+        @if (Id != 0)
+        {
+            <div class="col-md-6 mb-3">
+                <label>Prescription Date</label>
+                <div class="form-control" style="background-color: #e9ecef; padding: 0.375rem 0.75rem;">
+                    @(existingPrescription?.DatePrescription.ToShortDateString() ?? "N/A")
+                </div>
+                <small class="text-muted" style="padding: 0.375rem 0.75rem;">Prescription date cannot be changed</small>
+            </div>
+        }
+    </div>
+
+    <h4 class="mt-4">Medications *</h4>
+    <p class="text-muted">Add at least one medication to the prescription</p>
+
+    @if (model.Details.Count == 0)
+    {
+        <div class="alert alert-warning">No medications added. Please add at least one medication.</div>
+    }
+
+    @foreach (var d in model.Details)
+    {
+        <div class="card p-3 mb-3" @key="d.GetHashCode()">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Medication *</label>
+                    <InputSelect class="form-control" @bind-Value="d.MedicationId">
+                        <option value="0">-- Select Medication --</option>
+                        @foreach (var m in Medications)
+                        {
+                            <option value="@m.MedicationId" disabled="@(!IsMedicationAvailable(m.MedicationId))">
+                                @m.Nom (@m.NomGenerique)
+                                @if (!IsMedicationAvailable(m.MedicationId))
+                                {
+                                    <text> - Out of stock</text>
+                                }
+                            </option>
+                        }
+                    </InputSelect>
+                    <ValidationMessage For="@(() => d.MedicationId)" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Quantity *</label>
+                    <InputNumber class="form-control" @bind-Value="d.Quantite" />
+                    <ValidationMessage For="@(() => d.Quantite)" />
+                    @if (d.MedicationId > 0)
+                    {
+                        var medication = GetMedicationById(d.MedicationId);
+                        if (medication != null)
+                        {
+                            <small class="text-muted">
+                                Available stock: @medication.Stock
+                            </small>
+                        }
+                    }
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label>Posology *</label>
+                    <InputText class="form-control" @bind-Value="d.Posologie" />
+                    <ValidationMessage For="@(() => d.Posologie)" />
+                    <small class="text-muted">e.g., 1 tablet, 10ml</small>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Frequency (per day) *</label>
+                    <InputNumber class="form-control" @bind-Value="d.Frequence" />
+                    <ValidationMessage For="@(() => d.Frequence)" />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label>Duration (days) *</label>
+                    <InputNumber class="form-control" @bind-Value="d.Duree" />
+                    <ValidationMessage For="@(() => d.Duree)" />
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <button type="button" class="btn btn-danger btn-sm"
+                        @onclick="@(() => RemoveLine(d))"
+                        disabled="@(model.Details.Count <= 1)">
+                    <i class="bi bi-trash"></i> Remove
+                </button>
+            </div>
+        </div>
+    }
+
+    <div class="d-flex justify-content-between mt-4">
+        <button type="button" class="btn btn-secondary" @onclick="AddLine">
+            <i class="bi bi-plus-circle"></i> Add Medication
+        </button>
+
+        <div>
+            <button type="button" class="btn btn-outline-secondary me-2" @onclick="Cancel">
+                Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" disabled="@(!IsFormValid())">
+                @(Id == 0 ? "Create Prescription" : "Update Prescription")
+            </button>
+        </div>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private PrescriptionCreateDTO model = new PrescriptionCreateDTO
+    {
+        DateExpiration = DateTime.UtcNow.AddDays(30),
+        Statut = "Active",
+        Details = new List<PrescriptionDetailCreateDTO>()
+    };
+
+    private List<MedicationDTO> Medications = new();
+    private List<PatientDTO> Patients = new();
+    private PrescriptionDTO? existingPrescription;
+    private string ApiError = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            // Load medications and patients in parallel
+            var medicationsTask = MedicationService.GetAllAsync();
+            var patientsTask = PatientService.GetAllAsync();
+
+            await Task.WhenAll(medicationsTask, patientsTask);
+
+            Medications = await medicationsTask;
+            Patients = await patientsTask;
+
+            if (Id != 0)
+            {
+                // Edit mode: load existing prescription
+                existingPrescription = await PrescriptionService.GetByIdAsync(Id);
+                if (existingPrescription != null)
+                {
+                    model.PatientId = existingPrescription.PatientId;
+                    model.DateExpiration = existingPrescription.DateExpiration;
+                    model.Statut = existingPrescription.Statut;
+
+                    // Map details from PrescriptionDetailDTO to PrescriptionDetailCreateDTO
+                    model.Details = existingPrescription.Details?.Select(d => new PrescriptionDetailCreateDTO
+                    {
+                        MedicationId = d.MedicationId,
+                        Quantite = d.Quantite,
+                        Posologie = d.Posologie,
+                        Frequence = d.Frequence,
+                        Duree = d.Duree
+                    }).ToList() ?? new List<PrescriptionDetailCreateDTO>();
+                }
+                else
+                {
+                    ApiError = "Prescription not found.";
+                    return;
+                }
+            }
+
+            // Ensure at least one detail line exists
+            if (!model.Details.Any())
+            {
+                AddLine();
+            }
+        }
+        catch (Exception ex)
+        {
+            ApiError = $"Error loading data: {ex.Message}";
+        }
+    }
+
+    private MedicationDTO? GetMedicationById(int medicationId)
+    {
+        return Medications.FirstOrDefault(m => m.MedicationId == medicationId);
+    }
+
+    private bool IsMedicationAvailable(int medicationId)
+    {
+        var medication = GetMedicationById(medicationId);
+        return medication != null && medication.Stock > 0;
+    }
+
+    private void AddLine()
+    {
+        model.Details.Add(new PrescriptionDetailCreateDTO());
+    }
+
+    private void RemoveLine(PrescriptionDetailCreateDTO d)
+    {
+        if (model.Details.Count > 1)
+        {
+            model.Details.Remove(d);
+        }
+    }
+
+    private bool IsFormValid()
+    {
+        // Basic validation
+        return model.PatientId > 0 &&
+               model.DateExpiration > DateTime.MinValue &&
+               !string.IsNullOrWhiteSpace(model.Statut) &&
+               model.Details.Any() &&
+               model.Details.All(d =>
+                   d.MedicationId > 0 &&
+                   d.Quantite > 0 &&
+                   !string.IsNullOrWhiteSpace(d.Posologie) &&
+                   d.Frequence > 0 &&
+                   d.Duree > 0);
+    }
+
+    private async Task Save()
+    {
+        ApiError = string.Empty;
+
+        if (!IsFormValid())
+        {
+            ApiError = "Please fill all required fields correctly.";
+            return;
+        }
+
+        if (!ValidateStock()) return;
+
+        try
+        {
+            if (Id == 0)
+            {
+                await CreatePrescription();
+            }
+            else
+            {
+                await UpdatePrescription();
+            }
+        }
+        catch (Exception ex)
+        {
+            ApiError = $"Error: {ex.Message}";
+        }
+    }
+
+    private bool ValidateStock()
+    {
+        foreach (var detail in model.Details)
+        {
+            if (detail.MedicationId <= 0) continue;
+
+            var medication = GetMedicationById(detail.MedicationId);
+            if (medication == null)
+            {
+                ApiError = $"Medication with ID {detail.MedicationId} not found.";
+                return false;
+            }
+
+            if (medication.Stock < detail.Quantite)
+            {
+                ApiError = $"Insufficient stock for {medication.Nom}. Available: {medication.Stock}, Requested: {detail.Quantite}";
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private async Task CreatePrescription()
+    {
+        var (success, errorMessage) = await PrescriptionService.AddAsync(model);
+        if (success)
+        {
+            await JS.InvokeVoidAsync("alert", "Prescription created successfully!");
+            Nav.NavigateTo("/prescriptions");
+        }
+        else
+        {
+            ApiError = errorMessage ?? "Failed to create prescription.";
+        }
+    }
+
+    private async Task UpdatePrescription()
+    {
+        var updateDto = new PrescriptionUpdateDTO
+        {
+            PatientId = model.PatientId,
+            PharmacistId = existingPrescription?.PharmacistId ?? 0,
+            DateExpiration = model.DateExpiration,
+            Statut = model.Statut,
+            Details = model.Details
+        };
+
+        var (success, errorMessage) = await PrescriptionService.UpdateAsync(Id, updateDto);
+        if (success)
+        {
+            await JS.InvokeVoidAsync("alert", "Prescription updated successfully!");
+            Nav.NavigateTo("/prescriptions");
+        }
+        else
+        {
+            ApiError = errorMessage ?? "Failed to update prescription.";
+        }
+    }
+
+    private void Cancel()
+    {
+        Nav.NavigateTo("/prescriptions");
+    }
+}

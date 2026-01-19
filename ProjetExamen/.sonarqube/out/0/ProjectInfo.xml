@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.sonarsource.com/msbuild/integration/2015/1">
+  <ProjectName>ProjetExamen</ProjectName>
+  <ProjectLanguage>C#</ProjectLanguage>
+  <ProjectType>Product</ProjectType>
+  <ProjectGuid>28ace4ab-f628-44fd-b06c-799fdfa6129e</ProjectGuid>
+  <FullPath>C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen\ProjetExamen.csproj</FullPath>
+  <IsExcluded>false</IsExcluded>
+  <AnalysisResultFiles>
+    <AnalysisResultFile Id="FilesToAnalyze" Location="C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen\.sonarqube\conf\0\FilesToAnalyze.txt" />
+  </AnalysisResultFiles>
+  <AnalysisSettings>
+    <Property Name="sonar.cs.roslyn.reportFilePaths">C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen\CodeAnalysisReport.sarif</Property>
+    <Property Name="sonar.cs.analyzer.projectOutPaths">C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen\.sonarqube\out\0</Property>
+    <Property Name="sonar.cs.scanner.telemetry">C:\Users\amine\OneDrive\Desktop\ProjetExamen\ProjetExamen\.sonarqube\out\0\Telemetry.json</Property>
+  </AnalysisSettings>
+  <Configuration>Debug</Configuration>
+  <Platform>AnyCPU</Platform>
+  <TargetFramework>net9.0</TargetFramework>
+</ProjectInfo>

@@ -1,0 +1,76 @@
+﻿{
+  "TestConfiguration": {
+    "ProjectName": "ProjetExamen - Tests Unitaires",
+    "Version": "1.0.0",
+    "Environment": "Development",
+    "Traceability": {
+      "Enabled": true,
+      "GenerateHtmlReport": true,
+      "GenerateJsonReport": true,
+      "IncludeScreenshots": true
+    },
+    "Screenshots": {
+      "Enabled": true,
+      "Format": "PNG",
+      "IncludeTestData": true,
+      "IncludeStackTrace": true,
+      "SavePath": "TestResults/Screenshots"
+    },
+    "Logging": {
+      "Enabled": true,
+      "Level": "Detailed",
+      "SaveToFile": true,
+      "ConsoleOutput": true
+    },
+    "Requirements": {
+      "MappingFile": "TestData/RequirementsMapping.json",
+      "TraceabilityMatrix": true
+    },
+    "Coverage": {
+      "Enabled": true,
+      "MinimumThreshold": 80,
+      "ExcludeGeneratedCode": true
+    },
+    "Categories": {
+      "Unit": {
+        "Include": [ "*Unit*" ],
+        "Exclude": [ "Integration", "System" ]
+      },
+      "Critical": {
+        "Include": [ "*Critical*", "*Stock*", "*Auth*" ],
+        "Priority": "High"
+      }
+    }
+  },
+  "BusinessRules": {
+    "Authentication": [
+      "RM-AUTH-01: Email obligatoire et format valide",
+      "RM-AUTH-02: Mot de passe ≥ 8 caractères",
+      "RM-AUTH-03: Accès interdit sans authentification",
+      "RM-AUTH-04: Pharmacien ≠ Administrateur (droits distincts)",
+      "RM-AUTH-05: Token expiré ⇒ déconnexion"
+    ],
+    "Prescription": [
+      "RM-PRES-01: Une prescription doit avoir au moins un médicament",
+      "RM-PRES-02: Quantité > 0",
+      "RM-PRES-03: DateExpiration > DatePrescription",
+      "RM-PRES-04: Prescription liée à 1 patient et 1 pharmacien",
+      "RM-PRES-05: Prescription modifiable seulement si statut = ACTIVE",
+      "RM-PRES-06: Toute modification crée un audit",
+      "RM-PRES-07: Suppression interdite (historique légal)"
+    ],
+    "Stock": [
+      "RM-STOCK-01: Stock ≥ 0 (jamais négatif)",
+      "RM-STOCK-02: Quantité délivrée ≤ stock",
+      "RM-STOCK-03: Transaction stock obligatoire",
+      "RM-STOCK-04: Médicament expiré ⇒ délivrance interdite",
+      "RM-STOCK-05: Type transaction = ADD ou REMOVE"
+    ],
+    "Audit": [
+      "RM-AUD-01: Toute action critique est auditée",
+      "RM-AUD-02: Audit non modifiable",
+      "RM-AUD-03: Audit contient date + utilisateur",
+      "RM-AUD-04: Suppression audit interdite"
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+﻿@inject PharmacistService PharmacistService
+@inject NavigationManager Nav
+@inject IJSRuntime JSRuntime
+
+<h3 class="page-title">👨‍⚕️ Pharmacists</h3>
+
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Pharmacist List</h5>
+        <button class="btn btn-primary" @onclick='() => Nav.NavigateTo("/pharmacists/add")'>+ Add</button>
+    </div>
+
+    <div class="p-3">
+        <input class="form-control" placeholder="Search..." @bind="SearchTerm" @bind:event="oninput" />
+    </div>
+
+    <div class="card-body">
+        @if (GetPagedData() == null)
+        {
+            <p><em>Loading...</em></p>
+        }
+        else if (!GetPagedData().Any())
+        {
+            <p>No pharmacists found.</p>
+        }
+        else
+        {
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>Date Inscription</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in GetPagedData())
+                    {
+                        <tr>
+                            <td>@p.PharmacistId</td>
+                            <td>@p.Nom</td>
+                            <td>@p.Prenom</td>
+                            <td>@p.Email</td>
+                            <td>@p.Telephone</td>
+                            <td>@p.DateInscription.ToShortDateString()</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm" @onclick='() => Nav.NavigateTo($"/pharmacists/edit/{p.PharmacistId}")'>Edit</button>
+                                <button class="btn btn-danger btn-sm ms-1" @onclick="() => Delete(p.PharmacistId)">Delete</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="d-flex justify-content-between align-items-center mt-2 px-2">
+                <button class="btn btn-outline-secondary btn-sm" @onclick="PrevPage" disabled="@(currentPage == 1)">⬅️ Prev</button>
+                <span>Page @currentPage / @totalPages</span>
+                <button class="btn btn-outline-secondary btn-sm" @onclick="NextPage" disabled="@(currentPage == totalPages)">Next ➡️</button>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private List<PharmacistDTO>? pharmacists;
+    private string searchTerm = "";
+    public string SearchTerm
+    {
+        get => searchTerm;
+        set { searchTerm = value; currentPage = 1; }
+    }
+
+    private IEnumerable<PharmacistDTO> filtered =>
+        pharmacists == null
+            ? Enumerable.Empty<PharmacistDTO>()
+            : string.IsNullOrWhiteSpace(searchTerm)
+                ? pharmacists
+                : pharmacists.Where(p =>
+                    (p.Nom?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                    (p.Prenom?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                    (p.Email?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                    (p.Telephone?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ?? false)
+                );
+
+    private int currentPage = 1;
+    private int pageSize = 5;
+    private int totalPages => Math.Max(1, (int)Math.Ceiling((double)filtered.Count() / pageSize));
+
+    private List<PharmacistDTO> GetPagedData() =>
+        filtered.Skip((currentPage - 1) * pageSize).Take(pageSize).ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        pharmacists = await PharmacistService.GetAllAsync();
+    }
+
+    private void PrevPage() { if (currentPage > 1) currentPage--; }
+    private void NextPage() { if (currentPage < totalPages) currentPage++; }
+
+    private async Task Delete(int id)
+    {
+        bool ok = await JSRuntime.InvokeAsync<bool>("confirm", $"Delete pharmacist {id}?");
+        if (!ok) return;
+
+        var success = await PharmacistService.DeleteAsync(id);
+        if (success) pharmacists = pharmacists.Where(p => p.PharmacistId != id).ToList();
+    }
+}

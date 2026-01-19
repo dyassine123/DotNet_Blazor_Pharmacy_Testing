@@ -1,0 +1,166 @@
+﻿@inject MedicationService MedicationService
+@inject NavigationManager Nav
+@inject IJSRuntime JSRuntime
+
+<h3 class="page-title">💊 Medication Inventory</h3>
+
+<div class="card shadow-sm">
+
+    <!-- HEADER -->
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Liste des Médicaments</h5>
+        <button class="btn btn-primary" @onclick='() => Nav.NavigateTo("/medications/add")'>+ Ajouter</button>
+    </div>
+
+    <!-- FILTER -->
+    <div class="p-3">
+        <input class="form-control"
+               placeholder="🔍 Rechercher par nom, générique, forme, dosage..."
+               @bind="SearchTerm" @bind:event="oninput" />
+    </div>
+
+    <!-- TABLE -->
+    <div class="card-body">
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="alert alert-danger">@errorMessage</div>
+        }
+
+        @if (medications == null)
+        {
+            <p><em>Chargement...</em></p>
+        }
+        else if (!GetPagedData().Any())
+        {
+            <p>Aucun médicament trouvé.</p>
+        }
+        else
+        {
+            <table class="table table-hover modern-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Générique</th>
+                        <th>Forme</th>
+                        <th>Dosage</th>
+                        <th>Stock</th>
+                        <th>Expiration</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var med in GetPagedData())
+                    {
+                        <tr>
+                            <td>@med.MedicationId</td>
+                            <td>@med.Nom</td>
+                            <td>@med.NomGenerique</td>
+                            <td>@med.Forme</td>
+                            <td>@med.Dosage @med.UnitéDosage</td>
+                            <td>@med.Stock</td>
+                            <td>@(med.DateExpiration == DateTime.MinValue ? "-" : med.DateExpiration.ToShortDateString())</td>
+                            <td class="text-center">
+                                <button class="btn btn-warning btn-sm" @onclick='() => Nav.NavigateTo($"/medications/update/{med.MedicationId}")'>Update</button>
+                                <button class="btn btn-danger btn-sm ms-1" @onclick="() => Delete(med.MedicationId)">Delete</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <!-- PAGINATION -->
+            <div class="d-flex justify-content-between align-items-center mt-2 px-2">
+                <button class="btn btn-outline-secondary btn-sm" @onclick="PrevPage" disabled="@(currentPage == 1)">⬅️ Prev</button>
+                <span>Page @currentPage / @TotalPages</span>
+                <button class="btn btn-outline-secondary btn-sm" @onclick="NextPage" disabled="@(currentPage == TotalPages)">Next ➡️</button>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private List<MedicationDTO> medications = new(); // initialize to avoid null
+    private string searchTerm = "";
+    private int currentPage = 1;
+    private int pageSize = 7;
+    private string errorMessage = "";
+
+    public string SearchTerm
+    {
+        get => searchTerm;
+        set
+        {
+            searchTerm = value;
+            currentPage = 1; // reset page on filter
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            medications = await MedicationService.GetAllAsync() ?? new List<MedicationDTO>();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error loading medications: {ex.Message}";
+        }
+    }
+
+    // Safe filtering
+    private IEnumerable<MedicationDTO> Filtered =>
+        string.IsNullOrWhiteSpace(SearchTerm)
+            ? medications
+            : medications.Where(m =>
+                (!string.IsNullOrEmpty(m.Nom) && m.Nom.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase)) ||
+                (!string.IsNullOrEmpty(m.NomGenerique) && m.NomGenerique.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase)) ||
+                (!string.IsNullOrEmpty(m.Forme) && m.Forme.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase)) ||
+                m.Dosage.ToString().Contains(SearchTerm, StringComparison.OrdinalIgnoreCase) ||
+                (!string.IsNullOrEmpty(m.UnitéDosage) && m.UnitéDosage.Contains(SearchTerm, StringComparison.OrdinalIgnoreCase))
+            );
+
+    private List<MedicationDTO> GetPagedData()
+    {
+        var filtered = Filtered.ToList();
+        var totalPages = Math.Max(1, (int)Math.Ceiling(filtered.Count / (double)pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        return filtered.Skip((currentPage - 1) * pageSize).Take(pageSize).ToList();
+    }
+
+    private int TotalPages => Math.Max(1, (int)Math.Ceiling(Filtered.Count() / (double)pageSize));
+
+    private void PrevPage()
+    {
+        if (currentPage > 1) currentPage--;
+    }
+
+    private void NextPage()
+    {
+        if (currentPage < TotalPages) currentPage++;
+    }
+
+    private async Task Delete(int id)
+    {
+        try
+        {
+            bool ok = await JSRuntime.InvokeAsync<bool>("confirm", $"Supprimer médicament {id} ?");
+            if (!ok) return;
+
+            var success = await MedicationService.DeleteAsync(id);
+            if (success)
+            {
+                medications = medications.Where(m => m.MedicationId != id).ToList();
+            }
+            else
+            {
+                errorMessage = "Erreur lors de la suppression";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error deleting medication: {ex.Message}";
+        }
+    }
+}

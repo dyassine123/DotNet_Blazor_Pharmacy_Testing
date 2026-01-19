@@ -1,0 +1,53 @@
+{
+  "GeneratedAt": "2025-12-27T15:16:02.2496736+01:00",
+  "TotalTests": 1,
+  "Tests": [
+    {
+      "TestId": "TC-PRES-001",
+      "TestName": "Création prescription avec stock insuffisant",
+      "RequirementIds": [
+        "RM-PRES-01",
+        "RM-PRES-02",
+        "RM-STOCK-02"
+      ],
+      "TestType": "Unit",
+      "Priority": "Critical",
+      "TestData": {
+        "Description": "Essayer de créer une prescription avec quantité > stock disponible",
+        "BusinessRule": "RM-STOCK-02: Quantité délivrée ≤ stock",
+        "Expected": "InvalidOperationException"
+      },
+      "StartTime": "2025-12-27T15:16:02.2421041+01:00",
+      "EndTime": "2025-12-27T15:16:02.2494437+01:00",
+      "Duration": "00:00:00.0073396",
+      "Status": "SUCCESS",
+      "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Création prescription avec stock insuffisant_20251227_151602_243_SUCCESS.png",
+      "Result": {
+        "ExceptionType": "InvalidOperationException",
+        "ExceptionMessage": "Paracétamol 500mg stock insufficient. Available: 100, Required: 150"
+      },
+      "Exception": null,
+      "StackTrace": null
+    }
+  ],
+  "Requirements": [
+    {
+      "RequirementId": "RM-PRES-01",
+      "TestIds": [
+        "TC-PRES-001"
+      ]
+    },
+    {
+      "RequirementId": "RM-PRES-02",
+      "TestIds": [
+        "TC-PRES-001"
+      ]
+    },
+    {
+      "RequirementId": "RM-STOCK-02",
+      "TestIds": [
+        "TC-PRES-001"
+      ]
+    }
+  ]
+}

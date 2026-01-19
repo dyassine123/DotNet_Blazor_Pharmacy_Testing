@@ -1,0 +1,197 @@
+﻿@page "/pharmacist/edit/{Id:int}"
+@inject PharmacistService PharmacistService
+@inject NavigationManager Nav
+@inject IJSRuntime JSRuntime
+
+<h3>@(Id == 0 ? "Add Pharmacist" : "Edit Pharmacist")</h3>
+
+<EditForm Model="formModel" OnValidSubmit="Save">
+    <DataAnnotationsValidator />
+
+    @if (ValidationErrors.Any())
+    {
+        <div class="alert alert-danger">
+            <h5 class="alert-heading">Validation Errors:</h5>
+            <ul class="mb-0">
+                @foreach (var error in ValidationErrors)
+                {
+                    <li>@error</li>
+                }
+            </ul>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(ApiError))
+    {
+        <div class="alert alert-danger">
+            <h5 class="alert-heading">Error:</h5>
+            <p class="mb-0">@ApiError</p>
+        </div>
+    }
+
+    <div class="mb-3">
+        <label>Nom *</label>
+        <InputText class="@GetFieldClass(nameof(formModel.Nom))"
+                   @bind-Value="formModel.Nom" />
+        <ValidationMessage For="@(() => formModel.Nom)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Prénom *</label>
+        <InputText class="@GetFieldClass(nameof(formModel.Prenom))"
+                   @bind-Value="formModel.Prenom" />
+        <ValidationMessage For="@(() => formModel.Prenom)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Téléphone *</label>
+        <InputText class="@GetFieldClass(nameof(formModel.Telephone))"
+                   @bind-Value="formModel.Telephone" />
+        <ValidationMessage For="@(() => formModel.Telephone)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Email *</label>
+        <InputText class="@GetFieldClass(nameof(formModel.Email))"
+                   @bind-Value="formModel.Email"
+                   disabled="@(Id != 0)" />
+        <ValidationMessage For="@(() => formModel.Email)" />
+    </div>
+
+    @if (Id == 0)
+    {
+        <div class="mb-3">
+            <label>Password *</label>
+            <InputText class="@GetFieldClass(nameof(formModel.Password))"
+                       type="password"
+                       @bind-Value="formModel.Password" />
+            <ValidationMessage For="@(() => formModel.Password)" />
+        </div>
+    }
+
+    <button type="submit" class="btn btn-primary" disabled="@IsSubmitting">
+        @if (IsSubmitting)
+        {
+            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            <span class="ml-2">Saving...</span>
+        }
+        else
+        {
+            <text>Save</text>
+        }
+    </button>
+    <button type="button" class="btn btn-secondary ms-2" @onclick="Cancel" disabled="@IsSubmitting">
+        Cancel
+    </button>
+</EditForm>
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private PharmacistCreateDTO formModel = new();
+    private List<string> ValidationErrors = new();
+    private Dictionary<string, List<string>> FieldErrors = new();
+    private string ApiError = string.Empty;
+    private bool IsSubmitting = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Id != 0)
+        {
+            var p = await PharmacistService.GetByIdAsync(Id);
+
+            if (p != null)
+            {
+                formModel = new PharmacistCreateDTO
+                {
+                    Nom = p.Nom,
+                    Prenom = p.Prenom,
+                    Telephone = p.Telephone,
+                    Email = p.Email
+                    // Password is not loaded for edit
+                };
+            }
+        }
+    }
+
+    private string GetFieldClass(string fieldName)
+    {
+        var baseClass = "form-control";
+        return FieldHasError(fieldName) ? $"{baseClass} is-invalid" : baseClass;
+    }
+
+    private async Task Save()
+    {
+        IsSubmitting = true;
+        ValidationErrors.Clear();
+        FieldErrors.Clear();
+        ApiError = string.Empty;
+
+        try
+        {
+            bool success;
+
+            if (Id == 0) // CREATE
+            {
+                var dto = new PharmacistCreateDTO
+                {
+                    Nom = formModel.Nom,
+                    Prenom = formModel.Prenom,
+                    Telephone = formModel.Telephone,
+                    Email = formModel.Email,
+                    Password = formModel.Password
+                };
+
+                success = await PharmacistService.AddAsync(dto);
+            }
+            else // UPDATE
+            {
+                var dto = new PharmacistDTO
+                {
+                    PharmacistId = Id,
+                    Nom = formModel.Nom,
+                    Prenom = formModel.Prenom,
+                    Telephone = formModel.Telephone,
+                    Email = formModel.Email
+                };
+
+                success = await PharmacistService.UpdateAsync(dto);
+            }
+
+            if (success)
+            {
+                Nav.NavigateTo("/pharmacists");
+            }
+            else
+            {
+                // Since your service returns false on error, we don't have error details
+                // You might want to modify your service to throw exceptions like PatientService
+                ApiError = "Failed to save pharmacist. Please check your input and try again.";
+            }
+        }
+        catch (Exception ex)
+        {
+            // Handle any unexpected exceptions
+            ParseError(ex.Message);
+        }
+        finally
+        {
+            IsSubmitting = false;
+        }
+    }
+
+    private void ParseError(string errorMessage)
+    {
+        FrontEnd.Helpers.ErrorParserHelper.ParseError(errorMessage, ValidationErrors, FieldErrors, msg => ApiError = msg);
+    }
+
+    private bool FieldHasError(string fieldName)
+    {
+        return FieldErrors.ContainsKey(fieldName);
+    }
+
+    private void Cancel()
+    {
+        Nav.NavigateTo("/pharmacists");
+    }
+}

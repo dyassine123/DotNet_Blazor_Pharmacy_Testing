@@ -1,0 +1,50 @@
+{
+  "GeneratedAt": "2025-12-17T00:27:31.0291132+01:00",
+  "TotalTests": 1,
+  "Tests": [
+    {
+      "TestId": "TC-PRES-001",
+      "TestName": "Création prescription avec stock insuffisant",
+      "RequirementIds": [
+        "RM-PRES-01",
+        "RM-PRES-02",
+        "RM-STOCK-02"
+      ],
+      "TestType": "Unit",
+      "Priority": "Critical",
+      "TestData": {
+        "Description": "Essayer de créer une prescription avec quantité > stock disponible",
+        "BusinessRule": "RM-STOCK-02: Quantité délivrée ≤ stock",
+        "Expected": "InvalidOperationException"
+      },
+      "StartTime": "2025-12-17T00:27:31.0208882+01:00",
+      "EndTime": "2025-12-17T00:27:31.0287799+01:00",
+      "Duration": "00:00:00.0078917",
+      "Status": "FAILURE",
+      "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Création prescription avec stock insuffisant_20251217_002731_022_FAILURE.png",
+      "Result": null,
+      "Exception": "Assert.Contains() Failure: Sub-string not found\r\nString:    \"An error was generated for warning 'Micro\"···\r\nNot found: \"stock insufficient\"",
+      "StackTrace": "   at Xunit.Assert.Contains(String expectedSubstring, String actualString, StringComparison comparisonType) in /_/src/xunit.assert/Asserts/StringAsserts.cs:line 66\r\n   at ProjetExamen.Tests.Unit.ServicesTests.PrescriptionServiceTests.CreateAsync_InsufficientStock_ThrowsException() in C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\ServicesTests\\PrescriptionServiceTests.cs:line 246"
+    }
+  ],
+  "Requirements": [
+    {
+      "RequirementId": "RM-PRES-01",
+      "TestIds": [
+        "TC-PRES-001"
+      ]
+    },
+    {
+      "RequirementId": "RM-PRES-02",
+      "TestIds": [
+        "TC-PRES-001"
+      ]
+    },
+    {
+      "RequirementId": "RM-STOCK-02",
+      "TestIds": [
+        "TC-PRES-001"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+﻿@page "/medication-tracking"
+@inject MedicationTrackingService Client
+@inject PatientService PatientClient
+@inject MedicationService MedicationClient
+@inject NavigationManager Nav
+@inject IJSRuntime JSRuntime
+
+<h3>Medication Tracking</h3>
+
+<div class="d-flex mb-3 align-items-center">
+    <button class="btn btn-primary me-2" @onclick="New">Add Tracking</button>
+
+    <input class="form-control w-25"
+           placeholder="Filter by patient name"
+           @oninput="OnPatientFilterChanged"
+           value="@filterPatientName" />
+
+    <input class="form-control w-25 ms-2"
+           placeholder="Filter by medication name"
+           @oninput="OnMedicationFilterChanged"
+           value="@filterMedicationName" />
+
+    <div class="ms-auto">
+        <button class="btn btn-secondary me-2" @onclick="PrevPage" disabled="@(_page == 1)">Prev</button>
+        <span>Page @_page</span>
+        <button class="btn btn-secondary ms-2" @onclick="NextPage">Next</button>
+    </div>
+</div>
+
+@if (isLoading)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Medication</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
+                <th style="width:150px">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (!filteredItems.Any())
+            {
+                <tr><td colspan="7" class="text-center">No records found.</td></tr>
+            }
+            else
+            {
+                @foreach (var t in filteredItems)
+                {
+                    <tr>
+                        <td>@t.MedicationTrackingId</td>
+
+                        <td>
+                            @if (patientCache.TryGetValue(t.PatientId, out var p) && p != null)
+                            {
+                                @($"{p.Nom} {p.Prenom}")
+                            }
+                            else
+                            {
+                                @t.PatientId
+                            }
+                        </td>
+
+                        <td>
+                            @if (medicationCache.TryGetValue(t.MedicationId, out var m) && m != null)
+                            {
+                                @($"{m.NomGenerique} ({m.Nom ?? m.NomGenerique})")
+                            }
+                            else
+                            {
+                                @t.MedicationId
+                            }
+                        </td>
+
+                        <td>@t.DateDebut.ToShortDateString()</td>
+                        <td>@(t.DateFin?.ToShortDateString() ?? "-")</td>
+                        <td>@t.Statut</td>
+
+                        <td>
+                            <button class="btn btn-sm btn-warning me-1" @onclick="() => Edit(t.MedicationTrackingId)">Edit</button>
+                            <button class="btn btn-sm btn-danger" @onclick="() => Delete(t.MedicationTrackingId)">Delete</button>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private IEnumerable<MedicationTrackingDTO> items = Enumerable.Empty<MedicationTrackingDTO>();
+    private List<MedicationTrackingDTO> filteredItems = new();
+
+    private int _page = 1;
+    private int _pageSize = 10;
+    private bool isLoading = true;
+
+    // Filter text (by names)
+    private string filterPatientName = "";
+    private string filterMedicationName = "";
+
+    // Local caches to avoid repeated network calls
+    private readonly Dictionary<int, PatientDTO?> patientCache = new();
+    private readonly Dictionary<int, MedicationDTO?> medicationCache = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Load();
+    }
+
+    // Load the current page of tracking items and warm caches
+    private async Task Load()
+    {
+        isLoading = true;
+
+        // Server API expects optional pid/mid; here we fetch by page and do client-side filtering by name.
+        items = await Client.GetAll(_page, _pageSize, null, null);
+
+        // Warm caches for patients & medications present in this page
+        var patientIds = items.Select(i => i.PatientId).Distinct().Where(id => !patientCache.ContainsKey(id)).ToList();
+        var medicationIds = items.Select(i => i.MedicationId).Distinct().Where(id => !medicationCache.ContainsKey(id)).ToList();
+
+        // Fetch in parallel to speed things up
+        var patientTasks = patientIds.Select(async id =>
+        {
+            try { patientCache[id] = await PatientClient.GetByIdAsync(id); }
+            catch { patientCache[id] = null; }
+        });
+
+        var medicationTasks = medicationIds.Select(async id =>
+        {
+            try { medicationCache[id] = await MedicationClient.GetByIdAsync(id); }
+            catch { medicationCache[id] = null; }
+        });
+
+        await Task.WhenAll(patientTasks.Concat(medicationTasks));
+
+        ApplyFilters();
+
+        isLoading = false;
+    }
+
+    // Apply client-side filtering by patient & medication names
+    private void ApplyFilters()
+    {
+        var patientQuery = filterPatientName?.Trim().ToLowerInvariant() ?? "";
+        var medicationQuery = filterMedicationName?.Trim().ToLowerInvariant() ?? "";
+
+        filteredItems = items.Where(t =>
+        {
+            bool matchPatient = true;
+            bool matchMedication = true;
+
+            if (!string.IsNullOrEmpty(patientQuery))
+            {
+                if (patientCache.TryGetValue(t.PatientId, out var p) && p != null)
+                {
+                    var full = $"{p.Nom} {p.Prenom}".ToLowerInvariant();
+                    matchPatient = full.Contains(patientQuery);
+                }
+                else
+                {
+                    // If we don't have patient name, try to match against numeric id
+                    matchPatient = t.PatientId.ToString().Contains(patientQuery);
+                }
+            }
+
+            if (!string.IsNullOrEmpty(medicationQuery))
+            {
+                if (medicationCache.TryGetValue(t.MedicationId, out var m) && m != null)
+                {
+                    // Use both commercial and generic names for matching
+                    var combined = $"{m.Nom ?? ""} {m.NomGenerique ?? ""}".ToLowerInvariant();
+                    matchMedication = combined.Contains(medicationQuery);
+                }
+                else
+                {
+                    matchMedication = t.MedicationId.ToString().Contains(medicationQuery);
+                }
+            }
+
+            return matchPatient && matchMedication;
+        })
+        .ToList();
+    }
+
+    // Called when user types in the patient filter input
+    private void OnPatientFilterChanged(ChangeEventArgs e)
+    {
+        filterPatientName = e?.Value?.ToString() ?? "";
+        ApplyFilters();
+    }
+
+    // Called when user types in the medication filter input
+    private void OnMedicationFilterChanged(ChangeEventArgs e)
+    {
+        filterMedicationName = e?.Value?.ToString() ?? "";
+        ApplyFilters();
+    }
+
+    private void New() => Nav.NavigateTo("/medication-tracking/new");
+    private void Edit(int id) => Nav.NavigateTo($"/medication-tracking/edit/{id}");
+
+    private async Task Delete(int id)
+    {
+        var ok = await JSRuntime.InvokeAsync<bool>("confirm", $"Delete tracking {id}?");
+        if (!ok) return;
+
+        try
+        {
+            await Client.Delete(id);
+            // reload current page after deletion
+            await Load();
+        }
+        catch (Exception ex)
+        {
+            await JSRuntime.InvokeVoidAsync("alert", $"Delete failed: {ex.Message}");
+        }
+    }
+
+    private async Task PrevPage()
+    {
+        if (_page <= 1) return;
+        _page--;
+        await Load();
+    }
+
+    private async Task NextPage()
+    {
+        _page++;
+        await Load();
+    }
+}

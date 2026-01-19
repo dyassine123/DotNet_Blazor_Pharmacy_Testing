@@ -1,0 +1,6 @@
+projectKey=dotnet_test
+serverUrl=http://localhost:9000
+serverVersion=25.12.0.117093
+dashboardUrl=http://localhost:9000/dashboard?id=dotnet_test
+ceTaskId=595b83d2-d4f1-4044-81c6-9d991e8859f5
+ceTaskUrl=http://localhost:9000/api/ce/task?id=595b83d2-d4f1-4044-81c6-9d991e8859f5

@@ -1,0 +1,181 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = 
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.TargetFramework = net9.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = browser
+build_property.RootNamespace = FrontEnd
+build_property.RootNamespace = FrontEnd
+build_property.ProjectDir = C:\Users\amine\OneDrive\Desktop\ProjetExamen\FrontEnd\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = false
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\amine\OneDrive\Desktop\ProjetExamen\FrontEnd
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Logs/AuditsComponent.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMb2dzXEF1ZGl0c0NvbXBvbmVudC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Medications/MedicationForm.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xNZWRpY2F0aW9uc1xNZWRpY2F0aW9uRm9ybS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Medications/MedicationList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xNZWRpY2F0aW9uc1xNZWRpY2F0aW9uTGlzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Medications/MedicationTrackingForm.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xNZWRpY2F0aW9uc1xNZWRpY2F0aW9uVHJhY2tpbmdGb3JtLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Medications/MedicationTrackingList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xNZWRpY2F0aW9uc1xNZWRpY2F0aW9uVHJhY2tpbmdMaXN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Patients/PatientForm.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYXRpZW50c1xQYXRpZW50Rm9ybS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Patients/PatientTable.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYXRpZW50c1xQYXRpZW50VGFibGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Patients/PrescriptionDetailedListByPatient.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYXRpZW50c1xQcmVzY3JpcHRpb25EZXRhaWxlZExpc3RCeVBhdGllbnQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Pharmacist/PharmacistForm.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQaGFybWFjaXN0XFBoYXJtYWNpc3RGb3JtLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Pharmacist/PharmacistList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQaGFybWFjaXN0XFBoYXJtYWNpc3RMaXN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Pharmacist/PrescriptionDetailedListByPharmacist.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQaGFybWFjaXN0XFByZXNjcmlwdGlvbkRldGFpbGVkTGlzdEJ5UGhhcm1hY2lzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Prescription/PrescriptionAuditList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQcmVzY3JpcHRpb25cUHJlc2NyaXB0aW9uQXVkaXRMaXN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Prescription/PrescriptionDetailedList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQcmVzY3JpcHRpb25cUHJlc2NyaXB0aW9uRGV0YWlsZWRMaXN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Prescription/PrescriptionForm.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQcmVzY3JpcHRpb25cUHJlc2NyaXB0aW9uRm9ybS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Components/Prescription/PrescriptionList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQcmVzY3JpcHRpb25cUHJlc2NyaXB0aW9uTGlzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Layouts/AuthLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0c1xBdXRoTGF5b3V0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Layouts/AuthorizedRedirectView.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0c1xBdXRob3JpemVkUmVkaXJlY3RWaWV3LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Auth/Login.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQXV0aFxMb2dpbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Home.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSG9tZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Logs/AuditList.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9nc1xBdWRpdExpc3QucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Medications/AddMedication.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWVkaWNhdGlvbnNcQWRkTWVkaWNhdGlvbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Medications/Medications.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWVkaWNhdGlvbnNcTWVkaWNhdGlvbnMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Medications/UpdateMedication.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWVkaWNhdGlvbnNcVXBkYXRlTWVkaWNhdGlvbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Patients/AddPatient.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGF0aWVudHNcQWRkUGF0aWVudC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Patients/Index.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGF0aWVudHNcSW5kZXgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Patients/PatientPrescriptions.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGF0aWVudHNcUGF0aWVudFByZXNjcmlwdGlvbnMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Patients/UpdatePatient.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGF0aWVudHNcVXBkYXRlUGF0aWVudC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Pharmacists/AddPharmacist.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGhhcm1hY2lzdHNcQWRkUGhhcm1hY2lzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Pharmacists/PharmacistPrescriptions.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGhhcm1hY2lzdHNcUGhhcm1hY2lzdFByZXNjcmlwdGlvbnMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Pharmacists/Pharmacists.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGhhcm1hY2lzdHNcUGhhcm1hY2lzdHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Pharmacists/UpdatePharmacist.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUGhhcm1hY2lzdHNcVXBkYXRlUGhhcm1hY2lzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Prescriptions/AddPrescription.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJlc2NyaXB0aW9uc1xBZGRQcmVzY3JpcHRpb24ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Prescriptions/PrescriptionDetailed.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJlc2NyaXB0aW9uc1xQcmVzY3JpcHRpb25EZXRhaWxlZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Prescriptions/Prescriptions.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJlc2NyaXB0aW9uc1xQcmVzY3JpcHRpb25zLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Pages/Prescriptions/UpdatePrescription.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJlc2NyaXB0aW9uc1xVcGRhdGVQcmVzY3JpcHRpb24ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Layouts/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0c1xNYWluTGF5b3V0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-od1dx14p83
+
+[C:/Users/amine/OneDrive/Desktop/ProjetExamen/FrontEnd/Layouts/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0c1xOYXZNZW51LnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-l40a7lw661

@@ -1,0 +1,20 @@
+{
+  "TestName": "Création avec quantité négative",
+  "Timestamp": "2025-12-27T13:59:50.2928547+01:00",
+  "Status": "SUCCESS",
+  "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Création avec quantité négative_20251227_135950_276_SUCCESS.png",
+  "TestData": {
+    "PatientId": 1,
+    "DateExpiration": "2026-01-26T12:59:50.2693437Z",
+    "Statut": "ACTIVE",
+    "Details": [
+      {
+        "MedicationId": 1,
+        "Quantite": -5,
+        "Posologie": "Test",
+        "Frequence": 1,
+        "Duree": 1
+      }
+    ]
+  }
+}

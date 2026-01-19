@@ -1,0 +1,41 @@
+{
+  "GeneratedAt": "2026-01-02T19:04:04.146162+01:00",
+  "TotalTests": 1,
+  "Tests": [
+    {
+      "TestId": "TC-AUTH-005",
+      "TestName": "Login avec rôle ADMIN",
+      "RequirementIds": [
+        "RM-AUTH-04"
+      ],
+      "TestType": "Unit",
+      "Priority": "High",
+      "TestData": {
+        "Description": "Test de login avec utilisateur ayant rôle ADMIN",
+        "Expected": "Token avec claim de rôle ADMIN"
+      },
+      "StartTime": "2026-01-02T19:04:03.9380384+01:00",
+      "EndTime": "2026-01-02T19:04:04.1458945+01:00",
+      "Duration": "00:00:00.2078561",
+      "Status": "SUCCESS",
+      "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Login avec rôle ADMIN_20260102_190404_139_SUCCESS.png",
+      "Result": {
+        "Roles": [
+          "ADMIN",
+          "PHARMACIST"
+        ],
+        "TokenValid": true
+      },
+      "Exception": null,
+      "StackTrace": null
+    }
+  ],
+  "Requirements": [
+    {
+      "RequirementId": "RM-AUTH-04",
+      "TestIds": [
+        "TC-AUTH-005"
+      ]
+    }
+  ]
+}

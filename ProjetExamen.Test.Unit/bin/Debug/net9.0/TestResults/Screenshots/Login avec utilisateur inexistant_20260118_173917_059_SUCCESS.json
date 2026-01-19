@@ -1,0 +1,10 @@
+{
+  "TestName": "Login avec utilisateur inexistant",
+  "Timestamp": "2026-01-18T17:39:17.0645082+01:00",
+  "Status": "SUCCESS",
+  "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Login avec utilisateur inexistant_20260118_173917_059_SUCCESS.png",
+  "TestData": {
+    "Email": "nonexistent@test.com",
+    "Password": "SomePassword123!"
+  }
+}

@@ -1,0 +1,12 @@
+[17:23:00.737] [INFO] 🚀 Début du test: AuthServiceTests
+[17:23:00.737] [INFO] 📅 Heure de début: 2026-01-02 17:23:00.737
+[17:23:00.737] [INFO] ✅ AuthServiceTests initialisé avec succès
+[17:23:00.739] [INFO] 📊 RegisterDTO (mot de passe faible): {
+  "Email": "test.76c366f7-afe1-472c-a7e8-063a1b62b0f3@test.com",
+  "PasswordLength": 3
+}
+[17:23:00.739] [INFO] ▶ Tentative d'inscription avec mot de passe faible...
+[17:23:00.739] [INFO] 🔍 Vérification du message d'erreur...
+[17:23:00.739] [SUCCESS] ✅ SUCCÈS: Exception levée comme attendu pour mot de passe faible
+[17:23:00.744] [INFO] 🏁 Fin du test à: 2026-01-02 17:23:00.744
+[17:23:00.744] [INFO] ⏱️  Durée totale: 00:00:00.007

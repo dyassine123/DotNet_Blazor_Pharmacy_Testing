@@ -1,0 +1,157 @@
+﻿@inject PatientService PatientService
+@inject IJSRuntime JSRuntime
+@inject NavigationManager NavigationManager
+
+<div class="card shadow-sm my-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Patients</h4>
+        <button class="btn btn-light btn-sm" @onclick="NavigateToCreate">
+            <i class="bi bi-plus-circle"></i> Add Patient
+        </button>
+    </div>
+
+    <div class="card-body">
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="alert alert-danger">@errorMessage</div>
+        }
+
+        <input class="form-control mb-3" placeholder="Search..." @bind="searchTerm" @bind:event="oninput" />
+
+        @if (patients == null)
+        {
+            <p><em>Loading...</em></p>
+        }
+        else if (!GetPagedPatients().Any())
+        {
+            <p><em>No patients found.</em></p>
+        }
+        else
+        {
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var patient in GetPagedPatients())
+                    {
+                        <tr>
+                            <td>@patient.PatientId</td>
+                            <td>@patient.Nom</td>
+                            <td>@patient.Prenom</td>
+                            <td>@patient.Email</td>
+                            <td>@patient.Telephone</td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-info me-1" title="Edit" @onclick="() => NavigateToUpdate(patient.PatientId)">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button class="btn btn-sm btn-danger" title="Delete" @onclick="() => DeletePatient(patient.PatientId)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <!-- Pagination Controls -->
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <button class="btn btn-secondary btn-sm" @onclick="PrevPage" disabled="@(pageIndex == 1)">Previous</button>
+                <span>Page @pageIndex of @TotalPages</span>
+                <button class="btn btn-secondary btn-sm" @onclick="NextPage" disabled="@(pageIndex == TotalPages)">Next</button>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private List<PatientDTO> patients = new();
+    private string searchTerm = string.Empty;
+    private int pageIndex = 1;
+    private int pageSize = 5;
+    private string errorMessage = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            patients = await PatientService.GetAllAsync() ?? new List<PatientDTO>();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error loading patients: {ex.Message}";
+        }
+    }
+
+    // Filtering
+    private IEnumerable<PatientDTO> FilteredPatients =>
+        string.IsNullOrWhiteSpace(searchTerm)
+            ? patients
+            : patients.Where(p =>
+                (!string.IsNullOrEmpty(p.Nom) && p.Nom.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)) ||
+                (!string.IsNullOrEmpty(p.Prenom) && p.Prenom.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)) ||
+                (!string.IsNullOrEmpty(p.Email) && p.Email.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)) ||
+                (!string.IsNullOrEmpty(p.Telephone) && p.Telephone.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+            );
+
+    // Pagination
+    private List<PatientDTO> GetPagedPatients()
+    {
+        var filtered = FilteredPatients.ToList();
+        var totalPages = Math.Max(1, (int)Math.Ceiling(filtered.Count / (double)pageSize));
+        if (pageIndex > totalPages) pageIndex = totalPages;
+        return filtered.Skip((pageIndex - 1) * pageSize).Take(pageSize).ToList();
+    }
+
+    private int TotalPages => Math.Max(1, (int)Math.Ceiling(FilteredPatients.Count() / (double)pageSize));
+
+    private void PrevPage()
+    {
+        if (pageIndex > 1) pageIndex--;
+    }
+
+    private void NextPage()
+    {
+        if (pageIndex < TotalPages) pageIndex++;
+    }
+
+    private async Task DeletePatient(int id)
+    {
+        try
+        {
+            bool confirmed = await JSRuntime.InvokeAsync<bool>("confirm", $"Are you sure you want to delete patient {id}?");
+            if (!confirmed) return;
+
+            var success = await PatientService.DeleteAsync(id);
+            if (success)
+            {
+                patients = patients.Where(p => p.PatientId != id).ToList();
+            }
+            else
+            {
+                errorMessage = "Error deleting patient.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error deleting patient: {ex.Message}";
+        }
+    }
+
+    private void NavigateToUpdate(int id)
+    {
+        NavigationManager.NavigateTo($"/patients/edit/{id}");
+    }
+
+    private void NavigateToCreate()
+    {
+        NavigationManager.NavigateTo("/patients/create");
+    }
+}

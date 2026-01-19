@@ -1,0 +1,10 @@
+[00:38:45.831] [INFO] 🚀 Début du test: PrescriptionServiceTests
+[00:38:45.832] [INFO] 📅 Heure de début: 2025-12-17 00:38:45.832
+[00:38:45.899] [INFO] Initialisation des données de test...
+[00:38:46.157] [INFO] ✅ Données de test initialisées
+[00:38:46.158] [INFO] ✅ PrescriptionServiceTests initialisé avec base de données en mémoire
+[00:38:46.161] [INFO] 👤 Utilisateur courant configuré: pharmacist-123
+[00:38:46.162] [INFO] ▶ Tentative de création sans médicament...
+[00:38:46.230] [FAILURE] ❌ ÉCHEC: Validation non implémentée pour prescription sans médicament
+[00:38:46.239] [INFO] 🏁 Fin du test à: 2025-12-17 00:38:46.239
+[00:38:46.239] [INFO] ⏱️  Durée totale: 00:00:00.408

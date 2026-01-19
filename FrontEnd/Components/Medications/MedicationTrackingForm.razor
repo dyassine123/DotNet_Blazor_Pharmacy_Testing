@@ -1,0 +1,209 @@
+﻿@page "/medication-tracking/new"
+@page "/medication-tracking/edit/{Id:int}"
+@inject MedicationTrackingService Client
+@inject PatientService PatientClient
+@inject MedicationService MedicationClient
+@inject NavigationManager Nav
+@inject IJSRuntime JSRuntime
+
+<h3>@(Id == 0 ? "New Tracking" : $"Edit Tracking #{Id}")</h3>
+
+<EditForm Model="model" OnValidSubmit="Save">
+    <DataAnnotationsValidator />
+
+    @if (ValidationErrors.Any())
+    {
+        <div class="alert alert-danger">
+            <h5 class="alert-heading">Validation Errors:</h5>
+            <ul class="mb-0">
+                @foreach (var error in ValidationErrors)
+                {
+                    <li>@error</li>
+                }
+            </ul>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(ApiError))
+    {
+        <div class="alert alert-danger">
+            <h5 class="alert-heading">Error:</h5>
+            <p class="mb-0">@ApiError</p>
+        </div>
+    }
+
+    <div class="mb-3">
+        <label>Patient *</label>
+        <InputSelect @bind-Value="model.PatientId" class="@GetFieldClass(nameof(model.PatientId))">
+            <option value="0">Select patient</option>
+            @foreach (var p in patients)
+            {
+                <option value="@p.PatientId">@p.Prenom @p.Nom</option>
+            }
+        </InputSelect>
+        <ValidationMessage For="@(() => model.PatientId)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Medication *</label>
+        <InputSelect @bind-Value="model.MedicationId" class="@GetFieldClass(nameof(model.MedicationId))">
+            <option value="0">Select medication</option>
+            @foreach (var m in medications)
+            {
+                <option value="@m.MedicationId">@m.NomGenerique</option>
+            }
+        </InputSelect>
+        <ValidationMessage For="@(() => model.MedicationId)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Start Date *</label>
+        <InputDate @bind-Value="model.DateDebut" class="@GetFieldClass(nameof(model.DateDebut))" />
+        <ValidationMessage For="@(() => model.DateDebut)" />
+    </div>
+
+    <div class="mb-3">
+        <label>End Date</label>
+        <InputDate @bind-Value="model.DateFin" class="@GetFieldClass(nameof(model.DateFin))" />
+        <ValidationMessage For="@(() => model.DateFin)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Status *</label>
+        <InputText @bind-Value="model.Statut" class="@GetFieldClass(nameof(model.Statut))" />
+        <ValidationMessage For="@(() => model.Statut)" />
+    </div>
+
+    <div class="mb-3">
+        <label>Notes</label>
+        <InputTextArea @bind-Value="model.Remarques" class="@GetFieldClass(nameof(model.Remarques))" />
+        <ValidationMessage For="@(() => model.Remarques)" />
+    </div>
+
+    <div class="d-flex gap-2">
+        <button class="btn btn-primary" type="submit" disabled="@IsSubmitting">
+            @if (IsSubmitting)
+            {
+                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                <span class="ms-2">Saving...</span>
+            }
+            else
+            {
+                <text>Save</text>
+            }
+        </button>
+        <button class="btn btn-secondary" type="button" @onclick="Cancel" disabled="@IsSubmitting">
+            Cancel
+        </button>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter] public int Id { get; set; }
+    private MedicationTrackingCreateDTO model = new();
+
+    private List<PatientDTO> patients = new();
+    private List<MedicationDTO> medications = new();
+
+    private List<string> ValidationErrors = new();
+    private Dictionary<string, List<string>> FieldErrors = new();
+    private string ApiError = string.Empty;
+    private bool IsSubmitting = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        patients = await PatientClient.GetAllAsync();
+        medications = await MedicationClient.GetAllAsync();
+
+        if (Id != 0)
+        {
+            var existing = await Client.GetById(Id);
+            if (existing != null)
+            {
+                model = new MedicationTrackingCreateDTO
+                {
+                    PatientId = existing.PatientId,
+                    MedicationId = existing.MedicationId,
+                    DateDebut = existing.DateDebut,
+                    DateFin = existing.DateFin,
+                    Statut = existing.Statut,
+                    Remarques = existing.Remarques
+                };
+            }
+        }
+    }
+
+    private string GetFieldClass(string fieldName)
+    {
+        var baseClass = "form-control";
+        return FieldHasError(fieldName) ? $"{baseClass} is-invalid" : baseClass;
+    }
+
+    private async Task Save()
+    {
+        IsSubmitting = true;
+        ValidationErrors.Clear();
+        FieldErrors.Clear();
+        ApiError = string.Empty;
+
+        try
+        {
+            HttpResponseMessage res;
+
+            if (Id == 0)
+            {
+                res = await Client.Create(model);
+            }
+            else
+            {
+                var updateDto = new MedicationTrackingUpdateDTO
+                {
+                    DateFin = model.DateFin,
+                    Statut = model.Statut,
+                    Remarques = model.Remarques
+                };
+                res = await Client.Update(Id, updateDto);
+            }
+
+            if (res.IsSuccessStatusCode)
+            {
+                Nav.NavigateTo("/medication-tracking");
+            }
+            else
+            {
+                await ParseErrorResponse(res);
+            }
+        }
+        catch (Exception ex)
+        {
+            ApiError = $"Network error: {ex.Message}";
+        }
+        finally
+        {
+            IsSubmitting = false;
+        }
+    }
+
+    private async Task ParseErrorResponse(HttpResponseMessage response)
+    {
+        try
+        {
+            var body = await response.Content.ReadAsStringAsync();
+            FrontEnd.Helpers.ErrorParserHelper.ParseError(body, ValidationErrors, FieldErrors, msg => ApiError = msg);
+        }
+        catch
+        {
+            ApiError = $"Error {(int)response.StatusCode}: {response.ReasonPhrase}";
+        }
+    }
+
+    private bool FieldHasError(string fieldName)
+    {
+        return FieldErrors.ContainsKey(fieldName);
+    }
+
+    private void Cancel()
+    {
+        Nav.NavigateTo("/medication-tracking");
+    }
+}

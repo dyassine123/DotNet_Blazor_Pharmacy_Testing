@@ -1,0 +1,17 @@
+[10:12:06.777] [INFO] 🚀 Début du test: AuthServiceTests
+[10:12:06.779] [INFO] 📅 Heure de début: 2026-01-18 10:12:06.778
+[10:12:06.951] [INFO] ✅ AuthServiceTests initialisé avec succès
+[10:12:06.958] [INFO] 📊 RegisterDTO (email dupliqué): {
+  "Email": "existing@test.com",
+  "Password": "Password123!",
+  "Nom": "Dupont",
+  "Prenom": "Jean",
+  "Telephone": "0123456789"
+}
+[10:12:06.958] [REQUIREMENT] 📋 Exigence RM-AUTH-01: Email obligatoire et format valide
+[10:12:06.958] [REQUIREMENT] 📋 Exigence RM-AUTH-02: Mot de passe ≥ 8 caractères
+[10:12:06.958] [INFO] ▶ Tentative d'inscription avec email existant...
+[10:12:06.961] [INFO] 🔍 Vérification du message d'erreur...
+[10:12:06.971] [SUCCESS] ✅ SUCCÈS: Exception levée comme attendu
+[10:12:07.028] [INFO] 🏁 Fin du test à: 2026-01-18 10:12:07.028
+[10:12:07.030] [INFO] ⏱️  Durée totale: 00:00:00.251

@@ -1,0 +1,39 @@
+{
+  "GeneratedAt": "2026-01-02T12:42:54.5419924+01:00",
+  "TotalTests": 1,
+  "Tests": [
+    {
+      "TestId": "TC-PRES-006",
+      "TestName": "Création avec quantité négative",
+      "RequirementIds": [
+        "RM-PRES-02"
+      ],
+      "TestType": "Unit",
+      "Priority": "High",
+      "TestData": {
+        "Description": "Tentative de créer une prescription avec quantité négative",
+        "BusinessRule": "RM-PRES-02: Quantité > 0",
+        "Expected": "Validation échouée"
+      },
+      "StartTime": "2026-01-02T12:42:54.4855979+01:00",
+      "EndTime": "2026-01-02T12:42:54.541436+01:00",
+      "Duration": "00:00:00.0558381",
+      "Status": "SUCCESS",
+      "ScreenshotPath": "C:\\Users\\amine\\OneDrive\\Desktop\\ProjetExamen\\ProjetExamen.Test.Unit\\bin\\Debug\\net9.0\\TestResults\\Screenshots\\Création avec quantité négative_20260102_124254_499_SUCCESS.png",
+      "Result": {
+        "ExceptionType": "InvalidOperationException",
+        "ExceptionMessage": "Quantity must be greater than zero."
+      },
+      "Exception": null,
+      "StackTrace": null
+    }
+  ],
+  "Requirements": [
+    {
+      "RequirementId": "RM-PRES-02",
+      "TestIds": [
+        "TC-PRES-006"
+      ]
+    }
+  ]
+}

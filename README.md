@@ -476,3 +476,4 @@ jobs:
 - Connexion JWT via /api/auth/login ; message d'erreur si identifiants incorrects.
 - - Lien Jira : PHAR-4 (authentification).
   - - Journal d'audit (ADMIN) : utilisateur, action et date de chaque modification.
+    - - Gestion des pharmaciens réservée au rôle ADMIN (403 pour PHARMACIST).

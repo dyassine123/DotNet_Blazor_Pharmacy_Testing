@@ -473,3 +473,4 @@ jobs:
           name: test-results
           path: TestResults
 ```
+- Connexion JWT via /api/auth/login ; message d'erreur si identifiants incorrects.

@@ -474,3 +474,4 @@ jobs:
           path: TestResults
 ```
 - Connexion JWT via /api/auth/login ; message d'erreur si identifiants incorrects.
+- - Lien Jira : PHAR-4 (authentification).

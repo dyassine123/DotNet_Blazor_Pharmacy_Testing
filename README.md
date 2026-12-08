@@ -176,7 +176,7 @@ GetPrescriptions_ResponseTime_Under500ms
 GetDashboard_ResponseTime_Under1Second
 GetLowStockMedications_ResponseTime_Under500ms
 
-// Load Testing
+// Load Testing 
 API_Medications_Load_Under_2_Seconds
 ConcurrentRequests_HandleLoad_Successfully
 ```

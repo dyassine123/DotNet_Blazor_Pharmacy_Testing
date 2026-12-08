@@ -6,7 +6,7 @@ This document details the complete testing architecture of the PharmacyWebApp pr
 
 ## 📊 Overview
 
-| Test Type | Count | Framework | Language |
+| Test Type | Count | Framework | Language | 
 |-----------|-------|-----------|----------|
 | Unit Tests | 26 | xUnit | C# |
 | Integration Tests | 31 | xUnit + WebApplicationFactory | C# |

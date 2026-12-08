@@ -1,0 +1,24 @@
+🏗️ Test Project Structure
+ProjetExamen/
+├── ProjetExamen.Test.Unit/           # Unit tests
+│   ├── ServicesTests/                # Business service tests
+│   ├── Helpers/                      # Test utilities
+│   └── RunTests.ps1                  # Execution script
+│
+├── ProjetExamen.Tests.Integration/   # Integration tests
+│   ├── Controllers/                  # API controller tests
+│   ├── SecurityTests/                # Security tests
+│   └── Helpers/                      # Custom HTTP clients
+│
+├── ProjetExamen.Tests.Performance/   # Performance tests
+│   ├── APIPerformanceTests.cs        # API load testing
+│   └── ResponseTimeTests.cs          # Response time validation
+│
+├── ProjetExamen.Tests.System/        # E2E tests (Playwright)
+│   ├── Pages/                        # Page Object Model
+│   └── Tests/                        # E2E scenarios
+│
+└── ProjetExamen.Tests.PythonE2E/     # E2E tests (Selenium)
+    ├── tests/api/                    # Python API tests
+    ├── tests/ui/                     # Selenium UI tests
+    └── pages/                        # Page Object Model

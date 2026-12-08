@@ -1,0 +1,4 @@
+En tant que pharmacien, je veux enregistrer un patient afin de lui associer des ordonnances.
+Description
+
+Le pharmacien peut créer une fiche patient depuis le formulaire d'ajout de patient. Le formulaire contient le nom, l'email, l'adresse et le téléphone. Le système valide le format de l'email et du téléphone avant l'enregistrement. Une fois créé, le patient est disponible pour la création et l'association d'ordonnances.     
